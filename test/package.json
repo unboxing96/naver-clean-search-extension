@@ -1,0 +1,15 @@
+{
+  "name": "ncs-e2e",
+  "private": true,
+  "description": "네이버 클린 검색 — E2E 정확도 하네스 (실검색 수집 → 확장 코드 그대로 판정 → 라벨 대조)",
+  "scripts": {
+    "unit": "node unit.js",
+    "collect": "node e2e/collect.js",
+    "eval": "node e2e/eval.js --rejudge",
+    "eval:val": "node e2e/eval.js --dir corpus_val --rejudge",
+    "eval:final": "node e2e/eval.js --dir corpus_final --rejudge"
+  },
+  "dependencies": {
+    "jsdom": "^25.0.0"
+  }
+}

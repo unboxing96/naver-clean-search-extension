@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>네이버 클린 검색 — 설정</title>
+<style>
+  :root {
+    --ink: #1f2a37; --sub: #5b6673; --line: #e2e6ea; --bg: #fafbfc;
+    --accent: #2f6b4f; --accent-soft: #e9f2ee;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 14px/1.6 "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  }
+  main { max-width: 640px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 20px; letter-spacing: -0.01em; margin: 0 0 4px; }
+  p.lead { color: var(--sub); margin: 0 0 24px; }
+  fieldset {
+    border: 1px solid var(--line); border-radius: 10px; background: #fff;
+    padding: 16px 18px; margin: 0 0 16px;
+  }
+  legend { font-weight: 700; font-size: 13px; color: var(--accent); padding: 0 6px; }
+  label.row { display: flex; align-items: center; gap: 10px; padding: 6px 0; }
+  label.row input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--accent); }
+  .grid { display: grid; grid-template-columns: 1fr 110px; gap: 8px 12px; align-items: center; padding: 4px 0; }
+  .grid input[type="number"], select {
+    border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; font: inherit; width: 100%;
+  }
+  textarea {
+    width: 100%; min-height: 64px; border: 1px solid var(--line); border-radius: 6px;
+    padding: 8px; font: 13px/1.5 ui-monospace, monospace; resize: vertical;
+  }
+  .hint { color: var(--sub); font-size: 12px; margin: 2px 0 10px; }
+  .actions { display: flex; gap: 10px; align-items: center; margin-top: 8px; }
+  button {
+    border: 1px solid var(--accent); background: var(--accent); color: #fff;
+    border-radius: 8px; padding: 8px 18px; font: inherit; font-weight: 600; cursor: pointer;
+  }
+  button.ghost { background: #fff; color: var(--accent); }
+  #saved { color: var(--accent); font-weight: 600; opacity: 0; transition: opacity .2s; }
+  #saved.on { opacity: 1; }
+  #stats { background: var(--accent-soft); border-radius: 8px; padding: 10px 14px; font-size: 13px; }
+  fieldset.off { opacity: .5; }
+  fieldset.off input, fieldset.off select, fieldset.off textarea { pointer-events: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>네이버 클린 검색</h1>
+  <p class="lead">판정은 전부 이 브라우저 안에서 이뤄지고, 어떤 데이터도 외부로 보내지 않습니다.</p>
+
+  <fieldset id="master-box">
+    <legend>전체</legend>
+    <label class="row"><input type="checkbox" id="enabled"> <b>확장 사용</b> — 끄면 아래 모든 필터가 동작하지 않습니다</label>
+  </fieldset>
+
+  <fieldset id="filters-box">
+    <legend>필터</legend>
+    <label class="row"><input type="checkbox" id="hideAds"> 광고 숨김 (파워링크·비즈사이트·광고 칩 항목)</label>
+    <label class="row"><input type="checkbox" id="filterSponsored"> 협찬·대가성 글 필터</label>
+    <label class="row"><input type="checkbox" id="filterSlop"> AI/저품질 글 필터</label>
+    <label class="row"><input type="checkbox" id="useRss"> 블로그 RSS로 대량 발행(글 공장) 신호 수집</label>
+    <label class="row"><input type="checkbox" id="debug"> 디버그 로그 (콘솔에 판정 근거 출력)</label>
+  </fieldset>
+
+  <fieldset id="behavior-box">
+    <legend>동작 방식</legend>
+    <div class="grid">
+      <span>협찬 글 처리</span>
+      <select id="sponsoredAction">
+        <option value="collapse">사유와 함께 접기</option>
+        <option value="hide">완전히 숨기기</option>
+        <option value="badge">배지만 표시</option>
+      </select>
+      <span>AI 의심 접기 임계값 (0-100)</span>
+      <input type="number" id="slopCollapseThreshold" min="0" max="100">
+      <span>AI 의심 배지 임계값 (0-100)</span>
+      <input type="number" id="slopBadgeThreshold" min="0" max="100">
+      <span>판정 캐시 유지 시간</span>
+      <input type="number" id="cacheTtlHours" min="1"> 
+    </div>
+    <p class="hint">임계값을 낮출수록 더 공격적으로 접습니다. 오탐이 보이면 접기 임계값을 올리세요.</p>
+  </fieldset>
+
+  <fieldset id="lists-box">
+    <legend>블로그 목록</legend>
+    <p class="hint">한 줄에 blogId 하나. 예: blog.naver.com/<b>abcd123</b>/2239... 의 abcd123</p>
+    항상 표시(허용)
+    <textarea id="allowBlogs" placeholder="myfavblog"></textarea>
+    항상 접기(차단)
+    <textarea id="blockBlogs" placeholder="spamfarm123"></textarea>
+  </fieldset>
+
+  <fieldset>
+    <legend>통계 · 캐시</legend>
+    <div id="stats">불러오는 중…</div>
+    <div class="actions">
+      <button class="ghost" id="clearCache" type="button">판정 캐시 비우기</button>
+    </div>
+  </fieldset>
+
+  <div class="actions">
+    <button id="save" type="button">저장</button>
+    <span id="saved">저장됨 — 검색 페이지를 새로고침하면 적용됩니다</span>
+  </div>
+</main>
+<script src="src/config.js"></script>
+<script src="options.js"></script>
+</body>
+</html>

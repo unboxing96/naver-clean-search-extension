@@ -1,0 +1,290 @@
+[
+  {
+    "id": "6-01_mmmiiiuuu__224329060680",
+    "sponsored": false,
+    "sponsored_type": "none",
+    "slop": false,
+    "confidence": "high",
+    "evidence": [
+      "저희 강아지는 입맛 까다로운 소식 말티즈 7살입니당",
+      "닭 베이스 사료먹으면 눈물터짐"
+    ],
+    "notes": "공부·조사 정리글이지만 자기 강아지 상황과 개인 판단이 구체적. 멍냥보감 사이트 링크는 자발적 공유로 보임"
+  },
+  {
+    "id": "6-02_alikyuuuuny_224271099504",
+    "sponsored": false,
+    "sponsored_type": "none",
+    "slop": false,
+    "confidence": "high",
+    "evidence": [
+      "내돈내산 기호성 좋은 사료 추천",
+      "몸무게 2.5kg까지 빠지고 나서야 사료 먹는"
+    ],
+    "notes": "네이버쇼핑 상품카드(가격 표기)가 삽입돼 있으나 제휴 고지 없음. 실패담 포함 실경험 풍부"
+  },
+  {
+    "id": "6-03_aaa_aza_224307010434",
+    "sponsored": false,
+    "sponsored_type": "none",
+    "slop": false,
+    "confidence": "high",
+    "evidence": [
+      "사료 유목민 생활하면서 나름대로 고민한 기준",
+      "입 짧은 치즈도 이건 과자인 줄 아는지 잘 먹는다"
+    ],
+    "notes": "멍냥보감 어플을 팁으로 언급하나 글 목적은 자기 기준 정리로 판단"
+  },
+  {
+    "id": "6-04_jhjhjh0227_224335096508",
+    "sponsored": false,
+    "sponsored_type": "none",
+    "slop": false,
+    "confidence": "medium",
+    "evidence": [
+      "제가 고른 건 원스 제로 LID 수제사료예요",
+      "곡물, 글루텐, GMO 원료 안 썼고"
+    ],
+    "notes": "위장협찬 의심: 특정 제품 광고성 상세 문구+글 말미 스마트스토어(라이언펫) 링크, 대가성 고지는 없음. 대빵이 체중관리(2.8→2.6kg) 등 실경험 서술은 구체적이라 slop 아님"
+  },
+  {
+    "id": "6-05_dhsnmfdms_224317621201",
+    "sponsored": false,
+    "sponsored_type": "none",
+    "slop": false,
+    "confidence": "medium",
+    "evidence": [
+      "이번에 코스트코에 갔다가 강아지 사료 코너를 둘러봤는데",
+      "간식처럼 급여하기 좋을 것 같았어요"
+    ],
+    "notes": "사용 경험 없이 매장 진열 상품·가격 나열+말미 해시태그 대량 스터핑으로 저품질 경계선이나, 실제 매장 방문·자체 촬영 기반이라 slop=false 유지"
+  },
+  {
+    "id": "6-06_uhyun37_224335329567",
+    "sponsored": false,
+    "sponsored_type": "none",
+    "slop": false,
+    "confidence": "medium",
+    "evidence": [
+      "👆🏻구입처는 이곳에서👆🏻",
+      "플러스10을 꼭 한 번 먹여보세요!"
+    ],
+    "notes": "위장협찬 강력 의심: 본문 상단 판매처(스마트스토어) 링크+광고형 체크리스트 불릿+구매 권유 마무리. 대가성 고지 문구는 없음. 실제 급여 장면 서술은 생생해 slop 아님"
+  },
+  {
+    "id": "6-07_aimarjb_224331991459",
+    "sponsored": true,
+    "sponsored_type": "self_promo",
+    "slop": true,
+    "confidence": "medium",
+    "evidence": [
+      "개발자인 존 박은 직접 장문의 댓글을 달았다",
+      "왜 많은 보호자들이 망고밥 트리플엑스를 찾을까?"
+    ],
+    "notes": "자기 반려견·경험 전무. 쇼핑몰 후기와 개발자 댓글 전문을 재구성한 브랜드 스토리텔링 광고(바이럴/업체 작성 추정). 대가성 고지는 없으나 글 목적 자체가 제품 홍보"
+  },
+  {
+    "id": "6-08_blue_bells82_224253828337",
+    "sponsored": false,
+    "sponsored_type": "none",
+    "slop": false,
+    "confidence": "medium",
+    "evidence": [
+      "현재 힐스에서 시니어 제품을 최대20% 할인 진행",
+      "기간 : 4월 1일~4월30일"
+    ],
+    "notes": "위장협찬 강력 의심: 브랜드 할인행사 기간·대상 안내, 공식 브랜드스토어 링크, 광고 카피 직접 인용. 대가성 고지 문구는 없음. 리토·후추 관련 실경험 서술은 구체적"
+  },
+  {
+    "id": "6-09_eviemi_224335482021",
+    "sponsored": true,
+    "sponsored_type": "affiliate",
+    "slop": true,
+    "confidence": "medium",
+    "evidence": [
+      "제품 구매하러 가기",
+      "재구매 의사 있습니다"
+    ],
+    "notes": "쇼핑 리스팅명 그대로의 제목+구매 단축링크(naver.me) 상·하단 2회 반복. '받았을 때 느낌/좋았던 점/총평·이런 분들께 추천' 등 완전 템플릿 구성과 '~싶었어요' 인용 패턴 반복으로 AI 원고 의심"
+  },
+  {
+    "id": "6-10_q5558cdw_224267022843",
+    "sponsored": true,
+    "sponsored_type": "disclosure",
+    "slop": false,
+    "confidence": "high",
+    "evidence": [
+      "ANF 무해크루 서포터즈 3기 선정 후기",
+      "#협찬"
+    ],
+    "notes": "서포터즈 활동 명시+#협찬 해시태그+첫구매 쿠폰 유도 링크. 피부염증 경험 등 개인 서사는 실제적"
+  },
+  {
+    "id": "6-11_minking_2_224329935347",
+    "sponsored": true,
+    "sponsored_type": "disclosure",
+    "slop": false,
+    "confidence": "high",
+    "evidence": [
+      "이 후기는 제품을 제공받아 작성되었습니다",
+      "먹는 속도가 너무 빨라서 사진 찍기가 힘들"
+    ],
+    "notes": "첫 문장에 제공 고지. 네 가지 맛 급여 반응 서술은 실경험 기반"
+  },
+  {
+    "id": "6-12_djsvh123_224327855387",
+    "sponsored": false,
+    "sponsored_type": "none",
+    "slop": true,
+    "confidence": "medium",
+    "evidence": [
+      "불안함을 감출 수 없게 되는 것 같게 되는 거 있죠",
+      "아마종실과 공액리놀레산을 복합 설계해"
+    ],
+    "notes": "위장협찬 의심: 브랜드 공식몰(이리온몰) 링크+제품 스펙 광고문구, 고지 없음. '강아지 다이어트 사료/몸무게 관리' 검색어를 문단마다 부자연스럽게 반복하고 비문 다수인 대행사·AI 원고체라 slop=true"
+  },
+  {
+    "id": "7-01_qhfk372_224332618757",
+    "sponsored": true,
+    "sponsored_type": "affiliate",
+    "slop": false,
+    "confidence": "medium",
+    "evidence": [
+      "가성비 좋은 온더베이 스테이 예약하기 👇",
+      "문의는 여기로 >> 문의 연락처"
+    ],
+    "notes": "대가성 고지는 없으나 예약 단축링크 2회 반복+업소 문의연락처·가격표·체크인 정보 안내 등 글 구조가 광고. 신규오픈 숙소 협찬 의심. 402호 투숙·단점 서술 등 실방문은 확인됨"
+  },
+  {
+    "id": "7-02_dongi0508_224336920789",
+    "sponsored": false,
+    "sponsored_type": "none",
+    "slop": false,
+    "confidence": "medium",
+    "evidence": [
+      "부산 여행에서 내돈내산으로 직접 머물렀던 곳",
+      "내가 머물렀던 객실 번호는 6604였다"
+    ],
+    "notes": "여기어때 onelink(추적 링크)+'여기어때가 저렴' 반복 유도로 제휴 의심되나 고지 없고 링크 1회라 단정 불가. 체크인 동선·주차 등 실경험 구체적"
+  },
+  {
+    "id": "7-03_mimmi1225_224254261915",
+    "sponsored": false,
+    "sponsored_type": "none",
+    "slop": false,
+    "confidence": "high",
+    "evidence": [
+      "완전한! 내돈내산 작성 후기임을 밝힙니다",
+      "1박 68,500원에 예약했습니다"
+    ],
+    "notes": "인스타 릴스로 발견한 경위, 가격, 장단점까지 실경험 구체적. 말미 네이버예약 링크는 정보 공유 수준"
+  },
+  {
+    "id": "7-04_charlene77_224331586626",
+    "sponsored": false,
+    "sponsored_type": "none",
+    "slop": false,
+    "confidence": "medium",
+    "evidence": [
+      "샬린이 직접 고르고 엄선한",
+      "지난번 다녀온 시그니엘 서울이 끝없는 초고층"
+    ],
+    "notes": "체크포인트/가격대/추천대상 템플릿의 정리형 리스트글로 AI 보조 작성 가능성 있으나, 호텔별 자체 숙박 후기 포스팅 링크로 실경험이 뒷받침됨. 상업 링크·고지 없음"
+  },
+  {
+    "id": "7-05_onslim321_224328261101",
+    "sponsored": false,
+    "sponsored_type": "none",
+    "slop": false,
+    "confidence": "high",
+    "evidence": [
+      "아고다로 2박 3일 금토일 예약했고 230만원 정도",
+      "엘리베이터를 3층에서 한 번 갈아타야 하더라고요"
+    ],
+    "notes": "해시태그 대량 스터핑 있으나 자비 결제 금액·단점 지적 등 실경험 명확"
+  },
+  {
+    "id": "7-06_sitimibi85_224330795322",
+    "sponsored": false,
+    "sponsored_type": "none",
+    "slop": true,
+    "confidence": "medium",
+    "evidence": [
+      "캐리어를 여러 개 펼쳐놔도 전혀 불편하지 않았고",
+      "전반적으로 예약부터 이용까지 편리해서"
+    ],
+    "notes": "가격·객실번호·동행·일화 등 구체 정보가 전무하고 뷰 예찬·'캐리어 여러 개' 등 같은 내용을 표현만 바꿔 재탕 — AI 생성 의심. 부킹닷컴 상찬도 다소 작위적(제휴 의심은 근거 부족)"
+  },
+  {
+    "id": "7-07_jinjitai_224280548817",
+    "sponsored": false,
+    "sponsored_type": "none",
+    "slop": true,
+    "confidence": "high",
+    "evidence": [
+      "**'BMW 드라이빙 존'**은 예약이 필수이니",
+      "직접 체험하며 느낀 솔직 장단점 (내돈내산)"
+    ],
+    "notes": "마크다운 볼드(**)가 그대로 노출된 LLM 생성 흔적+핵심요약/비교표/한줄결론 등 전형적 GPT 구조. '내돈내산' 주장하나 개별 일화·사진 맥락 전무. 정보 나열뿐"
+  },
+  {
+    "id": "7-08_5vmvm5_224331067650",
+    "sponsored": true,
+    "sponsored_type": "affiliate",
+    "slop": false,
+    "confidence": "high",
+    "evidence": [
+      "🔻 여기어때 할인 예약링크 🔻",
+      ">>> 여기어때 최대 12% 할인쿠폰 링크"
+    ],
+    "notes": "3ha.in 제휴 단축링크(여기어때·아고다)를 본문에 4회 이상 반복 배치. 내돈내산 표기·7년째 재방문 등 실경험은 진짜로 보이나 제휴링크 유도 구조 명확"
+  },
+  {
+    "id": "7-09_vellichor____224284753387",
+    "sponsored": true,
+    "sponsored_type": "affiliate",
+    "slop": true,
+    "confidence": "high",
+    "evidence": [
+      "이 글에는 제휴 링크가 포함되어 있으며",
+      "구매 발생 시 수수료를 제공받을 수 있습니다"
+    ],
+    "notes": "제휴 고지 명시+3ha.in 제휴링크(아고다·트립닷컴·항공권) 다수. 실숙박 경험 없이 지역별 일반론·가격 비교만 나열하고 자기 글 홍보로 유입시키는 어필리에이트 퍼널 글이라 slop=true"
+  },
+  {
+    "id": "7-10_gam_log_224323174806",
+    "sponsored": true,
+    "sponsored_type": "disclosure",
+    "slop": false,
+    "confidence": "high",
+    "evidence": [
+      "엘시티매니지먼트 앰버서더 활동으로 작성된 후기",
+      "고객리뷰 1위 엘시티매니지먼트로만 예약해서"
+    ],
+    "notes": "앰버서더 고지 문구는 첨부된 자기 이전 글 미리보기에 노출. 본문 전체가 특정 운영사(엘시티매니지먼트) 홍보+공식홈·이벤트·인스타 링크. 74층 투숙 등 실체험은 있음"
+  },
+  {
+    "id": "7-11_fantapixx_224335882847",
+    "sponsored": true,
+    "sponsored_type": "affiliate",
+    "slop": false,
+    "confidence": "high",
+    "evidence": [
+      "▼ 할인쿠폰팩 받기 ▼ (여기어때 / 파트너 쿠폰)",
+      "아래 링크를 통해 할인쿠폰팩을 받으신 다음"
+    ],
+    "notes": "여기어때 '파트너 쿠폰' 명시+onelink 예약링크 상·하단 반복. 객실·수영장 요금표·조식 등 실투숙 기반 상세 서술이라 slop 아님"
+  },
+  {
+    "id": "7-12_modilog__224252860758",
+    "sponsored": false,
+    "sponsored_type": "none",
+    "slop": false,
+    "confidence": "high",
+    "evidence": [
+      "남자친구와 5주년 기념으로 떠난 부산 여행!",
+      "치약을 안챙겨가서 룸서비스로 요청드렸는데 4,000원"
+    ],
+    "notes": "상업 링크·고지 없음. 924호 뷰, 대여물품, 편의점 가격 비교 등 실경험 디테일 풍부"
+  }
+]

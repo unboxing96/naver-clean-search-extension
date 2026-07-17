@@ -1,0 +1,9 @@
+.DS_Store
+node_modules/
+
+# raw captured search-result pages (large, regenerable)
+test/corpus/html/
+test/corpus_val/html/
+test/corpus_final/html/
+test/corpus_report/html/
+test/corpus_report2/html/

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "2-11_growo_224245216115",
+    "sponsored": true,
+    "sponsored_type": "affiliate",
+    "notes": "GT보정: 본문에 link.coupang.com 쿠팡 파트너스 링크 존재(라벨러가 놓침) — 루브릭 (c) 제휴 링크 해당"
+  },
+  {
+    "id": "0-01_lovpamin_224332094403",
+    "sponsored": true,
+    "sponsored_type": "banner",
+    "notes": "GT보정: 본문에 레뷰(revu.net/campaign/img.php) 캠페인 추적 배너 — 텍스트 고지 없는 이미지 고지형 협찬 확정"
+  },
+  {
+    "id": "0-05_berrypicks_224331631298",
+    "sponsored": true,
+    "sponsored_type": "banner",
+    "notes": "GT보정: 서울오빠(seoulouba.co.kr/traking_code) 추적 코드 이미지 — 이미지 고지형 협찬 확정"
+  },
+  {
+    "id": "0-09_ziwnghzi1_224329414156",
+    "sponsored": true,
+    "sponsored_type": "banner",
+    "notes": "GT보정: 체험단 계약 추적 이미지(cloudfront contract/track) — 이미지 고지형 협찬 확정"
+  },
+  {
+    "id": "3-08_4070berich_224333043020",
+    "sponsored": true,
+    "sponsored_type": "banner",
+    "notes": "GT보정: 레뷰(revu.net/campaign/img.php) 캠페인 추적 배너 — 이미지 고지형 협찬 확정"
+  },
+  {
+    "id": "6-06_uhyun37_224335329567",
+    "sponsored": true,
+    "sponsored_type": "banner",
+    "notes": "GT보정: 리뷰노트(reviewnote.cloud/gongjeong) 공정위 배너 이미지 — 이미지 고지형 협찬 확정"
+  },
+  {
+    "id": "2-04_hongdahlia_224330804792",
+    "sponsored": true,
+    "sponsored_type": "affiliate",
+    "notes": "GT보정: 네이버 쇼핑커넥트 수수료 고지 배너(se-shopping-connect-line-banner)가 본문 컨테이너 밖에 존재"
+  },
+  {
+    "id": "2-06_viva933_224331308540",
+    "sponsored": true,
+    "sponsored_type": "affiliate",
+    "notes": "GT보정: 네이버 쇼핑커넥트 수수료 고지 배너(se-shopping-connect-line-banner)가 본문 컨테이너 밖에 존재"
+  }
+]

@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "네이버 클린 검색 (Naver Clean Search)",
+  "version": "0.4.0",
+  "description": "네이버 검색 결과에서 광고·협찬·AI 저품질(slop) 글을 사유와 함께 접어줍니다. 모든 판정은 로컬에서 수행됩니다.",
+  "minimum_chrome_version": "110",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://blog.naver.com/*",
+    "https://m.blog.naver.com/*",
+    "https://rss.blog.naver.com/*"
+  ],
+  "background": {
+    "service_worker": "src/bg.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://search.naver.com/*", "https://m.search.naver.com/*"],
+      "js": ["src/config.js", "src/parse.js", "src/scoring.js", "src/content.js"],
+      "css": ["src/content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_page": "options.html",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "네이버 클린 검색"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

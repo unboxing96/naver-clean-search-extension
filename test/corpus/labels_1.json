@@ -1,0 +1,218 @@
+[
+  {
+    "id": "2-01_da_young1480_224282523569",
+    "sponsored": false,
+    "sponsored_type": "none",
+    "slop": true,
+    "confidence": "high",
+    "evidence": ["✔만족도: ★★★★★ 4.6 / 5.0", "커뮤니티 검증이 가장 두꺼운 제품"],
+    "notes": "직접 사용·구매 경험 없이 커뮤니티 여론·스펙·쿠팡 리뷰 비율을 짜깁기한 TOP7 순위글. 별점·만족도 수치 출처 불명(자체 생성 추정), ✔ 불릿 템플릿 반복"
+  },
+  {
+    "id": "2-02_happyluck1123_224331771087",
+    "sponsored": true,
+    "sponsored_type": "affiliate",
+    "slop": true,
+    "confidence": "medium",
+    "evidence": ["■구매는 여기서 하면 좋지요■", "삼성 공식 자료에 따르면"],
+    "notes": "naver.me 쇼핑커넥트형 구매링크 5건 반복 배치. 순위 본문은 공식 스펙·가격 재정리로 대상 제품 실사용 경험 없음(과거 1종 구매 후기는 별도 링크). 문체는 사람 글"
+  },
+  {
+    "id": "2-03_game_gallery_224335220473",
+    "sponsored": true,
+    "sponsored_type": "disclosure",
+    "slop": true,
+    "confidence": "high",
+    "evidence": ["원고료를 제공받아 작성했으며", "판매 발생 시 수수료를 제공받습니다"],
+    "notes": "원고료+쇼핑커넥트 수수료 이중 고지. 실사용 없이 공식 스펙 재서술('~라고 이해하시면 됩니다' 반복), 목차·스펙표 템플릿형 원고"
+  },
+  {
+    "id": "2-04_hongdahlia_224330804792",
+    "sponsored": true,
+    "sponsored_type": "affiliate",
+    "slop": false,
+    "confidence": "medium",
+    "evidence": ["소량재고 새상품 최강 스펙", "🔎갤럭시북5 프로 16인치 32기가 자세히 보기"],
+    "notes": "동일 구매링크 3회 등 naver.me 링크·혜택가 표 반복(쇼핑커넥트형). 매장 상담 일화는 구체적이나 '구매했다'면서 사용감은 전부 '~해 보여요'로 서술 — 실구매 의심"
+  },
+  {
+    "id": "2-05_jdpark43_224329724540",
+    "sponsored": false,
+    "sponsored_type": "none",
+    "slop": true,
+    "confidence": "high",
+    "evidence": ["쉽게 정리해 보겠습니다", "#사진편집노트북 #사진보정노트북"],
+    "notes": "13,000자 내내 특정 제품·개인 일화 전무한 일반 사양론. 이모지 소제목(💻🧩📷✅✨)·표·체크리스트 구조에 같은 RAM/SSD 조언을 구간별로 재탕, 해시태그 24개"
+  },
+  {
+    "id": "2-06_viva933_224331308540",
+    "sponsored": true,
+    "sponsored_type": "affiliate",
+    "slop": false,
+    "confidence": "high",
+    "evidence": ["갤럭시북5 프로 최저가 할인 혜택받기", "모든 혜택 포함 기준으로 최종 혜택가가 190만원대"],
+    "notes": "naver.me 구매링크 약 8회 반복+최저가 유도 문구. 다만 피앙세 10년 노트북 교체, 매장 상담 후 멘붕 등 실제 경험 서사가 구체적이라 slop 아님"
+  },
+  {
+    "id": "2-07_envyorange_224322783189",
+    "sponsored": true,
+    "sponsored_type": "affiliate",
+    "slop": true,
+    "confidence": "medium",
+    "evidence": ["이걸 눌러보는 게 읽는 분께도 이득", "FAQ Q. 삼성 감사페스티벌은 어디서 확인하나요?"],
+    "notes": "쇼핑커넥트형 링크 2건+명시적 클릭 유도. 핵심요약 표·추천/비추천·FAQ·마무리의 전형적 템플릿 구조로 행사 홍보가 목적, 개인 일화(메모리 90%)는 도입부 소품 수준"
+  },
+  {
+    "id": "2-08_newkiller33_224327655843",
+    "sponsored": true,
+    "sponsored_type": "affiliate",
+    "slop": true,
+    "confidence": "medium",
+    "evidence": ["궁금하신 분들은 아래 링크를 눌러주세요!", "2026년 6월 최저가 순으로 정리했어요"],
+    "notes": "게이밍엔 삼성이 부적합하다면서 글 말미에 삼성 쇼핑커넥트 링크 삽입+클릭 유도. 5개 모델 실사용 없이 TGP·스펙 자료를 재구성한 순위글(📌 이모지 소제목). 글 자체는 정보 밀도 높은 편"
+  },
+  {
+    "id": "2-09_dawnmart_224331597707",
+    "sponsored": true,
+    "sponsored_type": "disclosure",
+    "slop": true,
+    "confidence": "high",
+    "evidence": ["네이버 브랜드 커넥트 협찬 포스팅입니다", "모델로 소개되고 있습니다"],
+    "notes": "브랜드 커넥트 협찬 고지. 실사용 서술 전무, 공식 스펙을 보도자료식으로 재서술('언급되어 있습니다')한 원고형 글. 말미 쇼핑커넥트 구매링크"
+  },
+  {
+    "id": "2-10_newkiller33_224326249474",
+    "sponsored": true,
+    "sponsored_type": "affiliate",
+    "slop": true,
+    "confidence": "medium",
+    "evidence": ["상세정보가 궁금하신 분들은 아래 링크를 눌러주세요", "[혜택가 118만] 삼성전자 갤럭시북4 프로"],
+    "notes": "순위 5종 중 삼성 제품에만 구매링크+클릭 유도(2-08과 동일 저자·패턴). 실사용 없이 스펙·최저가 자료를 재구성한 순위글이나 문장 완성도는 높음"
+  },
+  {
+    "id": "2-11_growo_224245216115",
+    "sponsored": false,
+    "sponsored_type": "none",
+    "slop": true,
+    "confidence": "high",
+    "evidence": ["안녕하세요 김개재 입니다. 안녕하세요 김개재 입니다.", "본 포스팅이 작은 도움이 되었길 바랍니다"],
+    "notes": "인사말 중복 붙여넣기 흔적, 특정 제품·개인 경험 없이 '~수 있는데요/~수 있습니다' 헤지 반복의 두루뭉술 사양 일반론. 서론-목차-마무리 정형 구조"
+  },
+  {
+    "id": "2-12_aoutworld_224301226898",
+    "sponsored": false,
+    "sponsored_type": "none",
+    "slop": true,
+    "confidence": "high",
+    "evidence": ["저는 직접 모든 제품을 사용해보지는 않았지만", "3줄 요약"],
+    "notes": "무경험 자인. 체크리스트 10항·실수 5가지·FAQ 5문·3줄요약·해시태그 대량 등 전형적 생성형 정보글 구조, 구체 모델 없이 등급 일반론만 반복"
+  },
+  {
+    "id": "3-01_qkqn007_224328126539",
+    "sponsored": true,
+    "sponsored_type": "affiliate",
+    "slop": false,
+    "confidence": "medium",
+    "evidence": ["link.coupang.com", "세일가 35,990원"],
+    "notes": "쿠팡 파트너스 링크 2회+naver.me 스토어 링크 2회 반복이나 파트너스 대가 고지 문구 없음. 링크 제품(100억 30캡슐)이 리뷰 제품(코스트코 500억 100캡슐)과 다른 전형적 제휴 삽입. 갈아탄 이유·캡슐 크기·세일가 등 실사용 서술은 구체적이라 slop 아님"
+  },
+  {
+    "id": "3-02_jongha3846_224338913979",
+    "sponsored": false,
+    "sponsored_type": "none",
+    "slop": true,
+    "confidence": "medium",
+    "evidence": ["*구매율 1등 브랜드 : 2025년 한국건강기능식품협회", "배변 습관 개선 효과가 확인되었다고 해요"],
+    "notes": "위장협찬 의심 강함: 광고 소재식 각주·인체적용시험 문구를 그대로 옮긴 컬리X종근당 캠페인성 글(3-09와 동일 문구·각주·링크). 제품 서술이 전부 '~라고 해요' 전언이고 실사용 구체성 없음, 도입 일화는 범용 프레임"
+  },
+  {
+    "id": "3-03_muzzi93_224338509182",
+    "sponsored": false,
+    "sponsored_type": "none",
+    "slop": false,
+    "confidence": "high",
+    "evidence": ["저는 최종적으로 컬처렐 유산균으로 선택했습니다", "선물받아서 한번 먹어봤어요ㅎㅎ"],
+    "notes": "7종 각각 가격·갈아탄 이유·중단 사유(드시모네 가격)가 구체적인 내돈내산 편력기. 구매링크·대가 고지 없음. ✅📌 불릿은 있으나 진짜 경험 기반"
+  },
+  {
+    "id": "3-04_aahh04_224331907641",
+    "sponsored": false,
+    "sponsored_type": "none",
+    "slop": false,
+    "confidence": "high",
+    "evidence": ["지금은 4개월째 꾸준히 복용하고 있어요", "쿠폰적용하면 130,000원에 구매할 수 있어요"],
+    "notes": "말미 공식스토어 naver.me 링크 1건(쇼핑커넥트 가능성)이나 반복·구매 유도 없음. 4개월 복용, 구매가, 임신 경과 연계 포스팅 등 실사용 맥락 풍부"
+  },
+  {
+    "id": "3-05_gitsi_224257168215",
+    "sponsored": false,
+    "sponsored_type": "none",
+    "slop": false,
+    "confidence": "medium",
+    "evidence": ["가장 먼저 손이 갈 예정이다", "1,700만개를 돌파한"],
+    "notes": "위장협찬 의심: '효능 후기' 제목이지만 실제로는 섭취 전 개봉기('먹어주기로 했다', '대신할 예정' 등 예정형)+브랜드 마케팅 포인트(누적판매·크리스찬한센·특수용기·모델 공유) 나열. 다만 영양제 조합 등 생활 맥락과 문체는 실제 개인 글"
+  },
+  {
+    "id": "3-06_kjsw444_224334050610",
+    "sponsored": false,
+    "sponsored_type": "none",
+    "slop": true,
+    "confidence": "high",
+    "evidence": ["① 리스펙타 균주 적용 여부", "④ 첨가물과 노케스템 표시"],
+    "notes": "위장광고 원고 의심 강함: 특정 브랜드 전용 마케팅 용어(리스펙타·노케스템·WCS)를 일반적인 '고르는 기준'처럼 제시. 제품명·실사용 경험 전무, 보장균수 설명을 4·5·7절에서 재탕, 목차·번호 목차의 정형 구조"
+  },
+  {
+    "id": "3-07_panda754_224319187639",
+    "sponsored": false,
+    "sponsored_type": "none",
+    "slop": true,
+    "confidence": "high",
+    "evidence": ["제가 3개월 동안 챙겨 먹으며 느낀 변화", "2026.06.구매확정"],
+    "notes": "경험 조작 의심: 제목 '2개월', 본문 '3개월'·'두 달' 혼재, 말미 구매확정이 2026.06(작성 약 1개월 전)로 시간선 모순. 제품명 숨긴 채 GLP-1·체지방 기능성 소구 반복 후 퓨어슬림 구매인증 노출 — 위장광고 의심. '유산균 추천' 검색어 부자연 반복"
+  },
+  {
+    "id": "3-08_4070berich_224333043020",
+    "sponsored": false,
+    "sponsored_type": "none",
+    "slop": false,
+    "confidence": "medium",
+    "evidence": ["제품을 받은 뒤 바로 냉장고에 넣어", "세계 최초 국내시장 런칭"],
+    "notes": "체험단성 위장협찬 의심: 신제품 출시 홍보 구성(✔ 마케팅 불릿)+공식스토어·브랜드 인스타 링크, '제품을 받은 뒤' 표현, 내돈내산 언급 없음. 일주일 섭취 루틴·촬영 서술은 실제 경험으로 보임"
+  },
+  {
+    "id": "3-09_andher_224335545012",
+    "sponsored": false,
+    "sponsored_type": "none",
+    "slop": true,
+    "confidence": "medium",
+    "evidence": ["사진으로 봤을 때도 크기가 작아 보여서", "지금 바로 컬리에서 ‘락토핏 솔루션 프라임’을 검색해"],
+    "notes": "위장협찬 의심 강함: 3-02와 동일 캠페인 각주(*구매율 1등)·특장점·인체적용시험 문구·컬리 링크 재사용. '사진으로 봤을 때' 등 실물 경험 부재 정황, 가족 프레임 위에 광고 소재 재조합"
+  },
+  {
+    "id": "3-10_ksj720508_224322744065",
+    "sponsored": false,
+    "sponsored_type": "none",
+    "slop": true,
+    "confidence": "medium",
+    "evidence": ["장내 GLP-1 증가 → 포만감 향상", "체지방 수치가 조금씩 움직이기 시작했거든요"],
+    "notes": "위장광고 의심: 제품명 끝까지 미공개인 채 특정 조합(람노서스GG+카테킨+낙산균)·GLP-1 기전 소구를 반복 — 3-07과 동일 계열 캠페인 추정, 복용법(아침저녁 식전 1알)도 동일. 두 달 변화 서술은 검증 가능한 구체성(제품·수치·사진 맥락) 부족"
+  },
+  {
+    "id": "3-11_hongsamlog_224330788360",
+    "sponsored": false,
+    "sponsored_type": "none",
+    "slop": false,
+    "confidence": "medium",
+    "evidence": ["brand.naver.com/bifio", "인스타그램 공식계정 @bifio_official"],
+    "notes": "체험단성 위장협찬 의심 강함: 브랜드 스토어·공식 인스타 링크, 콜드체인·프로킵 공법·신선 원칙 등 마케팅 문구 전면 배치, 구매 언급 전무('아이스박스가 도착'). 수령·개봉·섭취 루틴과 문체는 실제 개인 작성"
+  },
+  {
+    "id": "3-12_wonderful00__224318514012",
+    "sponsored": false,
+    "sponsored_type": "none",
+    "slop": false,
+    "confidence": "high",
+    "evidence": ["5개월치 두 통 = 10개월 10만원 주고 샀어요", "네고왕 하면서 할인을 크게 하길래 사봤어용"],
+    "notes": "구매처·가격·복용 습관이 구체적인 실사용 루틴 공유글. 말미 이너시아 구매링크(naver.me) 1건은 쇼핑커넥트 가능성 있으나 반복·유도 없음"
+  }
+]

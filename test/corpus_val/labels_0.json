@@ -1,0 +1,218 @@
+[
+  {
+    "id": "0-01_ar_reum_m_224332200638",
+    "sponsored": false,
+    "sponsored_type": "none",
+    "slop": false,
+    "confidence": "high",
+    "evidence": ["입덧으로 고생하는 동생을 위해 바로 물냉면 주문", "✔ Set2. 통삼겹살 + 목살 - 28,800원"],
+    "notes": "고지 없음. 동행(임산부 동생) 일화, 주문 내역·가격 등 실제 방문 디테일 구체적"
+  },
+  {
+    "id": "0-02_rlatkghd34_224326574179",
+    "sponsored": false,
+    "sponsored_type": "none",
+    "slop": true,
+    "confidence": "high",
+    "evidence": ["오늘은 ... 맛집들을 소개해 드리려고 합니다", "2026년 최신 현황과 정확한 위치 주소를 반영한"],
+    "notes": "유명 노포 8곳 정보 재조합 리스티클. 개인 방문 일화 전무, GPT식 서론-번호목차-마무리 인사 구조, 해시태그 대량 살포"
+  },
+  {
+    "id": "0-03_dreamclock33_224327987204",
+    "sponsored": false,
+    "sponsored_type": "none",
+    "slop": true,
+    "confidence": "medium",
+    "evidence": ["리뷰 이벤트로 받은 아이스크림까지", "추천하는 수원 가성비 무한리필 맛집이에요"],
+    "notes": "위장협찬 의심: 매 단락 끝 '수원 ○○ 맛집' 키워드 삽입(가성비/무한리필/다이어트/셀프바/점심 등), 업체 정보 상세 안내, '우연히 단골' 프레이밍. 고지 없어 sponsored=false 유지"
+  },
+  {
+    "id": "0-04_sings_day_224330670142",
+    "sponsored": false,
+    "sponsored_type": "none",
+    "slop": false,
+    "confidence": "high",
+    "evidence": ["내돈내산 로컬 칼국수집이었어요", "두 종류 다 좋아해서 각각 1번씩 리필해서"],
+    "notes": "내돈내산 명시, 다대기 패스·김치 리필 등 실제 취식 디테일"
+  },
+  {
+    "id": "0-05_lovely_kkong_224332311397",
+    "sponsored": false,
+    "sponsored_type": "none",
+    "slop": true,
+    "confidence": "medium",
+    "evidence": ["@ 글/사진 바닐라라떼", "둘이 가면 푸짐하게 즐길 수 있는, 원천동 맛집 삼성동맛집"],
+    "notes": "위장협찬(기자단 원고) 의심: 글/사진 필명 서명, 제목·본문 키워드 도배(원천동밥집/삼성동맛집 등), '~좋을 것 같아요' 추측형 서술 다수로 실취식 여부 불명확. 고지 없어 sponsored=false 유지"
+  },
+  {
+    "id": "0-06_hogoust_224323277311",
+    "sponsored": false,
+    "sponsored_type": "none",
+    "slop": true,
+    "confidence": "high",
+    "evidence": ["구글 리뷰 데이터로 검증했습니다!", "인기를 끌고 있다고 알려져 있습니다"],
+    "notes": "구글 평점·리뷰 데이터 재조합 리스티클. 방문 경험 없음('~라는 후기가 많아요' 전언체), 이모지 헤더·표·저장 유도 등 전형적 저품질 구조"
+  },
+  {
+    "id": "0-07_am9-25_224295271341",
+    "sponsored": false,
+    "sponsored_type": "none",
+    "slop": true,
+    "confidence": "medium",
+    "evidence": ["결국 현지인 추천 리스트까지 찾아보게 되더라고요", "위치 : ... 대표 메뉴 : 수육나베 21,000원"],
+    "notes": "클릭베이트 제목(\"수원 사람들은 이미 다 안다\"), 5곳 모두 위치+대표메뉴 템플릿에 형식적 한 줄 감상만 부착. 실방문 근거(날짜·동행·지출) 전무한 짜깁기형으로 판단"
+  },
+  {
+    "id": "0-08_comic202_224334461959",
+    "sponsored": false,
+    "sponsored_type": "none",
+    "slop": false,
+    "confidence": "high",
+    "evidence": ["치즈는 넉넉하게 두 장이나 주셔서", "부대찌개 11,000원 라면 사리 1,000원"],
+    "notes": ""
+  },
+  {
+    "id": "0-09_nb317_224335832111",
+    "sponsored": false,
+    "sponsored_type": "none",
+    "slop": false,
+    "confidence": "high",
+    "evidence": ["어른 5명, 아기 4명에서 왔는데", "인도 친구가 알아서 맛돌이로만 메뉴를 골라줘서"],
+    "notes": "SEO용 키워드 라인 반복은 있으나 동행 구성·메뉴별 실취식 감상이 매우 구체적인 진짜 후기"
+  },
+  {
+    "id": "0-10_tidls1992_224335864891",
+    "sponsored": false,
+    "sponsored_type": "none",
+    "slop": false,
+    "confidence": "high",
+    "evidence": ["짝꿍이 한 입 먹더니 \" 밥 시키자! \"", "먹다 보니 부족한 거 같아서 추가로 1인분 주문"],
+    "notes": "가게의 '리뷰 작성 시 냉면 증정' 이벤트를 정보로 언급했으나 대가성 고지는 아님. 실방문 디테일 구체적"
+  },
+  {
+    "id": "0-11_x_eunnn_224335653173",
+    "sponsored": false,
+    "sponsored_type": "none",
+    "slop": false,
+    "confidence": "high",
+    "evidence": ["개인적으로 햄이 좀 아쉬웠어요", "스페셜 소고기 쌀국수(17,000원)"],
+    "notes": "재방문 단골 후기, 단점 언급 포함"
+  },
+  {
+    "id": "0-12_kwakcheol_224329736435",
+    "sponsored": false,
+    "sponsored_type": "none",
+    "slop": false,
+    "confidence": "high",
+    "evidence": ["볶음밥: 9,000원 간짜장: 9,000원", "다른 메뉴들도 하나씩 도장 깨기해보려구요"],
+    "notes": ""
+  },
+  {
+    "id": "1-01_dhej0212_224329636296",
+    "sponsored": false,
+    "sponsored_type": "none",
+    "slop": true,
+    "confidence": "high",
+    "evidence": ["처음 경주를 찾는 분들도 그대로 참고하기 좋게", "구분 내용 주소 경북 경주시 인왕동 839-1"],
+    "notes": "7개 명소의 운영시간·입장료·주차 표 나열 + 두루뭉술한 한두 줄 설명. 방문 경험 서술 전혀 없는 순수 정보 재조합 SEO 글"
+  },
+  {
+    "id": "1-02_cozy_uzy_224336335120",
+    "sponsored": true,
+    "sponsored_type": "affiliate",
+    "slop": false,
+    "confidence": "medium",
+    "evidence": ["엑스포대공원 입장권 최저가 링크", "경주시티호텔 가격 확인"],
+    "notes": "협찬 고지는 없으나 마이리얼트립 단축링크(myrealt.rip) '최저가 링크'와 숙소 '가격 확인' 링크 삽입 → 제휴 수익형 판단. 여행 자체는 실제 다녀온 기록(식당·숙소 솔직 평가 포함)이라 slop 아님"
+  },
+  {
+    "id": "1-03_hwan1155_224301858083",
+    "sponsored": false,
+    "sponsored_type": "none",
+    "slop": true,
+    "confidence": "high",
+    "evidence": ["오늘 저의 친절한 경험담이 여러분의 여행 계획에", "모두 행복한 여행 하세요 짜이찌엔! 💕"],
+    "notes": "'직접 다녀온'을 표방하나 동행·비용·시간대 등 개인 구체성 전무. 문장마다 이모지 남발, 미사여구 위주 GPT식 서론-BEST목차-공감댓글 구걸 마무리. 사진 6장으로 1박2일 서술"
+  },
+  {
+    "id": "1-04_mk990911_224333029107",
+    "sponsored": true,
+    "sponsored_type": "affiliate",
+    "slop": false,
+    "confidence": "medium",
+    "evidence": ["👉 라한셀렉트 경주 예약하기", "👉 소노캄 경주 예약하기"],
+    "notes": "고지 없음. 목차에 숙소 추천을 병기하고 호텔 2곳 '예약하기' CTA 링크 + 선택 가이드로 유도하는 제휴링크형 구성. 카페 아를 메뉴, 지금돼지 일화 등 경험 자체는 진짜로 보임"
+  },
+  {
+    "id": "1-05_roroworld11_224262686396",
+    "sponsored": false,
+    "sponsored_type": "none",
+    "slop": false,
+    "confidence": "high",
+    "evidence": ["탁월 한 병 구매해서 저녁에 콜키지로 마셨는데", "아쉽게도 이번에는 대릉원 사진을 담지 못했어요"],
+    "notes": "'경주 1박2일코스' 키워드 반복이 많은 SEO형 문체이나 막걸리 구매, 사진 못 찍은 고백, 소품샵 가격 촌평 등 실제 경험 구체적"
+  },
+  {
+    "id": "1-06_soso_common_day_224311208584",
+    "sponsored": false,
+    "sponsored_type": "none",
+    "slop": false,
+    "confidence": "high",
+    "evidence": ["오전 7시 반쯤 도착했는데 문을 열기 전이었다", "일찍 왔다가 허탕 칠 줄이야!ㅎㅎ"],
+    "notes": "개장 전 도착해 입장 못 한 실패담 포함, 장단점·총평까지 솔직한 실방문 기록"
+  },
+  {
+    "id": "1-07_jongchul2180_224308067411",
+    "sponsored": false,
+    "sponsored_type": "none",
+    "slop": false,
+    "confidence": "medium",
+    "evidence": ["우리 첫째 아들도 신기한지 첨성대 앞에서", "주변소음 걱정 없이 엄빠도 편하게"],
+    "notes": "위장협찬 의심: 코스 글에 특정 펜션(마카롱 키즈풀빌라)을 끼워 극찬 일변('무조건 여기')하고 상세 후기로 링크 유도. 고지 없어 false 유지. 아이 반응 등 가족여행 경험은 실제로 보임"
+  },
+  {
+    "id": "1-08_84phoebe_224330438994",
+    "sponsored": false,
+    "sponsored_type": "none",
+    "slop": false,
+    "confidence": "high",
+    "evidence": ["남편 뒷모습 멋짐 🫶🏻", "분위기가 너무 좋아서 한참을 멍하니 바라봤어요"],
+    "notes": "남편 동행 노을 나들이 실기록 + 미디어아트 상영시간 정보 정리"
+  },
+  {
+    "id": "1-09_jsmjsm0424_224334627022",
+    "sponsored": true,
+    "sponsored_type": "disclosure",
+    "slop": false,
+    "confidence": "high",
+    "evidence": ["#협찬", "마술사님이 직접 만든 타조 풍선을 받았는데"],
+    "notes": "본문 요금 안내 아래 #협찬 해시태그로 대가성 고지. 아이 동반 방문·마술공연 관람 등 경험 서술은 구체적이라 slop 아님"
+  },
+  {
+    "id": "1-10_rzg5bwt_224313305569",
+    "sponsored": false,
+    "sponsored_type": "none",
+    "slop": false,
+    "confidence": "high",
+    "evidence": ["총 2명 왕복승차권 197,200월", "하... 진짜 절대 절대 추천하고 싶지 않음"],
+    "notes": "내돈내산 명시. 지출 내역, 고깃집 위생 분노 후기, 월정교 혹평 등 광고와 정반대의 날것 경험담"
+  },
+  {
+    "id": "1-11_kwoncharm_e_224331078842",
+    "sponsored": false,
+    "sponsored_type": "none",
+    "slop": false,
+    "confidence": "high",
+    "evidence": ["빛 체험 전시관이 임시 휴관 상태 ㅜㅜ", "방파제 위에 아저씨들이 바다 낚시를 하고 계심"],
+    "notes": "휴관으로 전시 못 본 아쉬움 등 현장 관찰 구체적"
+  },
+  {
+    "id": "1-12_jemw0223_224336152712",
+    "sponsored": false,
+    "sponsored_type": "none",
+    "slop": false,
+    "confidence": "medium",
+    "evidence": ["키 106cm인 첫째가 튜브 없이 바닥을 딛고", "경주키즈풀빌라 '다섯번째키즈풀빌라'"],
+    "notes": "위장협찬 강한 의심: 제목·본문 키워드 도배(경주키즈풀빌라/키즈펜션/펜션추천 반복), 객실 전 층 투어식 홍보 구성, 단점 언급 전무, 방문해 보세요 CTA. 고지 없어 false 유지. 아이 신장·낮잠 등 숙박 경험 자체는 실제로 보임"
+  }
+]

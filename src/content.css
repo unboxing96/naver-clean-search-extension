@@ -1,0 +1,91 @@
+/* 네이버 클린 검색 — UI 스타일 (모두 ncs- 네임스페이스) */
+
+.ncs-removed {
+  display: none !important;
+}
+
+.ncs-hidden {
+  display: none !important;
+}
+
+.ncs-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 6px 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  border: 1px solid #d9dee3;
+  background: #f5f6f8;
+  color: #404a56;
+  font-family: inherit;
+}
+.ncs-bar.ncs-kind-sponsored {
+  border-color: #f0d9b8;
+  background: #fdf6ec;
+  color: #7a5a1e;
+}
+.ncs-bar.ncs-kind-slop {
+  border-color: #cfd8e6;
+  background: #eef2f8;
+  color: #33507a;
+}
+.ncs-bar.ncs-kind-blocked {
+  border-color: #e5c9c9;
+  background: #faf0f0;
+  color: #7a3333;
+}
+
+.ncs-bar .ncs-msg {
+  font-weight: 600;
+}
+.ncs-bar .ncs-detail {
+  opacity: 0.75;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 60%;
+}
+
+.ncs-btn {
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  border-radius: 6px;
+  padding: 2px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  opacity: 0.85;
+}
+.ncs-btn:hover {
+  opacity: 1;
+}
+.ncs-btn.ncs-allow {
+  border-style: dashed;
+  opacity: 0.6;
+}
+
+.ncs-badge {
+  display: inline-block;
+  margin: 0 6px 4px 0;
+  padding: 1px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  background: #fff1d6;
+  color: #8a6413;
+  border: 1px solid #eeddb4;
+  vertical-align: middle;
+}
+
+/* 팝업에서 위치 점프 시 강조 */
+.ncs-flash {
+  animation: ncs-flash-pulse 0.8s ease-in-out 3;
+}
+@keyframes ncs-flash-pulse {
+  0%, 100% { outline: 2px solid transparent; outline-offset: 2px; }
+  50% { outline: 3px solid #2f6b4f; outline-offset: 3px; }
+}
