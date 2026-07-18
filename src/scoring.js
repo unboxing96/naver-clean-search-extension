@@ -317,6 +317,23 @@
       signals.push({ id: 'copied_media', pts: 15, detail: `출처 표기 ${srcCap}회` });
     }
 
+    // 8-0) 외부 호스트 핫링크 사진 — 직접 업로드한 사진은 전부 네이버 CDN에 재호스팅되므로
+    //      본문 사진 절반 이상이 외부 도메인이면 남의 사이트 사진으로 만든 글이 확실
+    //      (클린 최대 관측치는 밈 짤방 3/23장 — 그 위로만 판정)
+    if (cfg.NAVER_IMG_HOST_RE) {
+      const extImgs = imgSrcs.filter(
+        (s) => /^https?:/.test(s) && !cfg.NAVER_IMG_HOST_RE.test(s)
+      ).length;
+      if (extImgs >= 3 && extImgs >= imageCount * 0.5) {
+        score += 25;
+        signals.push({
+          id: 'hotlinked_photos',
+          pts: 25,
+          detail: `외부 사진 ${extImgs}/${imageCount}장`,
+        });
+      }
+    }
+
     // 8-1) 문체 뒤섞임 — 반말 서술체와 합니다체가 한 글에 다수 공존
     //      (번역된 타인 후기를 짜깁기한 글의 특성. 진성 글은 한 문체로 수렴)
     //      declPlain/declFormal은 0)에서 계산.
@@ -436,6 +453,7 @@
     md_residue: '마크다운 잔재(생성문 복붙)',
     llm_structure: '생성문 템플릿 구조',
     copied_media: '퍼온 사진/자료 출처 표기 반복',
+    hotlinked_photos: '본문 사진 대부분이 외부 사이트 핫링크',
     translated_mix: '문체 뒤섞임(번역 후기 짜깁기)',
     photo_click: '사진 클릭 유도(링크 퍼널)',
     ad_copy: '광고 카피 청유문 남발',

@@ -138,6 +138,10 @@
   // 브랜드가 발급한 캠페인 추적 파라미터(nt_source=naver&nt_medium=blog 등) —
   // '내돈내산' 표방과 무관하게 판매 퍼널 링크라는 객관 증거
   NCS.CAMPAIGN_PARAM_RE = /[?&]nt_(source|medium|keyword|detail)=/i;
+
+  // 네이버 자체 이미지 호스팅(직접 업로드·프록시 썸네일·스티커는 전부 여기로 재호스팅됨).
+  // 본문 사진이 이 밖의 도메인이면 = 외부 사이트 사진을 핫링크로 퍼온 것.
+  NCS.NAVER_IMG_HOST_RE = /pstatic\.net|naver\.net|naver\.com/i;
   NCS.AFFILIATE_CTA = [
     '구매하기', '구매하러', '구매 링크', '구매링크', '구입처', '판매처',
     '최저가', '할인쿠폰', '쿠폰팩', '혜택가', '혜택받기', '혜택으로',
