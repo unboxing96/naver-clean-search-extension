@@ -316,5 +316,19 @@ if (FIXTURES_OK) {
   });
 }
 
+// corpus_report3/: 매장 영수증 리뷰 이벤트 서비스를 받은 내돈내산 후기가
+// "리뷰이벤트로 받~" 문구 때문에 협찬 오판된 신고 2건 (2026-07-18)
+if (fs.existsSync(path.join(__dirname, 'corpus_report3', 'html'))) {
+  console.log('# 사용자 신고 회귀 — 매장 리뷰이벤트 사은품은 협찬 아님');
+  for (const id of ['sh_blog96_224338936011', 'oldnewdiff_224343626413']) {
+    t(`진성: ${id} — 협찬 아님 & 접기점수 미만`, () => {
+      const r = judgeFixture('corpus_report3', id);
+      assert(r, '픽스처 없음');
+      assert(!r.sp.sponsored, '협찬 오판: ' + r.sp.matches.join(','));
+      assert(r.sl.score < 70, '접기 점수 도달: ' + r.sl.score);
+    });
+  }
+}
+
 console.log(`\n결과: ${pass} 통과, ${fail} 실패`);
 process.exit(fail ? 1 : 0);
