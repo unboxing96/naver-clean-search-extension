@@ -1,0 +1,150 @@
+[
+ {
+  "id": "0-01_jisunddung_224340123178",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "confidence": "high",
+  "evidence": [
+   "저는 6번째(?) 방문입니당 😚",
+   "입장까지 3-40분정도 걸렸구욧..☆ 이젠 웨이팅없인 먹기 힘든 곳..",
+   "밑에 나오는 사진들은 다 다른 날.."
+  ],
+  "notes": "6번째 방문, 캐치테이블 웨이팅, 과거 방문 사진, 단종 메뉴 아쉬움 등 실경험이 매우 구체적. 대가 고지·배너·제휴 링크 전무한 자발적 후기."
+ },
+ {
+  "id": "0-02_bau_1123_224344419156",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "confidence": "medium",
+  "evidence": [
+   "저희는 맨날 다 못 먹어서 포장해가는데 담날 먹으면 숨 죽은 파채에 양념소스가 스며들어있어서 2배로 맛있어요!",
+   "✔️ 순살 후라이드/양념 반반: 26,000원"
+  ],
+  "notes": "반복 방문·포장 습관 등 실경험 정황 있고 대가 근거 없음. ⭐️총평⭐️ 체크리스트 형식은 리뷰 블로거 습관 수준이며 extImgs는 네이버 지도뿐."
+ },
+ {
+  "id": "0-03_youliwert_224261459159",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "confidence": "high",
+  "evidence": [
+   "저희는 평일 월요일 오후 4시쯤 방문했는데요!",
+   "근데 사실 청주사람으로써 인정 못하긴해이보다 더 맛있는 맛집이 얼마나 더많은데...!"
+  ],
+  "notes": "방문 요일·시간, 외관 사진 깜빡한 실수담, 마무리의 솔직한 상대평가까지 실경험 명확. 대가 근거 없음."
+ },
+ {
+  "id": "0-04_wlwlqq1004_224331637844",
+  "sponsored": true,
+  "sponsored_type": "banner",
+  "slop": false,
+  "confidence": "high",
+  "evidence": [
+   "extImgs: https://reviewnote.cloud/gongjeong/v1/image.webp?applyId=6caf10c3-288a-49d8-94d0-070dd6950633",
+   "원래 저는 루꼴라피자를 먹어보고 싶었는데 아들이 페페로니피자를 먹는다고 해서 주문하게 됐어요."
+  ],
+  "notes": "본문에 고지는 없으나 리뷰노트 공정위 배너 이미지가 삽입되어 있어 체험단 대가성 판단. 가족 동행·주문 과정 등 실방문 묘사는 구체적이라 slop 아님."
+ },
+ {
+  "id": "0-05_jane_daily_0_224337742296",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "confidence": "medium",
+  "evidence": [
+   "마침 지난 주말인 2026년 6월 말에 내돈내산으로 가족들과 함께 든든하게 몸보신하러 다녀왔답니다!",
+   "제가 간날 토요일 시세는 1kg 당 48,600원 이였어요!",
+   "상차림(어른) 외 4개 2026.06.영수증"
+  ],
+  "notes": "영수증 인증·당일 시세·소면 국물 아쉬움 등 실경험 근거로 slop=false. 다만 ✅ 나열·방문 전 체크리스트·3줄 요약 등 동일 블로거 반복 템플릿이 GPT식이라 AI 보조 작성 의심(정황만)."
+ },
+ {
+  "id": "0-06_wing_1224_224336560360",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "confidence": "high",
+  "evidence": [
+   "곳곳에 고춧가루가 묻어 있어서 조금 아쉬움이 남았습니다",
+   "대구뽈찜 2인 38,000원 카스 2병 10,000원 새로 1병 5,000원 시원 2병 15,000원"
+  ],
+  "notes": "주문 내역·위생 지적·원산지 보고 메뉴 바꾼 과정 등 실경험 구체적. 말미 해시태그 도배는 SEO 습관이나 기준상 실경험 우선으로 slop=false. 대가 근거 없음."
+ },
+ {
+  "id": "0-07_remnant4x_224339972750",
+  "sponsored": true,
+  "sponsored_type": "disclosure",
+  "slop": false,
+  "confidence": "high",
+  "evidence": [
+   "이번에 체험단으로 방문하게 되었는데 기대했던 것보다 훨씬 만족스러운 식사를 하고 왔어요",
+   "extImgs: https://reviewnote.cloud/gongjeong/v1/image.webp?applyId=d7245155-650c-4eda-9266-5ec7a974c401"
+  ],
+  "notes": "본문에 체험단 방문 명시 + 리뷰노트 공정위 배너까지 이중 근거. 실방문 묘사(도쿠리 메밀차, 전복 서비스)는 구체적이라 slop 아님."
+ },
+ {
+  "id": "0-08_jane_daily_0_224344959284",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "confidence": "medium",
+  "evidence": [
+   "주말 2시10분쯤 방문했는데도, 홀의 70% 가 차있어서 잠깐 대기했다가 입장했답니다!",
+   "청국장보리밥 외 1개 2026.07.영수증"
+  ],
+  "notes": "영수증 인증과 방문 시각·대기 등 실경험 근거로 slop=false. 0-05와 동일한 상호/영업시간/체크리스트/추천 대상 템플릿 반복이라 AI 보조 작성 의심(정황만). 피자·떡갈비 서비스는 전 고객 대상 프로모션이라 대가성 아님."
+ },
+ {
+  "id": "0-09_jane_daily_0_224341116841",
+  "sponsored": true,
+  "sponsored_type": "disclosure",
+  "slop": false,
+  "confidence": "medium",
+  "evidence": [
+   "네이버 리뷰 이벤트에 참여하면 들기름 막국수를 서비스로 받을 수 있어요! 꼬소함 가득한 들기름에 김가루가 듬뿍 올라가서 나오는데",
+   "네이버 영수증 리뷰 이벤트 참여하고 퀄리티 좋은 들기름 막국수도 놓치지 말고 받아보세요.",
+   "산더미오리-2인 2026.07.영수증"
+  ],
+  "notes": "식사 자체는 내돈내산 영수증 인증이나, 리뷰 이벤트 참여로 들기름 막국수를 무료 제공받고 시식 후기까지 작성 — 후기 이벤트 소액 대가 고지에 해당. 실경험 구체적이라 slop 아님(단 0-05/0-08과 동일 GPT식 템플릿 의심)."
+ },
+ {
+  "id": "0-10_39_bom_224338257390",
+  "sponsored": true,
+  "sponsored_type": "banner",
+  "slop": false,
+  "confidence": "high",
+  "evidence": [
+   "extImgs: https://reviewnote.cloud/gongjeong/v1/image.webp?applyId=79b68855-9ea0-4307-a196-62e1172bc63f",
+   "실제로 짝꿍도 여기로 청모하러 온 적 있다고 하더라구요?!"
+  ],
+  "notes": "본문에 고지 문구는 없으나 리뷰노트 공정위 배너 이미지가 삽입되어 체험단 판단. 동행·대화 일화 등 실방문 묘사는 구체적이라 slop 아님."
+ },
+ {
+  "id": "0-11_c_sol27_224341039048",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "confidence": "high",
+  "evidence": [
+   "차돌 넘 좋아하는데 차돌은 넘 질겨서 실망 ㅠㅠ",
+   "디저트는 진짜 별루였어요,,,,,,",
+   "화이트와인은 넘 노맛이라서 버렸어여 ㅠㅠ"
+  ],
+  "notes": "불만 사항을 다수 솔직히 서술한 비판적 실방문 후기. 대가 고지·배너·제휴 링크 전무."
+ },
+ {
+  "id": "0-12_meockbo_224338084283",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "confidence": "high",
+  "evidence": [
+   "다섯명이서 해물탕(大)+칼국수사리2개+해물파전2개+밴댕이회(￦총112,000) 조지니까 다들 배터져하셨어요!",
+   "👎 음식 나오는데 좀 걸리는편"
+  ],
+  "notes": "총 지출액·인원·단점까지 담긴 구어체 실방문 후기. naver.me 링크는 식당 예약 안내 단일 링크로 제휴 퍼널 아님."
+ }
+]

@@ -67,6 +67,11 @@
       matches.push('제휴 링크');
       strength = 2;
     }
+    // 브랜드 캠페인 추적 파라미터(nt_source=naver&nt_medium=blog 등) — 배포 원고의 판매 링크
+    if (cfg.CAMPAIGN_PARAM_RE && linkHrefs.some((h) => cfg.CAMPAIGN_PARAM_RE.test(h))) {
+      matches.push('캠페인 추적 링크');
+      strength = 2;
+    }
     // 구매 유도 문구 수(아래 두 규칙이 공유)
     const ctaCnt =
       (cfg.AFFILIATE_CTA || []).filter((kw) => t.includes(kw)).length +
@@ -187,14 +192,18 @@
     // 0) 경험 근거 선계산 — 아래 신호들의 상쇄 게이트로 쓴다.
     //    expStrong: 강한 경험 표지 종수. journal: 반말 일기체(합니다체 거의 없음) —
     //    생성문은 한국어에서 합니다/요체로 수렴하므로 반말 일기는 실사용 기록일 확률이 높다.
-    const expStrong = (cfg.EXPERIENCE_STRONG || cfg.EXPERIENCE_MARKERS).filter((m) =>
-      text.includes(m)
-    ).length;
+    const expStrong =
+      (cfg.EXPERIENCE_STRONG || cfg.EXPERIENCE_MARKERS).filter((m) => text.includes(m)).length +
+      (cfg.EXPERIENCE_STRONG_RE || []).filter((re) => re.test(text)).length;
     const expWeak = (cfg.EXPERIENCE_WEAK || []).filter((m) => text.includes(m)).length;
     const declAll = (text.match(/[가-힣]다(?=[\s.,!?)])/g) || []).length;
     const declFormal = (text.match(/니다(?=[\s.,!?)])/g) || []).length;
     const declPlain = declAll - declFormal;
-    const journal = declPlain >= 12 && declFormal <= 2;
+    // 상태·단정형("~이다/있다/않다") 위주의 반말은 일기가 아니라 설명체(뉴스·백과 문체의
+    // AI 정보글에 흔함) — 행위 서술 위주일 때만 일기체로 인정한다.
+    const plainState = (text.match(/(이|것이|있|없|않|좋|많|크|높|낮|같)다(?=[\s.,!?)])/g) || [])
+      .length;
+    const journal = declPlain >= 12 && declFormal <= 2 && plainState < declPlain * 0.5;
     // 스크린샷 튜토리얼(홈택스 캡처 따라하기 등): 이미지 밀도 높음 + UI 조작 동사 다수
     // — 직접 해본 작업 기록이므로 경험 서술로 간주. 사진만 퍼온 나열글은 UI 동사가 없어 제외됨.
     const uiVerbs = (text.match(/(클릭|누르|버튼|화면에서|메뉴에서|탭에서)/g) || []).length;
@@ -339,6 +348,28 @@
       signals.push({ id: 'placeholder_residue', pts: 12 });
     }
 
+    // 8-4-1) 원고 지시문 잔재("(여기서부터 흰색으로)") — 배포 원고 복붙 확정 증거
+    if (cfg.SLOP_MANUSCRIPT_RE && cfg.SLOP_MANUSCRIPT_RE.test(text)) {
+      score += 20;
+      signals.push({ id: 'manuscript_residue', pts: 20 });
+    }
+
+    // 8-4-2) GPT 구분선(⸻) 잔재 — 스마트에디터에서 사람이 입력할 일 없는 문자
+    const sepCnt = (text.match(/⸻/g) || []).length;
+    if (sepCnt >= 4) {
+      score += 30;
+      signals.push({ id: 'gpt_separator', pts: 30, detail: `⸻ ${sepCnt}회` });
+    } else if (sepCnt >= 2) {
+      score += 18;
+      signals.push({ id: 'gpt_separator', pts: 18, detail: `⸻ ${sepCnt}회` });
+    }
+
+    // 8-4-3) 한자 숫자 단위 잔재("400万") — 기계 생성/번역 흔적
+    if (/\d\s?万/.test(text)) {
+      score += 10;
+      signals.push({ id: 'hanja_residue', pts: 10 });
+    }
+
     // 8-5) 유사 권위 섹션("전문가 시선" 등) — 익명 권위를 빌린 정보 슬롭 템플릿
     if (cfg.SLOP_AUTHORITY_RE && cfg.SLOP_AUTHORITY_RE.test(text)) {
       score += 8;
@@ -371,7 +402,10 @@
 
     // 9) RSS 글 공장 신호
     if (rss) {
-      if (rss.postsPerDay >= 3) {
+      if (rss.postsPerDay >= 10) {
+        score += 25;
+        signals.push({ id: 'farm_volume', pts: 25, detail: `일 ${rss.postsPerDay}건 발행` });
+      } else if (rss.postsPerDay >= 3) {
         score += 20;
         signals.push({ id: 'farm_volume', pts: 20, detail: `일 ${rss.postsPerDay}건 발행` });
       } else if (rss.postsPerDay >= 1.5) {
@@ -406,6 +440,9 @@
     photo_click: '사진 클릭 유도(링크 퍼널)',
     ad_copy: '광고 카피 청유문 남발',
     placeholder_residue: '이미지 자리표시 캡션 잔재(생성문)',
+    manuscript_residue: '원고 지시문 잔재(배포 원고)',
+    gpt_separator: 'GPT 구분선(⸻) 잔재',
+    hanja_residue: '한자 숫자 단위 잔재(기계 생성)',
     pseudo_authority: '유사 권위 섹션(정보 슬롭 템플릿)',
     search_cta: '즉시 검색/구매 유도 문구',
     engage_begging: '공감/댓글 구걸 상용구',

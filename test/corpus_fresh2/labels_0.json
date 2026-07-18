@@ -1,0 +1,158 @@
+[
+ {
+  "id": "0-01_chrkakdmf12_224343173247",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "confidence": "medium",
+  "evidence": [
+   "출처:네이버",
+   "#총평 ✔️ 참나무 장작 초벌이라 불향이 살아있다. ✔️ 갈매기살이 특히 부드럽고 맛있다.",
+   "이블에서는 살짝만 더 익혀 먹으면 되니 기다리는 시간도 길지 않았어요"
+  ],
+  "notes": "대가 고지·배너·제휴 링크 없어 sponsored=false. 다만 본문 첫머리 '출처:네이버'로 남의 사진 출처 표기, 제목 키워드 도배(맛집 키워드 9개 나열), ✔️ 체크리스트 총평 등 GPT식 템플릿 구조, '이블에서는' 같은 잘려나간 문장 흔적으로 AI/원고 짜깁기 정황이 우세해 slop=true. 단점 체크리스트(불친절/더럽다)는 이례적이라 medium."
+ },
+ {
+  "id": "0-02_mingzz_p_224341149289",
+  "sponsored": true,
+  "sponsored_type": "banner",
+  "slop": false,
+  "confidence": "medium",
+  "evidence": [
+   "https://xn--939au0g4vj8sq.net/_sp/wgs.php?ctf=NDYyNjcxfDIyMTM2OTd8YWRtXzI2OTEyOHw3ODM4MXwyMDI2MDcyMA==",
+   "회 2인 (뭉티기+우럭) 60,000원",
+   "이 건물 도어락에 비밀번호를 치면 열려요! 계단 바로 올라가면 화장실 있답니다!"
+  ],
+  "notes": "extImgs에 퓨니코드 도메인의 wgs.php + base64 추적 파라미터(adm_ 광고주 ID, 날짜 포함) 배너가 박혀 있어 바이럴/체험단 플랫폼 삽입 흔적으로 판단, sponsored=true(banner). 본문 자체는 지출액·화장실 위치·배달 목격 등 실방문 디테일이 풍부해 slop=false. 본문 내 명시 고지는 없어 medium."
+ },
+ {
+  "id": "0-03_rlaektha0317_224338795605",
+  "sponsored": true,
+  "sponsored_type": "banner",
+  "slop": false,
+  "confidence": "high",
+  "evidence": [
+   "https://reviewnote.cloud/gongjeong/v1/image.webp?applyId=75626744-4984-4cfe-ba4c-5ce01a03617d",
+   "옆 테이블에서 불백을 많이 먹길래 저도 주문할까 하다가 안 시켰는데 소 불고기가 나와서 좋았답니당",
+   "겉이 바삭하고 김치 맛은 별로 안 났어요"
+  ],
+  "notes": "extImgs에 리뷰노트(reviewnote) 공정위(gongjeong) 배너 이미지가 있어 체험단 포스팅 근거 명확. 본문은 주문 메뉴·반찬 구성·솔직한 아쉬움(김치전 김치맛 별로) 등 실방문 서술이라 slop=false."
+ },
+ {
+  "id": "0-04_qorduswn00_224341284215",
+  "sponsored": true,
+  "sponsored_type": "banner",
+  "slop": false,
+  "confidence": "high",
+  "evidence": [
+   "https://d3i7y4ugnppb9p.cloudfront.net/contract/track/9b625710-7a7d-11f1-b0b8-efea645e891c/banner-small.png",
+   "저도 바뀌기 이전에 자주 방문했었는데 바뀌고 처음 가봤어요",
+   "돌솥밥 추가는 유료입니다 (3천원)"
+  ],
+  "notes": "extImgs에 contract/track 경로의 캠페인 배너 이미지가 있어 대가성 포스팅(체험단/계약) 근거 명확. 본문은 재방문 이력·유료 추가금·대기공간 등 구체적 실방문 서술이라 slop=false."
+ },
+ {
+  "id": "0-05_comic_luv_224274998303",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "confidence": "high",
+  "evidence": [
+   "이른 저녁을 게장백반을 먹으려고 했는데 갔던 날이 휴무...ㅠㅠㅠㅠ분명 미리 알아봤을때 아니였는데...",
+   "남친 흰옷에 다 튀었어요",
+   "전체적으로 맛있으나 또 먹으러 가진 않을 것 같아요"
+  ],
+  "notes": "배너·제휴 링크·고지 없음. 휴무로 계획 실패, 밥 남겨 후회, 2만보 걷기 등 실패담·구체 일화가 풍부한 개인 여행기. 유튜브 언급은 개인 채널 홍보 수준이라 sponsored 근거 아님."
+ },
+ {
+  "id": "0-06_dkdldbsjfkdsk_224338496658",
+  "sponsored": true,
+  "sponsored_type": "banner",
+  "slop": false,
+  "confidence": "high",
+  "evidence": [
+   "https://reviewnote.cloud/gongjeong/v1/image.webp?applyId=59bc30df-0896-4eeb-ae82-32168f3fda9b",
+   "급랭 삼겹살 12,900 ₩ x 2",
+   "저는 원래 불닭볶음면 안 좋아하거등여.."
+  ],
+  "notes": "extImgs에 리뷰노트 공정위 배너가 있어 체험단 근거 명확. 본문은 가격·아기의자 소독 관찰 등 실방문 디테일과 개성적 문체라 slop=false."
+ },
+ {
+  "id": "0-07_chrkakdmf12_224343944673",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "confidence": "medium",
+  "evidence": [
+   "가격은 한봉다리에 7,000원... 다소 비싸요...",
+   "저는 쪄먹기 귀차나서 여러 개 구매해서 냉동 보관해 두었다가 전자레인지에 살짝 데워 먹으면",
+   "출처:네이버 출처:네이버"
+  ],
+  "notes": "고지·배너·링크 없어 sponsored=false. 제목 키워드 도배와 첫머리 '출처:네이버' 사진 출처 표기가 걸리지만, 가격 불만·냉동 보관 실사용담·품절 주의 등 구체 실경험이 있어 slop=false로 두고 의심 사유만 기록. 판단 경계 사례라 medium."
+ },
+ {
+  "id": "0-08_nekoend_224336531823",
+  "sponsored": true,
+  "sponsored_type": "banner",
+  "slop": false,
+  "confidence": "high",
+  "evidence": [
+   "https://dinnerqueen.net/reviews/image/1418776_footer.jpg",
+   "숙성 모듬회 (1인 코스)랑 다른 점은 숙성회 리필이 불가하고",
+   "저희가 방문했을 때는 주차 등록 따로 없이 그냥 나가면 된다고 하셨어요!"
+  ],
+  "notes": "extImgs에 디너의여왕(dinnerqueen) 체험단 푸터 배너가 있어 근거 명확. 본문은 코스 구성·주차·와이파이 등 실방문 서술이나 일방적 극찬 톤은 체험단 특성. slop 판단 근거는 없어 false."
+ },
+ {
+  "id": "0-09_mayoonaizz_224338171640",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "confidence": "high",
+  "evidence": [
+   "사실 수요일부터 전화했거든요.. 그치만 만석으로 예약 실패 ㅜ",
+   "사장님이 한시간안에 먹고 갈수 있어? 그럼 들어와 하시길래 바로 들어갔어요",
+   "생고기 한접시 25,000원 입니다"
+  ],
+  "notes": "배너·고지·제휴 링크 없음. 예약 실패담, 사장님과의 대화, 지출 내역, 한 시간 제한 입장 등 구체적 실경험이 뚜렷한 개인 후기."
+ },
+ {
+  "id": "0-10_rlaektha0317_224344272976",
+  "sponsored": true,
+  "sponsored_type": "banner",
+  "slop": false,
+  "confidence": "high",
+  "evidence": [
+   "https://reviewnote.cloud/gongjeong/v1/image.webp?applyId=807daf50-97b3-4991-820f-80529a677c05",
+   "판소바(곱 +1000) 들기름소바 냉소바 돈까스 열무비빔밥",
+   "주말 점심에 방문했더니 웨이팅이 있었어요!"
+  ],
+  "notes": "extImgs에 리뷰노트 공정위 배너가 있어 체험단 근거 명확(0-03과 동일 블로거). 가족 4인 주문 구성·가격·웨이팅 등 실방문 서술이라 slop=false. 해시태그 도배는 SEO 습관 수준."
+ },
+ {
+  "id": "0-11_jhyj260404_224343219148",
+  "sponsored": true,
+  "sponsored_type": "banner",
+  "slop": false,
+  "confidence": "high",
+  "evidence": [
+   "https://d3i7y4ugnppb9p.cloudfront.net/contract/track/1c8f1800-7c4a-11f1-85db-1f1004a36c63/banner-small.png",
+   "무려 '대한민국 한식대가' 인증서와 사단법인 대한인증한식협회에서 주최한 대회에서 받은 '금상' 상장이 똭!",
+   "먹기 전부터 무한 신뢰감이 상승했습니다"
+  ],
+  "notes": "extImgs에 contract/track 캠페인 배너(0-04 봄설과 동일 패턴·동일 업체)가 있어 대가성 근거 명확. 광고 카피에 가까운 일방적 극찬 톤과 정형화된 소제목 구조가 있으나 셀프바 품목·판매 반찬 등 실방문 디테일이 있어 slop=false, 의심 사유만 기록."
+ },
+ {
+  "id": "0-12_yobodiary_224278019697",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "confidence": "high",
+  "evidence": [
+   "**\"관광객용 맛집이 아니라 진짜 현지인 맛집\"**이다.",
+   "⸻📋 벽 메뉴판",
+   "요즘 이것저것 다 파는 집보다이렇게 메뉴 단순한 집이 오히려 더 신뢰감 가는 거 알지?"
+  ],
+  "notes": "마크다운 볼드(**...**)가 렌더링되지 않은 채 남아 있고 ⸻ 구분선·이모지 소제목(📍/📋/🍲/💬 총평) 등 GPT 출력 붙여넣기 흔적이 뚜렷. 날짜·동행·지출 등 실방문 정황 없이 일반론적 서술 위주라 slop=true. 배너·고지 없어 sponsored=false."
+ }
+]
