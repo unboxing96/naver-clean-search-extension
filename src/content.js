@@ -32,6 +32,8 @@
 
   async function setFeedback(post, label) {
     const key = post.blogId + '/' + post.logNo;
+    // 읽기-병합-쓰기: 다른 탭이 먼저 저장한 피드백을 이 탭의 옛 스냅샷으로 덮지 않는다
+    fbMap = (await cacheGet('ncs:feedback')) || fbMap || {};
     if (label) {
       const v = verdictByKey.get(key);
       fbMap[key] = {
@@ -67,10 +69,20 @@
     (fbChipsByKey.get(key) || []).forEach((r) => r.fn());
   }
 
-  function makeFbChips(post, inline) {
+  // 다른 탭/팝업이 피드백을 바꾸면 이 탭의 맵과 칩 표시를 따라 갱신
+  if (hasChrome && chrome.storage && chrome.storage.onChanged) {
+    chrome.storage.onChanged.addListener((changes, area) => {
+      if (area !== 'local' || !changes['ncs:feedback']) return;
+      fbMap = changes['ncs:feedback'].newValue || {};
+      for (const arr of fbChipsByKey.values())
+        arr.forEach((r) => r.wrap.isConnected && r.fn());
+    });
+  }
+
+  function makeFbChips(post) {
     const key = post.blogId + '/' + post.logNo;
     const wrap = document.createElement('span');
-    wrap.className = inline ? 'ncs-fb ncs-fb-inline' : 'ncs-fb';
+    wrap.className = 'ncs-fb';
     wrap.setAttribute('data-ncs-ui', '1');
     const btns = {};
     for (const label of Object.keys(FB_LABELS)) {
@@ -92,6 +104,19 @@
       const cur = fbMap[key] && fbMap[key].label;
       for (const l in btns) btns[l].classList.toggle('ncs-on', cur === l);
     };
+    // 블로그 단위 차단 버튼 — 누르면 이 블로그의 모든 글을 항상 숨김(해제는 팝업/설정)
+    const blockBtn = document.createElement('button');
+    blockBtn.type = 'button';
+    blockBtn.className = 'ncs-fb-btn ncs-fb-block';
+    blockBtn.textContent = '차단';
+    blockBtn.title = '이 블로그(' + post.blogId + ') 항상 숨김 — 해제는 팝업이나 설정에서';
+    blockBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      setBlocked(post.blogId, true);
+    });
+    wrap.appendChild(blockBtn);
+
     // 재렌더로 떨어져 나간 옛 칩의 갱신 함수는 청소하면서 등록
     const arr = (fbChipsByKey.get(key) || []).filter((r) => r.wrap.isConnected);
     arr.push({ wrap, fn: refresh });
@@ -104,7 +129,7 @@
     const c = entry.container;
     if (c.querySelector(':scope > .ncs-fb')) return;
     c.classList.add('ncs-fb-host');
-    c.appendChild(makeFbChips(entry, false));
+    c.appendChild(makeFbChips(entry));
   }
 
   // 툴바 배지·팝업 표시용으로 탭 통계를 백그라운드에 전달
@@ -296,60 +321,7 @@
       .join(' · ');
   }
 
-  function makeBar(container, entry, kindClass, message, detail) {
-    const bar = document.createElement('div');
-    bar.className = 'ncs-bar ' + kindClass;
-    bar.setAttribute('data-ncs-ui', '1');
-
-    const msg = document.createElement('span');
-    msg.className = 'ncs-msg';
-    msg.textContent = message;
-    bar.appendChild(msg);
-
-    if (detail) {
-      const det = document.createElement('span');
-      det.className = 'ncs-detail';
-      det.textContent = detail;
-      bar.appendChild(det);
-    }
-
-    const btnShow = document.createElement('button');
-    btnShow.type = 'button';
-    btnShow.className = 'ncs-btn ncs-show';
-    btnShow.textContent = '보기';
-    btnShow.addEventListener('click', () => {
-      const hidden = container.classList.toggle('ncs-hidden');
-      btnShow.textContent = hidden ? '보기' : '다시 접기';
-    });
-    bar.appendChild(btnShow);
-
-    const btnAllow = document.createElement('button');
-    btnAllow.type = 'button';
-    btnAllow.className = 'ncs-btn ncs-allow';
-    btnAllow.textContent = '이 블로그 항상 허용';
-    btnAllow.addEventListener('click', async () => {
-      const list = new Set(S.allowBlogs || []);
-      list.add(entry.blogId);
-      S.allowBlogs = [...list];
-      if (hasChrome && chrome.storage) {
-        chrome.storage.sync.set({ allowBlogs: S.allowBlogs });
-      }
-      container.classList.remove('ncs-hidden');
-      bar.remove();
-      // 팝업 목록에서도 제거하고 배지 갱신
-      for (let i = collapsedItems.length - 1; i >= 0; i--) {
-        if (collapsedItems[i].blogId === entry.blogId) collapsedItems.splice(i, 1);
-      }
-      sendTabStats();
-    });
-    bar.appendChild(btnAllow);
-
-    bar.appendChild(makeFbChips(entry, true));
-
-    return bar;
-  }
-
-  // 접힌 항목 레지스트리 — 팝업에서 목록 확인/점프용
+  // 숨긴 항목 레지스트리 — 검색 목록에는 표시하지 않고 팝업에서만 확인한다
   const collapsedItems = [];
   let itemSeq = 0;
 
@@ -373,19 +345,47 @@
     c.setAttribute('data-ncs-collapsed', '1');
     const id = ++itemSeq;
     c.setAttribute('data-ncs-id', String(id));
+    c.classList.add('ncs-removed'); // 목록에서 완전히 숨김 — 확인·피드백은 팝업에서
     collapsedItems.push({
       id,
       el: c, // 재렌더로 교체됐는지 확인용(팝업 응답에서는 제외)
       kind: kindClass.replace('ncs-kind-', ''), // sponsored | slop | blocked
+      hidden: true,
       title: titleOf(entry).slice(0, 80),
       blogId: entry.blogId,
       logNo: entry.logNo,
       msg: message,
       detail: (detail || '').slice(0, 160),
     });
-    const bar = makeBar(c, entry, kindClass, message, detail);
-    c.parentNode.insertBefore(bar, c);
-    c.classList.add('ncs-hidden');
+    sendTabStats();
+  }
+
+  // ---- 블로그 차단/해제 (팝업·카드 칩 공용) ----
+  async function setBlocked(blogId, blocked) {
+    const list = new Set(S.blockBlogs || []);
+    if (blocked) list.add(blogId);
+    else list.delete(blogId);
+    S.blockBlogs = [...list];
+    if (hasChrome && chrome.storage) chrome.storage.sync.set({ blockBlogs: S.blockBlogs });
+    if (blocked) {
+      // 이미 화면에 있는 같은 블로그 글도 즉시 숨김
+      for (const [, entry] of entriesByKey) {
+        if (entry.blogId === blogId)
+          collapseItem(entry, 'ncs-kind-blocked', '차단한 블로그 — 숨김', blogId);
+      }
+    } else {
+      for (let i = collapsedItems.length - 1; i >= 0; i--) {
+        const it = collapsedItems[i];
+        if (it.kind === 'blocked' && it.blogId === blogId) {
+          if (it.el) {
+            it.el.classList.remove('ncs-removed');
+            it.el.removeAttribute('data-ncs-collapsed');
+          }
+          collapsedItems.splice(i, 1);
+        }
+      }
+    }
+    sendTabStats();
   }
 
   function badgeItem(entry, text, title) {
@@ -418,33 +418,17 @@
       }
       if (slopCollapse) detailParts.push(labelSignals(sl));
 
-      if (sponsoredHit && S.sponsoredAction === 'hide' && !slopCollapse) {
-        entry.container.classList.add('ncs-removed');
-        entry.container.setAttribute('data-ncs-collapsed', 'hide');
-        // 완전히 숨긴 글도 팝업 목록에 올린다 — 확인·피드백 진입점 유지
-        const id = ++itemSeq;
-        entry.container.setAttribute('data-ncs-id', String(id));
-        collapsedItems.push({
-          id,
-          el: entry.container,
-          kind: 'sponsored',
-          hidden: true,
-          title: titleOf(entry).slice(0, 80),
-          blogId: entry.blogId,
-          logNo: entry.logNo,
-          msg: '협찬·대가성 문구 감지 — 완전히 숨김',
-          detail: detailParts.join(' / ').slice(0, 160),
-        });
-      } else if (sponsoredHit && S.sponsoredAction === 'badge' && !slopCollapse) {
+      if (sponsoredHit && S.sponsoredAction === 'badge' && !slopCollapse) {
         badgeItem(entry, '협찬 의심', detailParts.join(' / '));
         stats.badged += 1;
-      tabStats.badged += 1;
-      sendTabStats();
+        tabStats.badged += 1;
+        sendTabStats();
       } else {
+        // 'hide'와 구버전 'collapse' 모두 완전 숨김 — 확인·피드백은 팝업에서
         collapseItem(
           entry,
           sponsoredHit ? 'ncs-kind-sponsored' : 'ncs-kind-slop',
-          parts.join(' + ') + ' — 접었습니다',
+          parts.join(' + ') + ' — 숨김',
           detailParts.join(' / ')
         );
       }
@@ -473,7 +457,7 @@
       return;
     }
     if ((S.blockBlogs || []).includes(blogId)) {
-      collapseItem(entry, 'ncs-kind-blocked', '차단 목록 블로그 — 접었습니다', blogId);
+      collapseItem(entry, 'ncs-kind-blocked', '차단한 블로그 — 숨김', blogId);
       return;
     }
     if (!S.filterSponsored && !S.filterSlop) return;
@@ -674,6 +658,10 @@
               fb: (fbMap[it.blogId + '/' + it.logNo] || {}).label || null,
             })),
         });
+      }
+      if (msg && msg.type === 'NCS_BLOCK_BLOG') {
+        setBlocked(msg.blogId, !!msg.block).then(() => sendResponse({ ok: true }));
+        return true; // 비동기 응답
       }
       if (msg && msg.type === 'NCS_SET_FEEDBACK') {
         // 팝업의 접힌/숨김 글 목록에서 온 피드백 — 여기(콘텐츠)가 판정 스냅샷·검색어를 알고 있다

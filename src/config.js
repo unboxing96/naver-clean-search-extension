@@ -8,14 +8,14 @@
 
   // 판정 로직이 바뀌면 올린다 — 캐시 키에 포함되어 구판정 자동 무효화.
   // src/scoring.js·config.js·parse.js 변경 커밋은 .githooks/pre-commit이 증가를 강제한다.
-  NCS.VERSION = 6;
+  NCS.VERSION = 7;
 
   NCS.DEFAULT_SETTINGS = {
     enabled: true,
     hideAds: true,            // 파워링크 등 광고 영역/광고 칩 항목 숨김
     filterSponsored: true,    // 협찬·대가성 글 필터
     filterSlop: true,         // AI/저품질 글 필터
-    sponsoredAction: 'collapse', // collapse | hide | badge
+    sponsoredAction: 'hide',  // hide(팝업에서만 확인) | badge. 구버전 'collapse'는 hide로 취급
     slopCollapseThreshold: 70,   // 이 점수 이상이면 접기
     slopBadgeThreshold: 45,      // 이 점수 이상이면 경고 배지
     useRss: true,             // 블로그 RSS로 글 공장(콘텐츠 팜) 신호 수집

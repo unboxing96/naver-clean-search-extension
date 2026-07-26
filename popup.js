@@ -90,9 +90,13 @@
       t.className = 't';
       t.textContent = it.title;
 
-      // 피드백 3버튼 — 재클릭 = 취소
-      const fb = document.createElement('span');
-      fb.className = 'fb';
+      const line1 = document.createElement('div');
+      line1.className = 'line1';
+      line1.append(chip, t);
+
+      // 2번째 줄: 피드백 3버튼(재클릭=취소) + 블로그 차단/해제
+      const line2 = document.createElement('div');
+      line2.className = 'line2';
       for (const [label, text] of FB_LABELS) {
         const b = document.createElement('button');
         b.type = 'button';
@@ -116,28 +120,34 @@
             }
           );
         });
-        fb.appendChild(b);
+        line2.appendChild(b);
       }
 
-      row.append(chip, t, fb);
-
-      if (!it.hidden) {
-        const go = document.createElement('span');
-        go.className = 'go';
-        go.textContent = '위치';
-        go.title = '검색 결과 페이지에서 위치 표시';
-        // '위치' 클릭: 검색 결과 페이지에서 해당 항목으로 스크롤
-        go.addEventListener('click', (e) => {
-          e.stopPropagation();
-          chrome.tabs.sendMessage(tabId, { type: 'NCS_LOCATE', id: it.id }, () => {
+      const blocked = it.kind === 'blocked';
+      const blockBtn = document.createElement('button');
+      blockBtn.type = 'button';
+      blockBtn.className = 'fbb block';
+      blockBtn.textContent = blocked ? '차단 해제' : '블로그 차단';
+      blockBtn.title = blocked
+        ? it.blogId + ' 차단을 풀고 다시 표시'
+        : '이 블로그(' + it.blogId + ')의 글을 항상 숨김';
+      blockBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        chrome.tabs.sendMessage(
+          tabId,
+          { type: 'NCS_BLOCK_BLOG', blogId: it.blogId, block: !blocked },
+          () => {
             void chrome.runtime.lastError;
-            window.close();
-          });
-        });
-        row.appendChild(go);
-      }
+            lastItemsSig = '';
+            renderTabState();
+          }
+        );
+      });
+      line2.appendChild(blockBtn);
 
-      // 제목/행 클릭: 글을 새 탭에서 열기
+      row.append(line1, line2);
+
+      // 행(제목) 클릭: 글을 새 탭에서 열기
       row.addEventListener('click', () => {
         chrome.tabs.create({
           url: 'https://blog.naver.com/' + encodeURIComponent(it.blogId) + '/' + it.logNo,

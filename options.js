@@ -11,7 +11,8 @@
     chrome.storage.sync.get(D, (s) => {
       bools.forEach((k) => ($(k).checked = !!s[k]));
       nums.forEach((k) => ($(k).value = s[k]));
-      $('sponsoredAction').value = s.sponsoredAction;
+      // 구버전 'collapse' 저장값은 hide로 취급
+      $('sponsoredAction').value = s.sponsoredAction === 'badge' ? 'badge' : 'hide';
       lists.forEach((k) => ($(k).value = (s[k] || []).join('\n')));
       reflectMaster();
     });
