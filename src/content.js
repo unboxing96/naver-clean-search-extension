@@ -18,6 +18,7 @@
   const stats = { ads: 0, sponsored: 0, slop: 0, badged: 0, checked: 0 }; // 전역 누적용(주기 flush 후 0으로)
   const tabStats = { ads: 0, sponsored: 0, slop: 0, badged: 0, checked: 0 }; // 이 탭 누적(리셋 없음)
   const seenPosts = new Set(); // "blogId/logNo" 중복 처리 방지
+  const entriesByKey = new Map(); // postKey → entry (재렌더 복구용)
   let checksThisPage = 0;
 
   // ---- 사용자 피드백(AI/광고/좋은글) ----
@@ -63,7 +64,7 @@
         .forEach((k) => delete fbMap[k]);
     }
     await cacheSet({ 'ncs:feedback': fbMap });
-    (fbChipsByKey.get(key) || []).forEach((refresh) => refresh());
+    (fbChipsByKey.get(key) || []).forEach((r) => r.fn());
   }
 
   function makeFbChips(post, inline) {
@@ -91,8 +92,9 @@
       const cur = fbMap[key] && fbMap[key].label;
       for (const l in btns) btns[l].classList.toggle('ncs-on', cur === l);
     };
-    const arr = fbChipsByKey.get(key) || [];
-    arr.push(refresh);
+    // 재렌더로 떨어져 나간 옛 칩의 갱신 함수는 청소하면서 등록
+    const arr = (fbChipsByKey.get(key) || []).filter((r) => r.wrap.isConnected);
+    arr.push({ wrap, fn: refresh });
     fbChipsByKey.set(key, arr);
     refresh();
     return wrap;
@@ -373,6 +375,7 @@
     c.setAttribute('data-ncs-id', String(id));
     collapsedItems.push({
       id,
+      el: c, // 재렌더로 교체됐는지 확인용(팝업 응답에서는 제외)
       kind: kindClass.replace('ncs-kind-', ''), // sponsored | slop | blocked
       title: titleOf(entry).slice(0, 80),
       blogId: entry.blogId,
@@ -423,6 +426,7 @@
         entry.container.setAttribute('data-ncs-id', String(id));
         collapsedItems.push({
           id,
+          el: entry.container,
           kind: 'sponsored',
           hidden: true,
           title: titleOf(entry).slice(0, 80),
@@ -562,19 +566,36 @@
       if (!container || container.hasAttribute('data-ncs-done')) return;
       seenPosts.add(postKey);
       container.setAttribute('data-ncs-done', '1');
-      entries.push({
+      const entry = {
         ...parsed,
         container,
         title: (a.textContent || '').trim(),
-      });
+      };
+      entriesByKey.set(postKey, entry);
+      entries.push(entry);
     });
     return entries;
+  }
+
+  // 네이버가 결과 블록을 다시 그리면(리액트 하이드레이션·무한스크롤) 주입한 UI가 사라진다.
+  // 컨테이너째 교체된 글은 재처리 대상으로 되돌리고(판정은 캐시라 빠름),
+  // 칩만 지워진 컨테이너에는 칩을 다시 붙인다.
+  function reattachLostUi() {
+    for (const [key, entry] of entriesByKey) {
+      if (!entry.container.isConnected) {
+        entriesByKey.delete(key);
+        seenPosts.delete(key);
+      } else if (!entry.container.querySelector(':scope > .ncs-fb')) {
+        attachFbChips(entry);
+      }
+    }
   }
 
   let scanScheduled = false;
   function scan() {
     if (!S.enabled || dead) return;
     const before = { ...stats };
+    reattachLostUi();
     hideAdSections(document);
     const items = findBlogItems(document);
     items.forEach((entry) => {
@@ -606,11 +627,16 @@
       if (!dead) scan();
     }, 250);
     mo = new MutationObserver((muts) => {
-      // 우리 UI 변경만으로는 재스캔하지 않음
-      const relevant = muts.some((m) =>
-        [...m.addedNodes].some(
-          (n) => n.nodeType === 1 && !n.hasAttribute?.('data-ncs-ui')
-        )
+      // 우리 UI '추가'만으로는 재스캔하지 않음. 단, 우리 UI가 '제거'됐다면
+      // (네이버 재렌더가 지운 것) 복구를 위해 재스캔한다.
+      const relevant = muts.some(
+        (m) =>
+          [...m.addedNodes].some(
+            (n) => n.nodeType === 1 && !n.hasAttribute?.('data-ncs-ui')
+          ) ||
+          [...m.removedNodes].some(
+            (n) => n.nodeType === 1 && n.hasAttribute?.('data-ncs-ui')
+          )
       );
       if (relevant && !scanScheduled) {
         scanScheduled = true;
@@ -640,10 +666,13 @@
           ok: true,
           enabled: S.enabled !== false,
           stats: { ...tabStats },
-          items: collapsedItems.slice(-50).map((it) => ({
-            ...it,
-            fb: (fbMap[it.blogId + '/' + it.logNo] || {}).label || null,
-          })),
+          items: collapsedItems
+            .filter((it) => !it.el || it.el.isConnected) // 재렌더로 사라진 옛 행 제외
+            .slice(-50)
+            .map(({ el, ...it }) => ({
+              ...it,
+              fb: (fbMap[it.blogId + '/' + it.logNo] || {}).label || null,
+            })),
         });
       }
       if (msg && msg.type === 'NCS_SET_FEEDBACK') {
