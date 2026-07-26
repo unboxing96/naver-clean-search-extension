@@ -6,7 +6,9 @@
   'use strict';
   const NCS = (root.NCS = root.NCS || {});
 
-  NCS.VERSION = 5; // 판정 로직이 바뀌면 올린다 — 캐시 키에 포함되어 구판정 자동 무효화
+  // 판정 로직이 바뀌면 올린다 — 캐시 키에 포함되어 구판정 자동 무효화.
+  // src/scoring.js·config.js·parse.js 변경 커밋은 .githooks/pre-commit이 증가를 강제한다.
+  NCS.VERSION = 6;
 
   NCS.DEFAULT_SETTINGS = {
     enabled: true,

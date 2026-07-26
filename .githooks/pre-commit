@@ -1,0 +1,19 @@
+#!/bin/sh
+# 판정 로직(src/scoring.js·config.js·parse.js)이 바뀐 커밋은 NCS.VERSION 증가를 강제한다.
+# VERSION은 판정 캐시 키에 들어가므로, 안 올리면 배포 후에도 구판정이 최대 7일(cacheTtl) 유지된다.
+# 새 클론에서는 한 번 실행 필요: git config core.hooksPath .githooks
+
+changed=$(git diff --cached --name-only)
+
+if echo "$changed" | grep -qE '^src/(scoring|config|parse)\.js$'; then
+  if ! git diff --cached -U0 -- src/config.js | grep -qE '^\+.*NCS\.VERSION'; then
+    echo "커밋 차단: 판정 로직(src/scoring|config|parse.js)이 바뀌었는데 NCS.VERSION이 그대로입니다." >&2
+    echo "→ src/config.js의 NCS.VERSION을 1 올리고 다시 커밋하세요." >&2
+    exit 1
+  fi
+  if ! git diff --cached -U0 -- manifest.json | grep -qE '^\+.*"version"'; then
+    echo "(알림) manifest.json 버전은 그대로입니다 — 스토어 배포 전에는 올려야 합니다." >&2
+  fi
+fi
+
+exit 0
