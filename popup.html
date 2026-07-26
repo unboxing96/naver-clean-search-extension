@@ -47,6 +47,13 @@
   .item .go { flex: none; color: #2f6b4f; font-size: 11px; padding: 1px 6px;
               border: 1px solid #d5e3dc; border-radius: 6px; background: #f4f8f6; }
   .item .go:hover { background: #e4efe9; }
+  .item .fb { flex: none; display: flex; gap: 2px; }
+  .fbb { font: 10px/1.6 inherit; padding: 0 5px; border: 1px solid #d5dbe2; background: #fff;
+         border-radius: 5px; color: #5b6673; cursor: pointer; }
+  .fbb:hover { border-color: #8fa1b0; color: #1f2a37; }
+  .fbb.on.ai { background: #33507a; border-color: #33507a; color: #fff; }
+  .fbb.on.ad { background: #7a5a1e; border-color: #7a5a1e; color: #fff; }
+  .fbb.on.good { background: #2f6b4f; border-color: #2f6b4f; color: #fff; }
 
   .foot { margin-top: 10px; padding-top: 8px; border-top: 1px solid #e2e6ea;
           display: flex; justify-content: space-between; align-items: center; }
@@ -73,7 +80,7 @@
   <div id="tabstate" class="na">현재 탭 상태 확인 중…</div>
 
   <div id="items" hidden>
-    <p class="cap">접힌 글 — 제목을 누르면 새 탭에서 열림 · '위치'는 페이지에서 표시</p>
+    <p class="cap">접힌·숨긴 글 — 제목 클릭은 새 탭, AI/광고/좋음은 판정 피드백</p>
     <div id="itemlist"></div>
   </div>
 

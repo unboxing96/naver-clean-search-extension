@@ -59,8 +59,9 @@
   }
 
   const KIND_LABEL = { sponsored: '협찬', slop: 'AI', blocked: '차단' };
+  const FB_LABELS = [['ai', 'AI'], ['ad', '광고'], ['good', '좋음']];
   // 주기 갱신이 목록을 다시 그리면 클릭 중인 행이 교체되어 클릭이 유실된다.
-  // 내용이 실제로 바뀌었을 때만 다시 그린다.
+  // 내용(피드백 상태 포함)이 실제로 바뀌었을 때만 다시 그린다.
   let lastItemsSig = '';
   function renderItems(tabId, items) {
     const wrap = $('items');
@@ -70,7 +71,7 @@
       lastItemsSig = '';
       return;
     }
-    const sig = items.map((it) => it.id).join(',');
+    const sig = items.map((it) => it.id + ':' + (it.fb || '')).join(',');
     if (sig === lastItemsSig && !wrap.hidden) return;
     lastItemsSig = sig;
     wrap.hidden = false;
@@ -89,24 +90,57 @@
       t.className = 't';
       t.textContent = it.title;
 
-      const go = document.createElement('span');
-      go.className = 'go';
-      go.textContent = '위치';
-      go.title = '검색 결과 페이지에서 위치 표시';
+      // 피드백 3버튼 — 재클릭 = 취소
+      const fb = document.createElement('span');
+      fb.className = 'fb';
+      for (const [label, text] of FB_LABELS) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'fbb ' + label + (it.fb === label ? ' on' : '');
+        b.textContent = text;
+        b.title = '피드백: ' + text + (it.fb === label ? ' (다시 누르면 취소)' : '');
+        b.addEventListener('click', (e) => {
+          e.stopPropagation();
+          chrome.tabs.sendMessage(
+            tabId,
+            {
+              type: 'NCS_SET_FEEDBACK',
+              blogId: it.blogId,
+              logNo: it.logNo,
+              label: it.fb === label ? null : label,
+            },
+            () => {
+              void chrome.runtime.lastError;
+              lastItemsSig = '';
+              renderTabState();
+            }
+          );
+        });
+        fb.appendChild(b);
+      }
 
-      row.append(chip, t, go);
+      row.append(chip, t, fb);
+
+      if (!it.hidden) {
+        const go = document.createElement('span');
+        go.className = 'go';
+        go.textContent = '위치';
+        go.title = '검색 결과 페이지에서 위치 표시';
+        // '위치' 클릭: 검색 결과 페이지에서 해당 항목으로 스크롤
+        go.addEventListener('click', (e) => {
+          e.stopPropagation();
+          chrome.tabs.sendMessage(tabId, { type: 'NCS_LOCATE', id: it.id }, () => {
+            void chrome.runtime.lastError;
+            window.close();
+          });
+        });
+        row.appendChild(go);
+      }
+
       // 제목/행 클릭: 글을 새 탭에서 열기
       row.addEventListener('click', () => {
         chrome.tabs.create({
           url: 'https://blog.naver.com/' + encodeURIComponent(it.blogId) + '/' + it.logNo,
-        });
-      });
-      // '위치' 클릭: 검색 결과 페이지에서 해당 항목으로 스크롤
-      go.addEventListener('click', (e) => {
-        e.stopPropagation();
-        chrome.tabs.sendMessage(tabId, { type: 'NCS_LOCATE', id: it.id }, () => {
-          void chrome.runtime.lastError;
-          window.close();
         });
       });
       list.appendChild(row);

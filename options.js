@@ -40,14 +40,53 @@
 
   function clearCache() {
     chrome.storage.local.get(null, (all) => {
+      // 모든 버전의 판정 캐시(ncs:vN:)와 RSS 캐시만 지운다 — 통계·피드백은 유지
       const keys = Object.keys(all).filter(
-        (k) => k.startsWith('ncs:v1:') || k.startsWith('ncsrss:')
+        (k) => /^ncs:v\d+:/.test(k) || k.startsWith('ncsrss:')
       );
       chrome.storage.local.remove(keys, () => {
         $('clearCache').textContent = `비웠습니다 (${keys.length}건)`;
         setTimeout(() => ($('clearCache').textContent = '판정 캐시 비우기'), 2500);
       });
     });
+  }
+
+  // ---- 피드백 데이터 ----
+  function loadFb() {
+    chrome.storage.local.get('ncs:feedback', (o) => {
+      const m = o['ncs:feedback'] || {};
+      const n = Object.keys(m).length;
+      const c = { ai: 0, ad: 0, good: 0 };
+      Object.values(m).forEach((r) => {
+        if (c[r.label] != null) c[r.label] += 1;
+      });
+      $('fbinfo').textContent = n
+        ? `수집 ${n}건 — AI ${c.ai} · 광고 ${c.ad} · 좋은 글 ${c.good}`
+        : '아직 수집된 피드백이 없습니다. 검색 결과 카드에 마우스를 올리면 버튼이 나타납니다.';
+    });
+  }
+  function exportFb() {
+    chrome.storage.local.get('ncs:feedback', (o) => {
+      const m = o['ncs:feedback'] || {};
+      const rows = Object.values(m).sort((a, b) => a.at - b.at);
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        extensionVersion: chrome.runtime.getManifest().version,
+        logicVersion: NCS.VERSION,
+        count: rows.length,
+        feedback: rows,
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 1)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'ncs-feedback-' + new Date().toISOString().slice(0, 10) + '.json';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    });
+  }
+  function clearFb() {
+    if (!confirm('수집한 피드백을 모두 삭제할까요? 내보내지 않은 데이터는 복구할 수 없습니다.')) return;
+    chrome.storage.local.remove('ncs:feedback', loadFb);
   }
 
   // 마스터 스위치 off 시 하위 설정 비활성화 표시
@@ -62,6 +101,12 @@
 
   $('save').addEventListener('click', save);
   $('clearCache').addEventListener('click', clearCache);
-  document.addEventListener('DOMContentLoaded', load);
+  $('fbExport').addEventListener('click', exportFb);
+  $('fbClear').addEventListener('click', clearFb);
+  document.addEventListener('DOMContentLoaded', () => {
+    load();
+    loadFb();
+  });
   load();
+  loadFb();
 })();

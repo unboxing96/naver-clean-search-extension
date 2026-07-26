@@ -20,6 +20,91 @@
   const seenPosts = new Set(); // "blogId/logNo" 중복 처리 방지
   let checksThisPage = 0;
 
+  // ---- 사용자 피드백(AI/광고/좋은글) ----
+  // storage.local 'ncs:feedback' 맵(postKey → 레코드). 판정 스냅샷을 함께 저장해
+  // 내보내기 후 미탐/오탐 분석에 쓴다. 글당 1건, 재클릭은 취소.
+  let fbMap = {};
+  const fbChipsByKey = new Map(); // postKey → 칩 상태 갱신 함수 목록(카드+바 동시 존재 가능)
+  const verdictByKey = new Map(); // postKey → 최근 판정(스냅샷용)
+  const FB_LABELS = { ai: 'AI', ad: '광고', good: '좋은글' };
+  const FB_MAX = 2000;
+
+  async function setFeedback(post, label) {
+    const key = post.blogId + '/' + post.logNo;
+    if (label) {
+      const v = verdictByKey.get(key);
+      fbMap[key] = {
+        label,
+        at: Date.now(),
+        blogId: post.blogId,
+        logNo: post.logNo,
+        title: (post.title || '').slice(0, 80),
+        query: getQuery().slice(0, 60),
+        v: NCS.VERSION,
+        verdict: v
+          ? {
+              sponsored: !!(v.sp && v.sp.sponsored),
+              score: v.sl ? v.sl.score : null,
+              sig:
+                v.sl && v.sl.signals
+                  ? v.sl.signals.filter((s) => s.pts > 0).slice(0, 3).map((s) => s.id)
+                  : [],
+            }
+          : null,
+      };
+    } else {
+      delete fbMap[key];
+    }
+    const keys = Object.keys(fbMap);
+    if (keys.length > FB_MAX) {
+      keys
+        .sort((a, b) => fbMap[a].at - fbMap[b].at)
+        .slice(0, keys.length - FB_MAX)
+        .forEach((k) => delete fbMap[k]);
+    }
+    await cacheSet({ 'ncs:feedback': fbMap });
+    (fbChipsByKey.get(key) || []).forEach((refresh) => refresh());
+  }
+
+  function makeFbChips(post, inline) {
+    const key = post.blogId + '/' + post.logNo;
+    const wrap = document.createElement('span');
+    wrap.className = inline ? 'ncs-fb ncs-fb-inline' : 'ncs-fb';
+    wrap.setAttribute('data-ncs-ui', '1');
+    const btns = {};
+    for (const label of Object.keys(FB_LABELS)) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'ncs-fb-btn ncs-fb-' + label;
+      b.textContent = FB_LABELS[label];
+      b.title = '이 글 피드백: ' + FB_LABELS[label] + ' (다시 누르면 취소)';
+      b.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const cur = fbMap[key] && fbMap[key].label;
+        setFeedback(post, cur === label ? null : label);
+      });
+      btns[label] = b;
+      wrap.appendChild(b);
+    }
+    const refresh = () => {
+      const cur = fbMap[key] && fbMap[key].label;
+      for (const l in btns) btns[l].classList.toggle('ncs-on', cur === l);
+    };
+    const arr = fbChipsByKey.get(key) || [];
+    arr.push(refresh);
+    fbChipsByKey.set(key, arr);
+    refresh();
+    return wrap;
+  }
+
+  function attachFbChips(entry) {
+    const c = entry.container;
+    if (c.querySelector(':scope > .ncs-fb')) return;
+    c.classList.add('ncs-fb-host');
+    c.appendChild(makeFbChips(entry, false));
+  }
+
   // 툴바 배지·팝업 표시용으로 탭 통계를 백그라운드에 전달
   let tabStatsTimer = null;
   function sendTabStats() {
@@ -257,6 +342,8 @@
     });
     bar.appendChild(btnAllow);
 
+    bar.appendChild(makeFbChips(entry, true));
+
     return bar;
   }
 
@@ -331,6 +418,19 @@
       if (sponsoredHit && S.sponsoredAction === 'hide' && !slopCollapse) {
         entry.container.classList.add('ncs-removed');
         entry.container.setAttribute('data-ncs-collapsed', 'hide');
+        // 완전히 숨긴 글도 팝업 목록에 올린다 — 확인·피드백 진입점 유지
+        const id = ++itemSeq;
+        entry.container.setAttribute('data-ncs-id', String(id));
+        collapsedItems.push({
+          id,
+          kind: 'sponsored',
+          hidden: true,
+          title: titleOf(entry).slice(0, 80),
+          blogId: entry.blogId,
+          logNo: entry.logNo,
+          msg: '협찬·대가성 문구 감지 — 완전히 숨김',
+          detail: detailParts.join(' / ').slice(0, 160),
+        });
       } else if (sponsoredHit && S.sponsoredAction === 'badge' && !slopCollapse) {
         badgeItem(entry, '협찬 의심', detailParts.join(' / '));
         stats.badged += 1;
@@ -360,6 +460,9 @@
 
   async function processItem(entry) {
     const { blogId, logNo } = entry;
+
+    // 판정과 무관하게 모든 블로그 카드에 피드백 진입점 부착(호버 시 표시)
+    attachFbChips(entry);
 
     if ((S.allowBlogs || []).includes(blogId)) {
       log('허용 목록:', blogId);
@@ -437,6 +540,7 @@
       log('캐시 사용:', blogId, logNo, verdict);
     }
 
+    verdictByKey.set(blogId + '/' + logNo, verdict);
     entry.container.setAttribute('data-ncs-state', 'done');
     applyVerdict(entry, verdict);
   }
@@ -489,6 +593,7 @@
 
   const ready = (async () => {
     S = await loadSettings();
+    fbMap = (await cacheGet('ncs:feedback')) || {};
     if (!S.enabled || dead) {
       log('비활성 상태');
       sendTabStats(); // 배지를 비우도록 알림
@@ -535,8 +640,22 @@
           ok: true,
           enabled: S.enabled !== false,
           stats: { ...tabStats },
-          items: collapsedItems.slice(-50),
+          items: collapsedItems.slice(-50).map((it) => ({
+            ...it,
+            fb: (fbMap[it.blogId + '/' + it.logNo] || {}).label || null,
+          })),
         });
+      }
+      if (msg && msg.type === 'NCS_SET_FEEDBACK') {
+        // 팝업의 접힌/숨김 글 목록에서 온 피드백 — 여기(콘텐츠)가 판정 스냅샷·검색어를 알고 있다
+        const found = collapsedItems.find(
+          (it) => it.blogId === msg.blogId && it.logNo === msg.logNo
+        );
+        setFeedback(
+          { blogId: msg.blogId, logNo: msg.logNo, title: (found && found.title) || '' },
+          msg.label || null
+        ).then(() => sendResponse({ ok: true }));
+        return true; // 비동기 응답
       }
       if (msg && msg.type === 'NCS_LOCATE') {
         const el = document.querySelector(`[data-ncs-id="${Number(msg.id)}"]`);

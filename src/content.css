@@ -81,6 +81,71 @@
   vertical-align: middle;
 }
 
+/* ---- 피드백 칩(AI/광고/좋은글) ---- */
+.ncs-fb-host {
+  position: relative;
+}
+.ncs-fb {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  z-index: 2147483000;
+  display: inline-flex;
+  gap: 3px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s;
+}
+.ncs-fb-host:hover > .ncs-fb,
+.ncs-fb:focus-within {
+  opacity: 1;
+  pointer-events: auto;
+}
+/* 터치 기기(호버 불가)에서는 항상 표시 */
+@media (hover: none) {
+  .ncs-fb {
+    opacity: 0.92;
+    pointer-events: auto;
+  }
+}
+.ncs-fb-btn {
+  border: 1px solid #cfd6dd;
+  background: rgba(255, 255, 255, 0.94);
+  color: #5b6673;
+  border-radius: 6px;
+  padding: 1px 7px;
+  font-size: 11px;
+  line-height: 1.6;
+  cursor: pointer;
+  font-family: inherit;
+}
+.ncs-fb-btn:hover {
+  border-color: #8fa1b0;
+  color: #1f2a37;
+}
+.ncs-fb-btn.ncs-on.ncs-fb-ai {
+  background: #33507a;
+  border-color: #33507a;
+  color: #fff;
+}
+.ncs-fb-btn.ncs-on.ncs-fb-ad {
+  background: #7a5a1e;
+  border-color: #7a5a1e;
+  color: #fff;
+}
+.ncs-fb-btn.ncs-on.ncs-fb-good {
+  background: #2f6b4f;
+  border-color: #2f6b4f;
+  color: #fff;
+}
+/* 접힘 바 안에서는 항상 표시, 오른쪽 정렬 */
+.ncs-fb-inline {
+  position: static;
+  opacity: 1;
+  pointer-events: auto;
+  margin-left: auto;
+}
+
 /* 팝업에서 위치 점프 시 강조 */
 .ncs-flash {
   animation: ncs-flash-pulse 0.8s ease-in-out 3;
