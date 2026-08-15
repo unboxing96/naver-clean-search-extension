@@ -31,8 +31,39 @@ function storageGet(key) {
   return new Promise((r) => chrome.storage.local.get(key, (o) => r(o ? o[key] : undefined)));
 }
 function storageSet(obj) {
-  return new Promise((r) => chrome.storage.local.set(obj, () => r()));
+  return new Promise((r) =>
+    chrome.storage.local.set(obj, () => r(!chrome.runtime.lastError))
+  );
 }
+
+/** 저장소 정리 — 쿼터(10MB) 초과 시 모든 쓰기가 조용히 실패하므로 주기적으로 비운다.
+ *  대상: 구버전 판정 캐시(ncs:v≠현재), 만료 판정(2주+), 구형(xml 원문) RSS, 만료 RSS(24h+).
+ *  피드백(ncs:feedback)·통계(ncs:stats)·설정은 건드리지 않는다. */
+async function pruneStorage() {
+  const all = await new Promise((r) => chrome.storage.local.get(null, (o) => r(o || {})));
+  const now = Date.now();
+  const cur = 'ncs:v' + NCS.VERSION + ':';
+  const dead = [];
+  for (const k of Object.keys(all)) {
+    const v = all[k];
+    if (/^ncs:v\d+:/.test(k)) {
+      if (!k.startsWith(cur) || !v || !v.t || now - v.t > 14 * 24 * 3600e3) dead.push(k);
+    } else if (k.startsWith('ncsrss:')) {
+      if (!v || !v.t || v.xml || now - v.t > 24 * 3600e3) dead.push(k);
+    }
+  }
+  if (dead.length) {
+    await new Promise((r) =>
+      chrome.storage.local.remove(dead, () => {
+        void chrome.runtime.lastError;
+        r();
+      })
+    );
+  }
+  return dead.length;
+}
+if (chrome.runtime.onInstalled) chrome.runtime.onInstalled.addListener(() => pruneStorage());
+if (chrome.runtime.onStartup) chrome.runtime.onStartup.addListener(() => pruneStorage());
 
 /** 테스트에서 ncs_test_hosts로 엔드포인트를 로컬 픽스처 서버로 바꿀 수 있다. */
 async function getHosts() {
@@ -60,17 +91,19 @@ async function fetchPostHtml(hosts, blogId, logNo) {
 // 같은 블로그의 글 여러 건이 동시에 처리될 때 RSS 중복 fetch 방지
 const rssInflight = new Map();
 
+/** 캐시는 파싱된 통계만 저장(XML 원문은 블로그당 ~70KB로 쿼터를 먹는 주범이었다).
+ *  워커에는 DOMParser가 없어 파싱은 content가 하고 NCS_CACHE_RSS_STATS로 돌려준다.
+ *  반환: { stats } (캐시 히트) 또는 { xml } (신규 — content가 파싱 후 통계 회신) 또는 null */
 function fetchRss(hosts, blogId, ttlHours) {
   if (rssInflight.has(blogId)) return rssInflight.get(blogId);
   const p = (async () => {
     const key = 'ncsrss:' + blogId;
     const hit = await storageGet(key);
     const ttl = (ttlHours || 24) * 3600e3;
-    if (hit && Date.now() - hit.t < ttl) return hit.xml;
+    if (hit && hit.stats && Date.now() - hit.t < ttl) return { stats: hit.stats };
     try {
       const xml = await fetchText(`${hosts.rss}/${encodeURIComponent(blogId)}.xml`);
-      await storageSet({ [key]: { t: Date.now(), xml } });
-      return xml;
+      return { xml };
     } catch (e) {
       return null;
     }
@@ -93,10 +126,29 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         out.error = String((e && e.message) || e);
       }
       if (out.ok && msg.wantRss) {
-        out.rss = await fetchRss(hosts, msg.blogId, msg.rssTtlHours);
+        const r = await fetchRss(hosts, msg.blogId, msg.rssTtlHours);
+        if (r && r.stats) out.rssStats = r.stats;
+        else if (r && r.xml) out.rss = r.xml;
       }
       return out;
     }).then(sendResponse);
+    return true; // 비동기 응답
+  }
+
+  if (msg.type === 'NCS_CACHE_RSS_STATS') {
+    // content가 XML을 파싱해 돌려준 소형 통계만 캐시
+    if (msg.blogId && msg.stats) {
+      storageSet({ ['ncsrss:' + msg.blogId]: { t: Date.now(), stats: msg.stats } }).then(() =>
+        sendResponse({ ok: true })
+      );
+      return true;
+    }
+    sendResponse({ ok: false });
+    return;
+  }
+
+  if (msg.type === 'NCS_PRUNE_STORAGE') {
+    pruneStorage().then((removed) => sendResponse({ ok: true, removed }));
     return true; // 비동기 응답
   }
 

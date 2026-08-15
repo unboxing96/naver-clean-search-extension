@@ -18,9 +18,16 @@
     });
     chrome.storage.local.get('ncs:stats', (o) => {
       const st = o['ncs:stats'] || {};
-      $('stats').textContent =
-        `누적 — 광고 숨김 ${st.ads || 0} · 협찬 접음 ${st.sponsored || 0} · ` +
-        `AI 의심 접음 ${st.slop || 0} · 배지 ${st.badged || 0} · 본문 검사 ${st.checked || 0}건`;
+      const base =
+        `누적 — 광고 숨김 ${st.ads || 0} · 협찬 숨김 ${st.sponsored || 0} · ` +
+        `AI 의심 숨김 ${st.slop || 0} · 배지 ${st.badged || 0} · 본문 검사 ${st.checked || 0}건`;
+      $('stats').textContent = base;
+      // 저장 공간 사용량 — 10MB 쿼터가 차면 피드백 저장이 실패하므로 상시 노출
+      if (chrome.storage.local.getBytesInUse) {
+        chrome.storage.local.getBytesInUse(null, (b) => {
+          $('stats').textContent = base + ` · 저장 공간 ${(b / 1048576).toFixed(1)}MB / 10MB`;
+        });
+      }
     });
   }
 

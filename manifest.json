@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "네이버 클린 검색 (Naver Clean Search)",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "네이버 검색 결과에서 광고·협찬·AI 저품질(slop) 글을 사유와 함께 접어줍니다. 모든 판정은 로컬에서 수행됩니다.",
   "minimum_chrome_version": "110",
   "permissions": ["storage"],

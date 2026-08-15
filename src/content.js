@@ -32,8 +32,10 @@
 
   async function setFeedback(post, label) {
     const key = post.blogId + '/' + post.logNo;
-    // 읽기-병합-쓰기: 다른 탭이 먼저 저장한 피드백을 이 탭의 옛 스냅샷으로 덮지 않는다
-    fbMap = (await cacheGet('ncs:feedback')) || fbMap || {};
+    // 읽기-병합-쓰기: 저장본을 우선하되 메모리 항목을 버리지 않는다.
+    // (쓰기가 실패 중이면 저장본이 비어 있는데, 그걸로 덮으면 다른 글의 선택이 사라진다)
+    const stored = await cacheGet('ncs:feedback');
+    if (stored) fbMap = Object.assign({}, fbMap, stored);
     if (label) {
       const v = verdictByKey.get(key);
       fbMap[key] = {
@@ -65,7 +67,13 @@
         .slice(0, keys.length - FB_MAX)
         .forEach((k) => delete fbMap[k]);
     }
-    await cacheSet({ 'ncs:feedback': fbMap });
+    let ok = await cacheSet({ 'ncs:feedback': fbMap });
+    if (!ok) {
+      // 쿼터 초과 가능성 — 백그라운드에 캐시 정리를 요청하고 1회 재시도
+      await bgSend({ type: 'NCS_PRUNE_STORAGE' });
+      ok = await cacheSet({ 'ncs:feedback': fbMap });
+      if (!ok) log('피드백 저장 실패(저장 공간 부족?) — 이 페이지에서는 메모리로만 유지');
+    }
     (fbChipsByKey.get(key) || []).forEach((r) => r.fn());
   }
 
@@ -170,9 +178,14 @@
     });
   }
   function cacheSet(obj) {
+    // 성공 여부 반환 — 쿼터 초과 등으로 쓰기가 조용히 실패하는 것을 감지한다
     return new Promise((resolve) => {
-      if (!hasChrome || !chrome.storage) return resolve();
-      chrome.storage.local.set(obj, () => resolve());
+      if (!hasChrome || !chrome.storage) return resolve(false);
+      try {
+        chrome.storage.local.set(obj, () => resolve(!chrome.runtime.lastError));
+      } catch (e) {
+        resolve(false);
+      }
     });
   }
   function bgSend(msg) {
@@ -494,8 +507,13 @@
         entry.container.setAttribute('data-ncs-state', 'parse-error');
         return;
       }
-      const rssItems = resp.rss ? NCS.parseRss(resp.rss) : null;
-      const rss = rssItems ? NCS.rssStats(rssItems) : null;
+      // RSS: 캐시 히트면 통계가 바로 오고, 신규면 XML을 받아 여기서 파싱 후 통계만 돌려보내 캐시
+      let rss = resp.rssStats || null;
+      if (!rss && resp.rss) {
+        const rssItems = NCS.parseRss(resp.rss);
+        rss = rssItems ? NCS.rssStats(rssItems) : null;
+        if (rss) bgSend({ type: 'NCS_CACHE_RSS_STATS', blogId, stats: rss });
+      }
 
       const sp = NCS.detectSponsored({
         text: post.text,
