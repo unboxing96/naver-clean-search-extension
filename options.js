@@ -59,10 +59,20 @@
     });
   }
 
-  // ---- 피드백 데이터 ----
+  // ---- 피드백 데이터 (글마다 'ncsfb:' 키로 저장, 구형 단일 맵도 집계에 포함) ----
+  function readFb(cb) {
+    chrome.storage.local.get(null, (all) => {
+      const m = {};
+      for (const k of Object.keys(all || {})) {
+        if (k.startsWith('ncsfb:')) m[k.slice(6)] = all[k];
+      }
+      const legacy = all && all['ncs:feedback'];
+      if (legacy) for (const k of Object.keys(legacy)) if (!m[k]) m[k] = legacy[k];
+      cb(m);
+    });
+  }
   function loadFb() {
-    chrome.storage.local.get('ncs:feedback', (o) => {
-      const m = o['ncs:feedback'] || {};
+    readFb((m) => {
       const n = Object.keys(m).length;
       const c = { ai: 0, ad: 0, good: 0 };
       Object.values(m).forEach((r) => {
@@ -74,8 +84,7 @@
     });
   }
   function exportFb() {
-    chrome.storage.local.get('ncs:feedback', (o) => {
-      const m = o['ncs:feedback'] || {};
+    readFb((m) => {
       const rows = Object.values(m).sort((a, b) => a.at - b.at);
       const payload = {
         exportedAt: new Date().toISOString(),
@@ -94,7 +103,11 @@
   }
   function clearFb() {
     if (!confirm('수집한 피드백을 모두 삭제할까요? 내보내지 않은 데이터는 복구할 수 없습니다.')) return;
-    chrome.storage.local.remove('ncs:feedback', loadFb);
+    chrome.storage.local.get(null, (all) => {
+      const keys = Object.keys(all || {}).filter((k) => k.startsWith('ncsfb:'));
+      keys.push('ncs:feedback');
+      chrome.storage.local.remove(keys, loadFb);
+    });
   }
 
   // 마스터 스위치 off 시 하위 설정 비활성화 표시

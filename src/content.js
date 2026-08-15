@@ -22,9 +22,11 @@
   let checksThisPage = 0;
 
   // ---- 사용자 피드백(AI/광고/좋은글) ----
-  // storage.local 'ncs:feedback' 맵(postKey → 레코드). 판정 스냅샷을 함께 저장해
-  // 내보내기 후 미탐/오탐 분석에 쓴다. 글당 1건, 재클릭은 취소.
-  let fbMap = {};
+  // 글마다 독립 키('ncsfb:blogId/logNo')로 저장한다 — 단일 맵으로 저장하면 두 페이지가
+  // 동시에 저장할 때 서로의 항목을 지우는 레이스(마지막 쓰기 승리)가 원리적으로 생긴다.
+  // 판정 스냅샷을 함께 저장해 내보내기 후 미탐/오탐 분석에 쓴다. 글당 1건, 재클릭은 취소.
+  const FB_PREFIX = 'ncsfb:';
+  let fbMap = {}; // postKey → 레코드 (이 페이지의 메모리 뷰)
   const fbChipsByKey = new Map(); // postKey → 칩 상태 갱신 함수 목록(카드+바 동시 존재 가능)
   const verdictByKey = new Map(); // postKey → 최근 판정(스냅샷용)
   const FB_LABELS = { ai: 'AI', ad: '광고', good: '좋은글' };
@@ -32,13 +34,9 @@
 
   async function setFeedback(post, label) {
     const key = post.blogId + '/' + post.logNo;
-    // 읽기-병합-쓰기: 저장본을 우선하되 메모리 항목을 버리지 않는다.
-    // (쓰기가 실패 중이면 저장본이 비어 있는데, 그걸로 덮으면 다른 글의 선택이 사라진다)
-    const stored = await cacheGet('ncs:feedback');
-    if (stored) fbMap = Object.assign({}, fbMap, stored);
     if (label) {
       const v = verdictByKey.get(key);
-      fbMap[key] = {
+      const rec = {
         label,
         at: Date.now(),
         blogId: post.blogId,
@@ -57,33 +55,62 @@
             }
           : null,
       };
+      fbMap[key] = rec;
+      let ok = await cacheSet({ [FB_PREFIX + key]: rec });
+      if (!ok) {
+        // 쿼터 초과 가능성 — 백그라운드에 캐시 정리를 요청하고 1회 재시도
+        await bgSend({ type: 'NCS_PRUNE_STORAGE' });
+        ok = await cacheSet({ [FB_PREFIX + key]: rec });
+        if (!ok) log('피드백 저장 실패(저장 공간 부족?) — 이 페이지에서는 메모리로만 유지');
+      }
+      // 상한 초과 시 오래된 것부터 정리
+      const keys = Object.keys(fbMap);
+      if (keys.length > FB_MAX) {
+        const drop = keys
+          .sort((a, b) => (fbMap[a].at || 0) - (fbMap[b].at || 0))
+          .slice(0, keys.length - FB_MAX);
+        drop.forEach((k) => delete fbMap[k]);
+        cacheRemove(drop.map((k) => FB_PREFIX + k));
+      }
     } else {
       delete fbMap[key];
-    }
-    const keys = Object.keys(fbMap);
-    if (keys.length > FB_MAX) {
-      keys
-        .sort((a, b) => fbMap[a].at - fbMap[b].at)
-        .slice(0, keys.length - FB_MAX)
-        .forEach((k) => delete fbMap[k]);
-    }
-    let ok = await cacheSet({ 'ncs:feedback': fbMap });
-    if (!ok) {
-      // 쿼터 초과 가능성 — 백그라운드에 캐시 정리를 요청하고 1회 재시도
-      await bgSend({ type: 'NCS_PRUNE_STORAGE' });
-      ok = await cacheSet({ 'ncs:feedback': fbMap });
-      if (!ok) log('피드백 저장 실패(저장 공간 부족?) — 이 페이지에서는 메모리로만 유지');
+      await cacheRemove(FB_PREFIX + key);
     }
     (fbChipsByKey.get(key) || []).forEach((r) => r.fn());
   }
 
-  // 다른 탭/팝업이 피드백을 바꾸면 이 탭의 맵과 칩 표시를 따라 갱신
+  // 시작 시 피드백 로드 + 구형 단일 맵('ncs:feedback') 마이그레이션
+  async function loadFeedback() {
+    const all = await cacheGetAll();
+    fbMap = {};
+    for (const k of Object.keys(all)) {
+      if (k.startsWith(FB_PREFIX)) fbMap[k.slice(FB_PREFIX.length)] = all[k];
+    }
+    const legacy = all['ncs:feedback'];
+    if (legacy && typeof legacy === 'object') {
+      const put = {};
+      for (const k of Object.keys(legacy)) {
+        if (!fbMap[k]) {
+          fbMap[k] = legacy[k];
+          put[FB_PREFIX + k] = legacy[k];
+        }
+      }
+      if (Object.keys(put).length) await cacheSet(put);
+      cacheRemove('ncs:feedback');
+    }
+  }
+
+  // 다른 탭/팝업이 피드백을 바꾸면 이 탭의 해당 칩만 따라 갱신 (키 단위)
   if (hasChrome && chrome.storage && chrome.storage.onChanged) {
     chrome.storage.onChanged.addListener((changes, area) => {
-      if (area !== 'local' || !changes['ncs:feedback']) return;
-      fbMap = changes['ncs:feedback'].newValue || {};
-      for (const arr of fbChipsByKey.values())
-        arr.forEach((r) => r.wrap.isConnected && r.fn());
+      if (area !== 'local') return;
+      for (const k of Object.keys(changes)) {
+        if (!k.startsWith(FB_PREFIX)) continue;
+        const key = k.slice(FB_PREFIX.length);
+        if (changes[k].newValue) fbMap[key] = changes[k].newValue;
+        else delete fbMap[key];
+        (fbChipsByKey.get(key) || []).forEach((r) => r.wrap.isConnected && r.fn());
+      }
     });
   }
 
@@ -185,6 +212,26 @@
         chrome.storage.local.set(obj, () => resolve(!chrome.runtime.lastError));
       } catch (e) {
         resolve(false);
+      }
+    });
+  }
+  function cacheRemove(keys) {
+    return new Promise((resolve) => {
+      if (!hasChrome || !chrome.storage) return resolve(false);
+      try {
+        chrome.storage.local.remove(keys, () => resolve(!chrome.runtime.lastError));
+      } catch (e) {
+        resolve(false);
+      }
+    });
+  }
+  function cacheGetAll() {
+    return new Promise((resolve) => {
+      if (!hasChrome || !chrome.storage) return resolve({});
+      try {
+        chrome.storage.local.get(null, (o) => resolve(o || {}));
+      } catch (e) {
+        resolve({});
       }
     });
   }
@@ -616,7 +663,7 @@
 
   const ready = (async () => {
     S = await loadSettings();
-    fbMap = (await cacheGet('ncs:feedback')) || {};
+    await loadFeedback();
     if (!S.enabled || dead) {
       log('비활성 상태');
       sendTabStats(); // 배지를 비우도록 알림

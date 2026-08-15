@@ -101,7 +101,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const p1 = await newPage(b1);
   click(p1, p1.document.querySelector('#c1 .ncs-fb-good'));
   await wait(60);
-  t('저장: storage 기록', b1.local['ncs:feedback']?.['testblog/223000000001']?.label === 'good');
+  t('저장: storage 기록(글별 독립 키)', b1.local['ncsfb:testblog/223000000001']?.label === 'good');
   const p2 = await newPage(b1);
   t(
     '재검색(새 페이지)에서 선택 복원',
@@ -132,7 +132,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   await wait(100);
   t(
     '정리 후 재시도로 저장 성공',
-    b3.local['ncs:feedback']?.['testblog/223000000001']?.label === 'ad'
+    b3.local['ncsfb:testblog/223000000001']?.label === 'ad'
   );
 
   // ===== 시나리오 4: 차단 — 해당 블로그만 숨김 =====
