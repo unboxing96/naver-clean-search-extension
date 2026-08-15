@@ -8,11 +8,12 @@
   }
 
   chrome.storage.sync.get(NCS.DEFAULT_SETTINGS, (s) => {
+    void chrome.runtime.lastError;
     keys.forEach((k) => {
       const el = $(k);
       el.checked = !!s[k];
       el.addEventListener('change', () => {
-        chrome.storage.sync.set({ [k]: el.checked });
+        chrome.storage.sync.set({ [k]: el.checked }, () => void chrome.runtime.lastError);
         if (k === 'enabled') reflectMaster();
       });
     });

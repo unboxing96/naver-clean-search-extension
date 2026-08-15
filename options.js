@@ -9,6 +9,7 @@
 
   function load() {
     chrome.storage.sync.get(D, (s) => {
+      void chrome.runtime.lastError;
       bools.forEach((k) => ($(k).checked = !!s[k]));
       nums.forEach((k) => ($(k).value = s[k]));
       // 구버전 'collapse' 저장값은 hide로 취급
@@ -17,6 +18,7 @@
       reflectMaster();
     });
     chrome.storage.local.get('ncs:stats', (o) => {
+      void chrome.runtime.lastError;
       const st = o['ncs:stats'] || {};
       const base =
         `누적 — 광고 숨김 ${st.ads || 0} · 협찬 숨김 ${st.sponsored || 0} · ` +
@@ -25,6 +27,7 @@
       // 저장 공간 사용량 — 10MB 쿼터가 차면 피드백 저장이 실패하므로 상시 노출
       if (chrome.storage.local.getBytesInUse) {
         chrome.storage.local.getBytesInUse(null, (b) => {
+          void chrome.runtime.lastError;
           $('stats').textContent = base + ` · 저장 공간 ${(b / 1048576).toFixed(1)}MB / 10MB`;
         });
       }
@@ -40,6 +43,7 @@
       out[k] = $(k).value.split('\n').map((s) => s.trim()).filter(Boolean);
     });
     chrome.storage.sync.set(out, () => {
+      void chrome.runtime.lastError;
       const el = $('saved');
       el.classList.add('on');
       setTimeout(() => el.classList.remove('on'), 2500);
@@ -48,11 +52,13 @@
 
   function clearCache() {
     chrome.storage.local.get(null, (all) => {
+      void chrome.runtime.lastError;
       // 모든 버전의 판정 캐시(ncs:vN:)와 RSS 캐시만 지운다 — 통계·피드백은 유지
       const keys = Object.keys(all).filter(
         (k) => /^ncs:v\d+:/.test(k) || k.startsWith('ncsrss:')
       );
       chrome.storage.local.remove(keys, () => {
+        void chrome.runtime.lastError;
         $('clearCache').textContent = `비웠습니다 (${keys.length}건)`;
         setTimeout(() => ($('clearCache').textContent = '판정 캐시 비우기'), 2500);
       });
@@ -62,6 +68,7 @@
   // ---- 피드백 데이터 (글마다 'ncsfb:' 키로 저장, 구형 단일 맵도 집계에 포함) ----
   function readFb(cb) {
     chrome.storage.local.get(null, (all) => {
+      void chrome.runtime.lastError;
       const m = {};
       for (const k of Object.keys(all || {})) {
         if (k.startsWith('ncsfb:')) m[k.slice(6)] = all[k];
@@ -83,6 +90,7 @@
         : '아직 수집된 피드백이 없습니다. 검색 결과 카드에 마우스를 올리면 버튼이 나타납니다.';
     });
     chrome.storage.local.get('ncs:lastFlush', (o) => {
+      void chrome.runtime.lastError;
       const f = o['ncs:lastFlush'];
       if (!f) {
         $('fbsync').textContent = '자동 동기화 기록 없음 — 호스트 등록 전이거나 피드백이 아직 없습니다';
@@ -123,9 +131,13 @@
   function clearFb() {
     if (!confirm('수집한 피드백을 모두 삭제할까요? 내보내지 않은 데이터는 복구할 수 없습니다.')) return;
     chrome.storage.local.get(null, (all) => {
+      void chrome.runtime.lastError;
       const keys = Object.keys(all || {}).filter((k) => k.startsWith('ncsfb:'));
       keys.push('ncs:feedback');
-      chrome.storage.local.remove(keys, loadFb);
+      chrome.storage.local.remove(keys, () => {
+        void chrome.runtime.lastError;
+        loadFb();
+      });
     });
   }
 

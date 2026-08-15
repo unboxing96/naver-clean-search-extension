@@ -20,6 +20,7 @@
   const seenPosts = new Set(); // "blogId/logNo" 중복 처리 방지
   const entriesByKey = new Map(); // postKey → entry (재렌더 복구용)
   let checksThisPage = 0;
+  let prunedThisSession = false; // 판정 캐시 쓰기 실패 시 정리 요청 1회 제한
 
   // ---- 사용자 피드백(AI/광고/좋은글) ----
   // 글마다 독립 키('ncsfb:blogId/logNo')로 저장한다 — 단일 맵으로 저장하면 두 페이지가
@@ -190,9 +191,10 @@
     return new Promise((resolve) => {
       if (!hasChrome || !chrome.storage) return resolve({ ...NCS.DEFAULT_SETTINGS });
       try {
-        chrome.storage.sync.get(NCS.DEFAULT_SETTINGS, (v) =>
-          resolve(v || { ...NCS.DEFAULT_SETTINGS })
-        );
+        chrome.storage.sync.get(NCS.DEFAULT_SETTINGS, (v) => {
+          void chrome.runtime.lastError;
+          resolve(v || { ...NCS.DEFAULT_SETTINGS });
+        });
       } catch (e) {
         resolve({ ...NCS.DEFAULT_SETTINGS });
       }
@@ -201,7 +203,10 @@
   function cacheGet(key) {
     return new Promise((resolve) => {
       if (!hasChrome || !chrome.storage) return resolve(undefined);
-      chrome.storage.local.get(key, (o) => resolve(o ? o[key] : undefined));
+      chrome.storage.local.get(key, (o) => {
+        void chrome.runtime.lastError;
+        resolve(o ? o[key] : undefined);
+      });
     });
   }
   function cacheSet(obj) {
@@ -229,7 +234,10 @@
     return new Promise((resolve) => {
       if (!hasChrome || !chrome.storage) return resolve({});
       try {
-        chrome.storage.local.get(null, (o) => resolve(o || {}));
+        chrome.storage.local.get(null, (o) => {
+          void chrome.runtime.lastError;
+          resolve(o || {});
+        });
       } catch (e) {
         resolve({});
       }
@@ -426,7 +434,8 @@
     if (blocked) list.add(blogId);
     else list.delete(blogId);
     S.blockBlogs = [...list];
-    if (hasChrome && chrome.storage) chrome.storage.sync.set({ blockBlogs: S.blockBlogs });
+    if (hasChrome && chrome.storage)
+      chrome.storage.sync.set({ blockBlogs: S.blockBlogs }, () => void chrome.runtime.lastError);
     if (blocked) {
       // 이미 화면에 있는 같은 블로그 글도 즉시 숨김
       for (const [, entry] of entriesByKey) {
@@ -584,7 +593,12 @@
         sl: { score: sl.score, signals: sl.signals },
         rss: rss ? { ppd: rss.postsPerDay, cats: rss.categoryCount } : null,
       };
-      await cacheSet({ [key]: verdict });
+      const cached = await cacheSet({ [key]: verdict });
+      if (!cached && !prunedThisSession) {
+        // 쿼터 초과 신호 — 세션당 1회만 정리 요청(판정은 메모리로 계속 진행)
+        prunedThisSession = true;
+        bgSend({ type: 'NCS_PRUNE_STORAGE' });
+      }
       stats.checked += 1;
       tabStats.checked += 1;
       sendTabStats();

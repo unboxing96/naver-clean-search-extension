@@ -28,7 +28,12 @@ function enqueue(fn) {
 }
 
 function storageGet(key) {
-  return new Promise((r) => chrome.storage.local.get(key, (o) => r(o ? o[key] : undefined)));
+  return new Promise((r) =>
+    chrome.storage.local.get(key, (o) => {
+      void chrome.runtime.lastError;
+      r(o ? o[key] : undefined);
+    })
+  );
 }
 function storageSet(obj) {
   return new Promise((r) =>
@@ -37,30 +42,55 @@ function storageSet(obj) {
 }
 
 /** 저장소 정리 — 쿼터(10MB) 초과 시 모든 쓰기가 조용히 실패하므로 주기적으로 비운다.
- *  대상: 구버전 판정 캐시(ncs:v≠현재), 만료 판정(2주+), 구형(xml 원문) RSS, 만료 RSS(24h+).
- *  피드백(ncs:feedback)·통계(ncs:stats)·설정은 건드리지 않는다. */
+ *  1차: 구버전 판정 캐시(ncs:v≠현재), 만료 판정(2주+), 구형(xml 원문) RSS, 만료 RSS(24h+).
+ *  2차(비상): 그래도 8MB 이상이면 재생성 가능한 캐시(판정·RSS) 전량 삭제.
+ *  피드백(ncsfb:)·통계·설정은 어떤 경우에도 건드리지 않는다. */
 async function pruneStorage() {
-  const all = await new Promise((r) => chrome.storage.local.get(null, (o) => r(o || {})));
+  const all = await new Promise((r) =>
+    chrome.storage.local.get(null, (o) => {
+      void chrome.runtime.lastError;
+      r(o || {});
+    })
+  );
   const now = Date.now();
   const cur = 'ncs:v' + NCS.VERSION + ':';
-  const dead = [];
+  const dead = new Set();
   for (const k of Object.keys(all)) {
     const v = all[k];
     if (/^ncs:v\d+:/.test(k)) {
-      if (!k.startsWith(cur) || !v || !v.t || now - v.t > 14 * 24 * 3600e3) dead.push(k);
+      if (!k.startsWith(cur) || !v || !v.t || now - v.t > 14 * 24 * 3600e3) dead.add(k);
     } else if (k.startsWith('ncsrss:')) {
-      if (!v || !v.t || v.xml || now - v.t > 24 * 3600e3) dead.push(k);
+      if (!v || !v.t || v.xml || now - v.t > 24 * 3600e3) dead.add(k);
     }
   }
-  if (dead.length) {
-    await new Promise((r) =>
-      chrome.storage.local.remove(dead, () => {
+  const remove = (keys) =>
+    new Promise((r) =>
+      chrome.storage.local.remove(keys, () => {
         void chrome.runtime.lastError;
         r();
       })
     );
+  if (dead.size) await remove([...dead]);
+
+  let emergency = 0;
+  if (chrome.storage.local.getBytesInUse) {
+    const bytes = await new Promise((r) =>
+      chrome.storage.local.getBytesInUse(null, (b) => {
+        void chrome.runtime.lastError;
+        r(b || 0);
+      })
+    );
+    if (bytes > 8 * 1048576) {
+      const rest = Object.keys(all).filter(
+        (k) => (/^ncs:v\d+:/.test(k) || k.startsWith('ncsrss:')) && !dead.has(k)
+      );
+      if (rest.length) {
+        await remove(rest);
+        emergency = rest.length;
+      }
+    }
   }
-  return dead.length;
+  return dead.size + emergency;
 }
 if (chrome.runtime.onInstalled) chrome.runtime.onInstalled.addListener(() => pruneStorage());
 if (chrome.runtime.onStartup) chrome.runtime.onStartup.addListener(() => pruneStorage());
@@ -75,7 +105,12 @@ let flushTimer = null;
 
 async function flushFeedback() {
   flushTimer = null;
-  const all = await new Promise((r) => chrome.storage.local.get(null, (o) => r(o || {})));
+  const all = await new Promise((r) =>
+    chrome.storage.local.get(null, (o) => {
+      void chrome.runtime.lastError;
+      r(o || {});
+    })
+  );
   const rows = [];
   for (const k of Object.keys(all)) if (k.startsWith('ncsfb:')) rows.push(all[k]);
   rows.sort((a, b) => (a.at || 0) - (b.at || 0));
