@@ -94,9 +94,13 @@
   <fieldset>
     <legend>피드백 데이터</legend>
     <div id="fbinfo" class="hint" style="margin:0 0 6px">불러오는 중…</div>
-    <p class="hint">검색 결과에서 남긴 AI/광고/좋은 글 피드백입니다. 자동으로 외부에 전송되지 않으며,
-       JSON으로 내보내 개발 저장소의 <b>test/feedback/</b>에 넣으면 다음 판정 로직 업데이트에 반영됩니다.</p>
+    <p class="hint">검색 결과에서 남긴 AI/광고/좋은 글 피드백입니다. 외부 서버로는 전송되지 않고,
+       이 컴퓨터의 개발 저장소 <b>test/feedback/feedback-latest.json</b>으로 자동 동기화되어
+       다음 판정 로직 업데이트에 반영됩니다.
+       (최초 1회 <b>tools/install_native_host.sh &lt;확장ID&gt;</b> 실행 필요)</p>
+    <div id="fbsync" class="hint" style="margin:0 0 6px"></div>
     <div class="actions">
+      <button class="ghost" id="fbFlush" type="button">지금 파일로 동기화</button>
       <button class="ghost" id="fbExport" type="button">JSON 내보내기</button>
       <button class="ghost" id="fbClear" type="button">모두 삭제</button>
     </div>

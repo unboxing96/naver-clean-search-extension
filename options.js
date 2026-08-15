@@ -82,6 +82,25 @@
         ? `수집 ${n}건 — AI ${c.ai} · 광고 ${c.ad} · 좋은 글 ${c.good}`
         : '아직 수집된 피드백이 없습니다. 검색 결과 카드에 마우스를 올리면 버튼이 나타납니다.';
     });
+    chrome.storage.local.get('ncs:lastFlush', (o) => {
+      const f = o['ncs:lastFlush'];
+      if (!f) {
+        $('fbsync').textContent = '자동 동기화 기록 없음 — 호스트 등록 전이거나 피드백이 아직 없습니다';
+        return;
+      }
+      const when = new Date(f.t).toLocaleString('ko-KR');
+      $('fbsync').textContent = f.ok
+        ? `마지막 동기화 성공 — ${when} · ${f.count}건`
+        : `마지막 동기화 실패 — ${when} · ${f.error || '원인 미상'} (install_native_host.sh 실행 여부 확인)`;
+    });
+  }
+  function flushFb() {
+    $('fbFlush').textContent = '동기화 중…';
+    chrome.runtime.sendMessage({ type: 'NCS_FLUSH_FEEDBACK' }, (st) => {
+      void chrome.runtime.lastError;
+      $('fbFlush').textContent = '지금 파일로 동기화';
+      loadFb();
+    });
   }
   function exportFb() {
     readFb((m) => {
@@ -122,6 +141,7 @@
 
   $('save').addEventListener('click', save);
   $('clearCache').addEventListener('click', clearCache);
+  $('fbFlush').addEventListener('click', flushFb);
   $('fbExport').addEventListener('click', exportFb);
   $('fbClear').addEventListener('click', clearFb);
   document.addEventListener('DOMContentLoaded', () => {

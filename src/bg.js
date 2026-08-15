@@ -65,6 +65,60 @@ async function pruneStorage() {
 if (chrome.runtime.onInstalled) chrome.runtime.onInstalled.addListener(() => pruneStorage());
 if (chrome.runtime.onStartup) chrome.runtime.onStartup.addListener(() => pruneStorage());
 
+/* ---- 피드백 자동 동기화(네이티브 메시징) ----
+ * 피드백('ncsfb:')이 바뀌면 잠시 후 전체 덤프를 로컬 호스트(com.ncs.feedback_sink)로
+ * 보내 저장소 test/feedback/feedback-latest.json에 기록한다. 호스트 미등록이면 조용히
+ * 건너뛰고 상태를 'ncs:lastFlush'에 남긴다(옵션 페이지에서 확인).
+ * 최초 1회 tools/install_native_host.sh <확장ID> 실행 필요. */
+const FLUSH_HOST = 'com.ncs.feedback_sink';
+let flushTimer = null;
+
+async function flushFeedback() {
+  flushTimer = null;
+  const all = await new Promise((r) => chrome.storage.local.get(null, (o) => r(o || {})));
+  const rows = [];
+  for (const k of Object.keys(all)) if (k.startsWith('ncsfb:')) rows.push(all[k]);
+  rows.sort((a, b) => (a.at || 0) - (b.at || 0));
+  const payload = {
+    exportedAt: new Date().toISOString(),
+    logicVersion: NCS.VERSION,
+    count: rows.length,
+    feedback: rows,
+  };
+  const status = await new Promise((resolve) => {
+    if (!rows.length) return resolve({ ok: true, count: 0, skipped: 'empty' });
+    if (!chrome.runtime.sendNativeMessage)
+      return resolve({ ok: false, count: rows.length, error: 'nativeMessaging 미지원' });
+    try {
+      chrome.runtime.sendNativeMessage(FLUSH_HOST, payload, (resp) => {
+        const err = chrome.runtime.lastError;
+        resolve({
+          ok: !err && !!(resp && resp.ok),
+          count: rows.length,
+          error: err ? err.message : (resp && resp.error) || null,
+        });
+      });
+    } catch (e) {
+      resolve({ ok: false, count: rows.length, error: String((e && e.message) || e) });
+    }
+  });
+  await storageSet({ 'ncs:lastFlush': { t: Date.now(), ...status } });
+  return status;
+}
+
+function scheduleFeedbackFlush() {
+  if (flushTimer) clearTimeout(flushTimer);
+  // 서비스 워커 수명(유휴 ~30초) 안에서 눌린 피드백들을 묶어 보낸다
+  flushTimer = setTimeout(() => flushFeedback(), 3000);
+}
+if (chrome.storage.onChanged) {
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area !== 'local') return;
+    if (Object.keys(changes).some((k) => k.startsWith('ncsfb:'))) scheduleFeedbackFlush();
+  });
+}
+if (chrome.runtime.onStartup) chrome.runtime.onStartup.addListener(() => flushFeedback());
+
 /** 테스트에서 ncs_test_hosts로 엔드포인트를 로컬 픽스처 서버로 바꿀 수 있다. */
 async function getHosts() {
   const override = await storageGet('ncs_test_hosts');
@@ -149,6 +203,12 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
 
   if (msg.type === 'NCS_PRUNE_STORAGE') {
     pruneStorage().then((removed) => sendResponse({ ok: true, removed }));
+    return true; // 비동기 응답
+  }
+
+  if (msg.type === 'NCS_FLUSH_FEEDBACK') {
+    // 옵션 페이지의 '지금 파일로 동기화' 버튼
+    flushFeedback().then((status) => sendResponse(status));
     return true; // 비동기 응답
   }
 

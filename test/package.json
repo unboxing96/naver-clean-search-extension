@@ -4,8 +4,9 @@
   "description": "네이버 클린 검색 — E2E 정확도 하네스 (실검색 수집 → 확장 코드 그대로 판정 → 라벨 대조)",
   "scripts": {
     "unit": "node unit.js",
-    "ui": "node ui/fb_smoke.js && node ui/fb_persist.js && node ui/bg_prune.js",
+    "ui": "node ui/fb_smoke.js && node ui/fb_persist.js && node ui/bg_prune.js && node ui/bg_flush.js && node ui/native_sink.js",
     "feedback": "node feedback.js",
+    "feedback:eval": "node e2e/feedback_eval.js",
     "collect": "node e2e/collect.js",
     "eval": "node e2e/eval.js --rejudge",
     "eval:val": "node e2e/eval.js --dir corpus_val --rejudge",
