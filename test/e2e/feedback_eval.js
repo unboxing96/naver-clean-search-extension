@@ -44,7 +44,7 @@ function judgeAgainstLabel(row, verdict) {
       got: verdict.sponsored ? '협찬' : flagged ? 'slop만' : '무표시',
       agree: flagged, // 제품 관점: 표시됐으면 커버(협찬 여부는 참고)
     };
-  return { want: 'AI/저품질', got: flagged ? '표시됨' : '무표시', agree: flagged }; // 'ai'
+  return { want: 'AI/저품질', got: flagged ? '표시됨' : '무표시', agree: flagged }; // 'ai', 'hide'(분류 없는 숨기기)
 }
 
 (async () => {
@@ -53,7 +53,7 @@ function judgeAgainstLabel(row, verdict) {
     console.log('피드백 없음 — test/feedback/*.json 이 비어 있습니다');
     process.exit(0);
   }
-  console.log(`피드백 ${rows.length}건 로드 (라벨: ai ${rows.filter((r) => r.label === 'ai').length} · ad ${rows.filter((r) => r.label === 'ad').length} · good ${rows.filter((r) => r.label === 'good').length})`);
+  console.log(`피드백 ${rows.length}건 로드 (라벨: hide ${rows.filter((r) => r.label === 'hide').length} · ai ${rows.filter((r) => r.label === 'ai').length} · ad ${rows.filter((r) => r.label === 'ad').length} · good ${rows.filter((r) => r.label === 'good').length})`);
 
   let judged;
   if (snapshotMode) {
@@ -74,6 +74,7 @@ function judgeAgainstLabel(row, verdict) {
       const sp = NCS.detectSponsored({ text: post.text, imgSrcs: post.imgSrcs, linkHrefs: post.linkHrefs });
       const sl = NCS.scoreSlop({
         text: post.text,
+        bodyText: post.bodyText,
         imageCount: post.imageCount,
         title: post.title,
         query: r.query || '',

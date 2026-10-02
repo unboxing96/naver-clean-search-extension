@@ -1,76 +1,103 @@
 /* 네이버 클린 검색 — background service worker (MV3)
- * content script의 요청을 받아 blog.naver.com 본문/RSS를 교차 출처 fetch한다.
- * (content script는 페이지 CORS에 묶여 직접 fetch 불가)
+ *
+ * 판정 파이프라인의 중심. 콘텐츠 스크립트는 글 식별자만 보내고(NCS_JUDGE) 작은 판정 객체만 받는다.
+ *   캐시 확인 → (없으면) 본문·RSS 병렬 fetch → 오프스크린 문서에서 파싱 → 판정 → 캐시 → 회신
+ * v0.8까지는 본문 HTML(평균 170KB)과 RSS XML을 검색 페이지로 통째 보내 페이지 메인 스레드에서
+ * 파싱했다. 이제 검색 페이지는 파싱·판정을 하지 않고, 같은 글을 여러 탭이 동시에 요청해도
+ * fetch는 한 번만 한다. 판정 캐시·통계는 이 워커만 쓴다(여러 탭 동시 쓰기 경합 없음).
  */
-importScripts('config.js');
+importScripts('config.js', 'scoring.js');
 
-const MAX_CONCURRENT = 4;
-const queue = [];
-let active = 0;
+const MAX_CONCURRENT = 8; // m.blog.naver.com은 HTTP/2 — 한 연결에 다중 스트림
+const FETCH_TIMEOUT_MS = 15000;
+const FB_PREFIX = 'ncsfb:';
+const FB_FULL_MAX = 2000; // 이보다 오래된 피드백은 판정 스냅샷을 떼어 내고 라벨만 보관(삭제하지 않음)
+// 압축 해제 설치(개발자 모드) 여부 — 스토어 설치본의 manifest에는 update_url이 있다
+const IS_DEV = !!(chrome.runtime.getManifest && !('update_url' in chrome.runtime.getManifest()));
 
-function pump() {
-  while (active < MAX_CONCURRENT && queue.length) {
-    const job = queue.shift();
-    active += 1;
-    job()
-      .catch(() => {})
-      .finally(() => {
-        active -= 1;
-        pump();
-      });
-  }
-}
-function enqueue(fn) {
-  return new Promise((resolve) => {
-    queue.push(async () => resolve(await fn()));
-    pump();
+/* ------------------------------------------------------------ settings */
+const D = NCS.DEFAULT_SETTINGS;
+let settings = { ...D };
+const settingsReady = new Promise((resolve) => {
+  if (!chrome.storage.sync) return resolve(settings);
+  chrome.storage.sync.get(D, (v) => {
+    void chrome.runtime.lastError;
+    settings = { ...D, ...(v || {}) };
+    resolve(settings);
   });
-}
+});
 
-function storageGet(key) {
+/* ------------------------------------------------------------ storage */
+function storageGet(keys) {
   return new Promise((r) =>
-    chrome.storage.local.get(key, (o) => {
-      void chrome.runtime.lastError;
-      r(o ? o[key] : undefined);
-    })
-  );
-}
-function storageSet(obj) {
-  return new Promise((r) =>
-    chrome.storage.local.set(obj, () => r(!chrome.runtime.lastError))
-  );
-}
-
-/** 저장소 정리 — 쿼터(10MB) 초과 시 모든 쓰기가 조용히 실패하므로 주기적으로 비운다.
- *  1차: 구버전 판정 캐시(ncs:v≠현재), 만료 판정(2주+), 구형(xml 원문) RSS, 만료 RSS(24h+).
- *  2차(비상): 그래도 8MB 이상이면 재생성 가능한 캐시(판정·RSS) 전량 삭제.
- *  피드백(ncsfb:)·통계·설정은 어떤 경우에도 건드리지 않는다. */
-async function pruneStorage() {
-  const all = await new Promise((r) =>
-    chrome.storage.local.get(null, (o) => {
+    chrome.storage.local.get(keys, (o) => {
       void chrome.runtime.lastError;
       r(o || {});
     })
   );
+}
+async function storageGetOne(key) {
+  return (await storageGet(key))[key];
+}
+function storageSet(obj) {
+  return new Promise((r) => {
+    try {
+      chrome.storage.local.set(obj, () => r(!chrome.runtime.lastError));
+    } catch (e) {
+      r(false);
+    }
+  });
+}
+function storageRemove(keys) {
+  return new Promise((r) =>
+    chrome.storage.local.remove(keys, () => {
+      void chrome.runtime.lastError;
+      r();
+    })
+  );
+}
+const verdictKey = (blogId, logNo) => `ncs:v${NCS.VERSION}:${blogId}:${logNo}`;
+
+/** 저장소 정리 — 만료 데이터를 지우고, 쿼터(10MB) 초과로 쓰기가 조용히 실패하지 않게 한다.
+ *  1차: 구버전 판정 캐시(ncs:v≠현재), 보관 기간(cacheTtlHours, 기본 7일)이 지난 판정,
+ *       구형(xml 원문) RSS, 보관 기간(rssTtlHours, 기본 24h)이 지난 RSS 통계.
+ *       개인정보 처리방침의 보관 기간 약속이 이 기준이다 — 바꾸면 privacy.html도 고칠 것.
+ *  2차(비상): 그래도 8MB 이상이면 재생성 가능한 캐시(판정·RSS) 전량 삭제.
+ *  피드백은 사용자 판정(좋은 글=항상 표시, AI/광고=항상 숨김)이므로 지우지 않는다 —
+ *  FB_FULL_MAX보다 오래된 것은 분석용 스냅샷만 떼어 내 공간을 줄인다.
+ *  실행: 브라우저 시작·설치/업데이트 때, 판정 요청이 오면 마지막 정리 후 PRUNE_EVERY_MS가 지났을 때,
+ *  쓰기 실패 때. */
+const PRUNE_EVERY_MS = 12 * 3600e3;
+async function pruneStorage() {
+  await settingsReady;
+  const all = await storageGet(null);
   const now = Date.now();
   const cur = 'ncs:v' + NCS.VERSION + ':';
+  const verdictTtl = (settings.cacheTtlHours || D.cacheTtlHours) * 3600e3;
+  const rssTtl = (settings.rssTtlHours || 24) * 3600e3;
   const dead = new Set();
+  const fb = [];
   for (const k of Object.keys(all)) {
     const v = all[k];
     if (/^ncs:v\d+:/.test(k)) {
-      if (!k.startsWith(cur) || !v || !v.t || now - v.t > 14 * 24 * 3600e3) dead.add(k);
+      if (!k.startsWith(cur) || !v || !v.t || now - v.t > verdictTtl) dead.add(k);
     } else if (k.startsWith('ncsrss:')) {
-      if (!v || !v.t || v.xml || now - v.t > 24 * 3600e3) dead.add(k);
+      if (!v || !v.t || v.xml || now - v.t > rssTtl) dead.add(k);
+    } else if (k.startsWith(FB_PREFIX)) {
+      fb.push([k, (v && v.at) || 0]);
     }
   }
-  const remove = (keys) =>
-    new Promise((r) =>
-      chrome.storage.local.remove(keys, () => {
-        void chrome.runtime.lastError;
-        r();
-      })
-    );
-  if (dead.size) await remove([...dead]);
+  if (dead.size) await storageRemove([...dead]);
+  if (fb.length > FB_FULL_MAX) {
+    fb.sort((a, b) => a[1] - b[1]);
+    const compact = {};
+    for (const [k] of fb.slice(0, fb.length - FB_FULL_MAX)) {
+      const r = all[k];
+      if (r && (r.verdict || r.title || r.query))
+        compact[k] = { label: r.label, at: r.at, blogId: r.blogId, logNo: r.logNo, v: r.v };
+    }
+    if (Object.keys(compact).length) await storageSet(compact);
+  }
 
   let emergency = 0;
   if (chrome.storage.local.getBytesInUse) {
@@ -85,34 +112,265 @@ async function pruneStorage() {
         (k) => (/^ncs:v\d+:/.test(k) || k.startsWith('ncsrss:')) && !dead.has(k)
       );
       if (rest.length) {
-        await remove(rest);
+        await storageRemove(rest);
         emergency = rest.length;
       }
     }
   }
+  await storageSet({ 'ncs:lastPrune': now });
   return dead.size + emergency;
 }
-if (chrome.runtime.onInstalled) chrome.runtime.onInstalled.addListener(() => pruneStorage());
-if (chrome.runtime.onStartup) chrome.runtime.onStartup.addListener(() => pruneStorage());
+let pruneScheduled = false;
+function maybePrune() {
+  // 쓰기 실패(쿼터 초과 추정)·주기 정리 — 한 번에 한 번만
+  if (pruneScheduled) return;
+  pruneScheduled = true;
+  pruneStorage().finally(() => {
+    pruneScheduled = false;
+  });
+}
+let periodicPruneChecked = false;
+function maybePeriodicPrune() {
+  // 브라우저를 며칠씩 켜 두어도 보관 기간이 지난 판정이 남지 않게 한다.
+  // 서비스 워커가 깨어날 때마다 한 번만 확인(키 하나 읽기) — 전체 정리는 최대 PRUNE_EVERY_MS마다.
+  if (periodicPruneChecked) return;
+  periodicPruneChecked = true;
+  storageGetOne('ncs:lastPrune').then((t) => {
+    if (!t || Date.now() - t > PRUNE_EVERY_MS) maybePrune();
+  });
+}
 
-/* ---- 피드백 자동 동기화(네이티브 메시징) ----
- * 피드백('ncsfb:')이 바뀌면 잠시 후 전체 덤프를 로컬 호스트(com.ncs.feedback_sink)로
- * 보내 저장소 test/feedback/feedback-latest.json에 기록한다. 호스트 미등록이면 조용히
- * 건너뛰고 상태를 'ncs:lastFlush'에 남긴다(옵션 페이지에서 확인).
- * 최초 1회 tools/install_native_host.sh <확장ID> 실행 필요. */
+/** 구형 단일 맵('ncs:feedback') → 글별 키('ncsfb:') 이전. 설치/업데이트 때 1회만 한다
+ *  (예전에는 검색 페이지를 열 때마다 저장소 전체를 읽어 이전 여부를 확인했다). */
+async function migrateLegacyFeedback() {
+  const legacy = await storageGetOne('ncs:feedback');
+  if (!legacy || typeof legacy !== 'object') return;
+  const keys = Object.keys(legacy).map((k) => FB_PREFIX + k);
+  const have = await storageGet(keys);
+  const put = {};
+  for (const k of Object.keys(legacy)) if (!have[FB_PREFIX + k]) put[FB_PREFIX + k] = legacy[k];
+  // 쓰기에 성공했을 때만 구형 맵을 지운다(쿼터 부족 시 다음 기회에 재시도)
+  if (Object.keys(put).length && !(await storageSet(put))) return;
+  await storageRemove('ncs:feedback');
+}
+
+/* ------------------------------------------------------------ 누적 통계 (단일 작성자) */
+let statsChain = Promise.resolve();
+function bumpGlobal(delta) {
+  statsChain = statsChain.then(async () => {
+    const cur = (await storageGetOne('ncs:stats')) || {};
+    for (const k of Object.keys(delta)) cur[k] = (cur[k] || 0) + (delta[k] || 0);
+    await storageSet({ 'ncs:stats': cur });
+  });
+  return statsChain;
+}
+
+/* ------------------------------------------------------------ fetch */
+/** 테스트에서 ncs_test_hosts로 엔드포인트를 로컬 픽스처 서버로 바꿀 수 있다.
+ *  압축 해제 설치(개발·테스트)에서만 적용 — 스토어 설치본은 항상 네이버 주소만 쓴다. */
+let hostsCache = null;
+async function getHosts() {
+  if (!hostsCache) {
+    const override = IS_DEV ? await storageGetOne('ncs_test_hosts') : null;
+    hostsCache = Object.assign({}, NCS.ENDPOINTS, override || {});
+    setTimeout(() => (hostsCache = null), 60000);
+  }
+  return hostsCache;
+}
+
+async function fetchText(url) {
+  const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const timer = ctrl ? setTimeout(() => ctrl.abort(), FETCH_TIMEOUT_MS) : null;
+  try {
+    const res = await fetch(url, {
+      credentials: 'omit',
+      redirect: 'follow',
+      signal: ctrl ? ctrl.signal : undefined,
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status + ' ' + url);
+    return await res.text();
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
+async function fetchPostHtml(hosts, blogId, logNo) {
+  const id = encodeURIComponent(blogId);
+  try {
+    return await fetchText(`${hosts.blog}/${id}/${logNo}`);
+  } catch (e) {
+    return await fetchText(
+      `${hosts.blogDesktop}/PostView.naver?blogId=${id}&logNo=${encodeURIComponent(logNo)}`
+    );
+  }
+}
+
+// 같은 블로그 글 여러 건이 동시에 처리될 때 RSS 중복 fetch 방지
+const rssInflight = new Map();
+/** 반환: { stats } (캐시 히트) | { xml } (신규 — 파싱 후 통계만 캐시) | null */
+function getRss(hosts, blogId) {
+  if (rssInflight.has(blogId)) return rssInflight.get(blogId);
+  const p = (async () => {
+    const hit = await storageGetOne('ncsrss:' + blogId);
+    const ttl = (settings.rssTtlHours || 24) * 3600e3;
+    if (hit && hit.stats && Date.now() - hit.t < ttl) return { stats: hit.stats };
+    try {
+      return { xml: await fetchText(`${hosts.rss}/${encodeURIComponent(blogId)}.xml`) };
+    } catch (e) {
+      return null;
+    }
+  })().finally(() => rssInflight.delete(blogId));
+  rssInflight.set(blogId, p);
+  return p;
+}
+
+/* ------------------------------------------------------------ 오프스크린 파서 */
+let offscreenCreating = null;
+async function hasOffscreen() {
+  if (!chrome.runtime.getContexts) return false;
+  const ctx = await chrome.runtime.getContexts({ contextTypes: ['OFFSCREEN_DOCUMENT'] });
+  return ctx.length > 0;
+}
+async function ensureOffscreen() {
+  if (!chrome.offscreen) throw new Error('offscreen API 없음');
+  // 생성 중이면 완료를 기다린다 — getContexts는 문서 스크립트가 리스너를 등록하기 전에도
+  // 문서를 보고하므로, 그 틈에 메시지를 보내면 'Receiving end does not exist'가 난다
+  if (offscreenCreating) return offscreenCreating;
+  if (await hasOffscreen()) return;
+  if (!offscreenCreating) {
+    offscreenCreating = chrome.offscreen
+      .createDocument({
+        url: 'src/offscreen.html',
+        reasons: ['DOM_PARSER'],
+        justification: '블로그 본문 HTML을 파싱해 협찬·AI 글 여부를 판정',
+      })
+      .catch((e) => {
+        // 경합으로 이미 만들어진 경우는 정상
+        if (!/single offscreen|already/i.test(String((e && e.message) || e))) throw e;
+      })
+      .finally(() => {
+        offscreenCreating = null;
+      });
+  }
+  await offscreenCreating;
+}
+function sendToOffscreen(html, rssXml) {
+  return new Promise((resolve, reject) => {
+    chrome.runtime.sendMessage({ target: 'ncs-offscreen', type: 'NCS_PARSE', html, rssXml }, (resp) => {
+      const err = chrome.runtime.lastError;
+      if (err || !resp || !resp.ok)
+        return reject(new Error((err && err.message) || (resp && resp.error) || '파싱 실패'));
+      resolve(resp);
+    });
+  });
+}
+async function parseOffscreen(html, rssXml) {
+  await ensureOffscreen();
+  try {
+    return await sendToOffscreen(html, rssXml);
+  } catch (e) {
+    // 문서가 막 만들어져 리스너 등록 전이면 한 번만 잠시 뒤 재시도
+    if (!/Receiving end does not exist|message port closed/i.test(String(e && e.message))) throw e;
+    await new Promise((r) => setTimeout(r, 120));
+    return await sendToOffscreen(html, rssXml);
+  }
+}
+
+/* ------------------------------------------------------------ 판정 큐 */
+const queue = [];
+let active = 0;
+function pump() {
+  while (active < MAX_CONCURRENT && queue.length) {
+    const job = queue.shift();
+    active += 1;
+    job().finally(() => {
+      active -= 1;
+      pump();
+    });
+  }
+}
+function enqueue(fn) {
+  return new Promise((resolve) => {
+    queue.push(() =>
+      fn().then(resolve, (e) => resolve({ ok: false, error: String((e && e.message) || e) }))
+    );
+    pump();
+  });
+}
+
+async function fetchAndJudge(blogId, logNo, key, titleHint) {
+  const hosts = await getHosts();
+  const wantRss = !!(settings.useRss && settings.filterSlop);
+  // 오프스크린 문서 준비를 fetch와 동시에 시작(첫 판정 지연 단축)
+  const offscreenReady = ensureOffscreen().catch(() => null);
+  // 본문과 RSS를 병렬로 — 예전에는 본문 다음에 RSS를 순차로 받아 글당 왕복이 2배였다
+  const [htmlRes, rssRes] = await Promise.allSettled([
+    fetchPostHtml(hosts, blogId, logNo),
+    wantRss ? getRss(hosts, blogId) : Promise.resolve(null),
+  ]);
+  if (htmlRes.status !== 'fulfilled') {
+    const r = htmlRes.reason;
+    return { ok: false, error: String((r && r.message) || r) };
+  }
+  const html = htmlRes.value;
+  const rssPart = rssRes.status === 'fulfilled' ? rssRes.value : null;
+
+  let parsed;
+  try {
+    await offscreenReady;
+    parsed = await parseOffscreen(html, rssPart && rssPart.xml);
+  } catch (e) {
+    // 오프스크린 문서를 쓸 수 없는 환경 — 콘텐츠 스크립트가 파싱하도록 원문을 넘긴다(구 경로)
+    return {
+      ok: false,
+      needsLocalParse: true,
+      html,
+      rssXml: (rssPart && rssPart.xml) || null,
+      rssStats: (rssPart && rssPart.stats) || null,
+      key,
+    };
+  }
+  let rss = (rssPart && rssPart.stats) || null;
+  if (!rss && parsed.rssStats) {
+    rss = parsed.rssStats;
+    storageSet({ ['ncsrss:' + blogId]: { t: Date.now(), stats: rss } });
+  }
+  // og:title이 없는 글은 검색 결과 카드의 제목으로 대신(키워드 반복 신호용)
+  if (!parsed.post.title && titleHint) parsed.post.title = String(titleHint).slice(0, 120);
+  const verdict = NCS.judgePost(parsed.post, rss);
+  if (!(await storageSet({ [key]: verdict }))) maybePrune();
+  bumpGlobal({ checked: 1 });
+  return { ok: true, verdict, fresh: true };
+}
+
+const judgeInflight = new Map();
+function judge(blogId, logNo, titleHint) {
+  const key = verdictKey(blogId, logNo);
+  if (judgeInflight.has(key)) return judgeInflight.get(key);
+  const p = (async () => {
+    await settingsReady;
+    const hit = await storageGetOne(key);
+    if (hit && hit.t && Date.now() - hit.t < (settings.cacheTtlHours || 168) * 3600e3)
+      return { ok: true, verdict: hit, fresh: false };
+    return enqueue(() => fetchAndJudge(blogId, logNo, key, titleHint));
+  })().finally(() => judgeInflight.delete(key));
+  judgeInflight.set(key, p);
+  return p;
+}
+
+/* ------------------------------------------------------------ 피드백 자동 동기화(개발용)
+ * 압축 해제 설치(개발자 모드)에서 네이티브 호스트(com.ncs.feedback_sink)가 등록돼 있으면
+ * 피드백 전체를 저장소 test/feedback/feedback-latest.json으로 보낸다. 스토어 설치본(IS_DEV
+ * 거짓)에서는 동작하지 않는다. 스토어 제출 시 manifest의 nativeMessaging 권한은 빼야 한다
+ * (설치 경고 '네이티브 앱과 통신'이 뜬다). */
 const FLUSH_HOST = 'com.ncs.feedback_sink';
 let flushTimer = null;
 
 async function flushFeedback() {
   flushTimer = null;
-  const all = await new Promise((r) =>
-    chrome.storage.local.get(null, (o) => {
-      void chrome.runtime.lastError;
-      r(o || {});
-    })
-  );
+  const all = await storageGet(null);
   const rows = [];
-  for (const k of Object.keys(all)) if (k.startsWith('ncsfb:')) rows.push(all[k]);
+  for (const k of Object.keys(all)) if (k.startsWith(FB_PREFIX)) rows.push(all[k]);
   rows.sort((a, b) => (a.at || 0) - (b.at || 0));
   const payload = {
     exportedAt: new Date().toISOString(),
@@ -140,132 +398,117 @@ async function flushFeedback() {
   await storageSet({ 'ncs:lastFlush': { t: Date.now(), ...status } });
   return status;
 }
-
 function scheduleFeedbackFlush() {
+  if (!IS_DEV || !chrome.runtime.sendNativeMessage) return;
   if (flushTimer) clearTimeout(flushTimer);
   // 서비스 워커 수명(유휴 ~30초) 안에서 눌린 피드백들을 묶어 보낸다
   flushTimer = setTimeout(() => flushFeedback(), 3000);
 }
+
+/* ------------------------------------------------------------ 이벤트 */
 if (chrome.storage.onChanged) {
   chrome.storage.onChanged.addListener((changes, area) => {
+    if (area === 'sync') {
+      for (const k of Object.keys(changes)) {
+        const nv = changes[k].newValue;
+        settings[k] = nv === undefined ? D[k] : nv;
+      }
+      return;
+    }
     if (area !== 'local') return;
-    if (Object.keys(changes).some((k) => k.startsWith('ncsfb:'))) scheduleFeedbackFlush();
+    if ('ncs_test_hosts' in changes) hostsCache = null;
+    if (Object.keys(changes).some((k) => k.startsWith(FB_PREFIX))) scheduleFeedbackFlush();
   });
 }
-if (chrome.runtime.onStartup) chrome.runtime.onStartup.addListener(() => flushFeedback());
 
-/** 테스트에서 ncs_test_hosts로 엔드포인트를 로컬 픽스처 서버로 바꿀 수 있다. */
-async function getHosts() {
-  const override = await storageGet('ncs_test_hosts');
-  return Object.assign({}, NCS.ENDPOINTS, override || {});
-}
-
-async function fetchText(url) {
-  const res = await fetch(url, { credentials: 'omit', redirect: 'follow' });
-  if (!res.ok) throw new Error('HTTP ' + res.status + ' ' + url);
-  return await res.text();
-}
-
-async function fetchPostHtml(hosts, blogId, logNo) {
-  const id = encodeURIComponent(blogId);
-  try {
-    return await fetchText(`${hosts.blog}/${id}/${logNo}`);
-  } catch (e) {
-    return await fetchText(
-      `${hosts.blogDesktop}/PostView.naver?blogId=${id}&logNo=${encodeURIComponent(logNo)}`
-    );
-  }
-}
-
-// 같은 블로그의 글 여러 건이 동시에 처리될 때 RSS 중복 fetch 방지
-const rssInflight = new Map();
-
-/** 캐시는 파싱된 통계만 저장(XML 원문은 블로그당 ~70KB로 쿼터를 먹는 주범이었다).
- *  워커에는 DOMParser가 없어 파싱은 content가 하고 NCS_CACHE_RSS_STATS로 돌려준다.
- *  반환: { stats } (캐시 히트) 또는 { xml } (신규 — content가 파싱 후 통계 회신) 또는 null */
-function fetchRss(hosts, blogId, ttlHours) {
-  if (rssInflight.has(blogId)) return rssInflight.get(blogId);
-  const p = (async () => {
-    const key = 'ncsrss:' + blogId;
-    const hit = await storageGet(key);
-    const ttl = (ttlHours || 24) * 3600e3;
-    if (hit && hit.stats && Date.now() - hit.t < ttl) return { stats: hit.stats };
-    try {
-      const xml = await fetchText(`${hosts.rss}/${encodeURIComponent(blogId)}.xml`);
-      return { xml };
-    } catch (e) {
-      return null;
+if (chrome.runtime.onInstalled) {
+  chrome.runtime.onInstalled.addListener((details) => {
+    pruneStorage().then(() => migrateLegacyFeedback());
+    if (details && details.reason === 'install' && chrome.runtime.openOptionsPage) {
+      // 첫 설치: 사용법 안내(설정 페이지 상단 환영 카드)
+      chrome.storage.local.set({ 'ncs:welcome': true }, () => {
+        void chrome.runtime.lastError;
+        chrome.runtime.openOptionsPage();
+      });
     }
-  })().finally(() => rssInflight.delete(blogId));
-  rssInflight.set(blogId, p);
-  return p;
+  });
+}
+if (chrome.runtime.onStartup) {
+  chrome.runtime.onStartup.addListener(() => {
+    pruneStorage();
+    if (IS_DEV && chrome.runtime.sendNativeMessage) flushFeedback();
+  });
+}
+
+function setToolbarBadge(tabId, enabled, s) {
+  if (tabId == null || !chrome.action) return;
+  if (enabled === false) {
+    chrome.action.setBadgeText({ tabId, text: '' });
+    return;
+  }
+  const filtered =
+    (s.ads || 0) + (s.sponsored || 0) + (s.affiliate || 0) + (s.slop || 0) + (s.mine || 0) + (s.blocked || 0);
+  chrome.action.setBadgeText({ tabId, text: filtered ? String(filtered) : '0' });
+  chrome.action.setBadgeBackgroundColor({ tabId, color: filtered > 0 ? '#2f6b4f' : '#9aa4af' });
+  if (chrome.action.setBadgeTextColor) chrome.action.setBadgeTextColor({ tabId, color: '#ffffff' });
 }
 
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
-  if (!msg || !msg.type) return;
+  if (!msg || !msg.type || msg.target === 'ncs-offscreen') return;
 
-  if (msg.type === 'NCS_FETCH_POST') {
-    enqueue(async () => {
-      const hosts = await getHosts();
-      const out = { ok: false, html: null, rss: null, error: null };
-      try {
-        out.html = await fetchPostHtml(hosts, msg.blogId, msg.logNo);
-        out.ok = true;
-      } catch (e) {
-        out.error = String((e && e.message) || e);
-      }
-      if (out.ok && msg.wantRss) {
-        const r = await fetchRss(hosts, msg.blogId, msg.rssTtlHours);
-        if (r && r.stats) out.rssStats = r.stats;
-        else if (r && r.xml) out.rss = r.xml;
-      }
-      return out;
-    }).then(sendResponse);
+  if (msg.type === 'NCS_JUDGE') {
+    maybePeriodicPrune();
+    judge(String(msg.blogId), String(msg.logNo), msg.titleHint || '').then(sendResponse);
     return true; // 비동기 응답
   }
 
-  if (msg.type === 'NCS_CACHE_RSS_STATS') {
-    // content가 XML을 파싱해 돌려준 소형 통계만 캐시
-    if (msg.blogId && msg.stats) {
-      storageSet({ ['ncsrss:' + msg.blogId]: { t: Date.now(), stats: msg.stats } }).then(() =>
-        sendResponse({ ok: true })
-      );
+  if (msg.type === 'NCS_STORE_VERDICT') {
+    // 오프스크린 불가 환경에서 콘텐츠가 직접 판정한 결과를 캐시
+    if (msg.key && /^ncs:v\d+:/.test(msg.key) && msg.verdict) {
+      const put = { [msg.key]: msg.verdict };
+      if (msg.blogId && msg.rssStats) put['ncsrss:' + msg.blogId] = { t: Date.now(), stats: msg.rssStats };
+      storageSet(put).then((ok) => {
+        if (!ok) maybePrune();
+        bumpGlobal({ checked: 1 });
+        sendResponse({ ok });
+      });
       return true;
     }
     sendResponse({ ok: false });
     return;
   }
 
+  if (msg.type === 'NCS_STATS_DELTA') {
+    // 콘텐츠가 새로 숨긴 건수(글당 1회) — 설정 페이지의 누적 통계
+    const d = {};
+    for (const k of ['ads', 'sponsored', 'affiliate', 'slop', 'badged', 'mine', 'blocked'])
+      if (msg.delta && msg.delta[k] > 0) d[k] = msg.delta[k];
+    if (Object.keys(d).length) bumpGlobal(d);
+    sendResponse({ ok: true });
+    return;
+  }
+
   if (msg.type === 'NCS_PRUNE_STORAGE') {
     pruneStorage().then((removed) => sendResponse({ ok: true, removed }));
-    return true; // 비동기 응답
+    return true;
   }
 
   if (msg.type === 'NCS_FLUSH_FEEDBACK') {
-    // 옵션 페이지의 '지금 파일로 동기화' 버튼
+    // 설정 페이지의 '지금 파일로 동기화' 버튼(개발용)
     flushFeedback().then((status) => sendResponse(status));
-    return true; // 비동기 응답
+    return true;
   }
 
   if (msg.type === 'NCS_TAB_STATS') {
-    // 툴바 아이콘 배지에 이 탭에서 거른 건수를 표시 ("동작 중" 신호)
-    const tabId = sender && sender.tab && sender.tab.id;
-    if (tabId != null && chrome.action) {
-      if (msg.enabled === false) {
-        chrome.action.setBadgeText({ tabId, text: '' });
-      } else {
-        const s = msg.stats || {};
-        const filtered = (s.ads || 0) + (s.sponsored || 0) + (s.slop || 0);
-        chrome.action.setBadgeText({ tabId, text: String(filtered) });
-        chrome.action.setBadgeBackgroundColor({
-          tabId,
-          color: filtered > 0 ? '#2f6b4f' : '#9aa4af',
-        });
-        if (chrome.action.setBadgeTextColor) {
-          chrome.action.setBadgeTextColor({ tabId, color: '#ffffff' });
-        }
-      }
-    }
+    // 툴바 아이콘 배지에 이 탭에서 숨긴 건수를 표시("동작 중" 신호)
+    setToolbarBadge(sender && sender.tab && sender.tab.id, msg.enabled, msg.stats || {});
+    sendResponse({ ok: true });
+    return;
+  }
+
+  if (msg.type === 'NCS_OPEN_OPTIONS') {
+    // 검색 화면의 '시작하기'(동의 전 안내) → 설정 화면의 고지·동의 카드
+    if (chrome.runtime.openOptionsPage) chrome.runtime.openOptionsPage(() => void chrome.runtime.lastError);
     sendResponse({ ok: true });
     return;
   }

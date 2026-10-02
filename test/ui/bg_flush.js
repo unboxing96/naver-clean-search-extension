@@ -24,6 +24,7 @@ global.chrome = {
     lastError: undefined,
     onMessage: { addListener: (fn) => (msgListener = fn) },
     onInstalled: { addListener() {} },
+    getManifest: () => ({ version: 'test' }), // update_url 없음 = 개발 설치
     onStartup: { addListener() {} },
     sendNativeMessage: (host, payload, cb) => {
       nativeCalls.push({ host, payload });

@@ -1,98 +1,387 @@
-/* 네이버 클린 검색 — UI 스타일 (모두 ncs- 네임스페이스) */
+/* 네이버 클린 검색 — 검색 페이지에 주입하는 UI 스타일 (모두 ncs- 네임스페이스)
+ * 원칙: 네이버 카드의 높이·배치를 흔들지 않는다(칩은 겹쳐 띄우고, 배지는 한 줄 고정 높이),
+ *       네이버 글꼴·초록 계열에 맞춰 조용하게, 다크 모드·키보드 포커스 지원. */
 
 .ncs-removed {
   display: none !important;
 }
 
-.ncs-hidden {
+/* ---- 공통 토큰 ---- */
+.ncs-note,
+.ncs-fb,
+.ncs-pill {
+  --ncs-font: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  --ncs-brand: #2e6b4f;
+  --ncs-brand-hover: #245740;
+  --ncs-brand-soft: #e8f3ed;
+  --ncs-on-brand: #ffffff;
+  --ncs-ink: #1f2a37;
+  --ncs-sub: #677382;
+  --ncs-line: #e1e5e9;
+  --ncs-surface: #ffffff;
+  --ncs-surface-2: #f4f6f7;
+  --ncs-danger: #b03a3a;
+  --ncs-danger-soft: #fbeeee;
+  /* 배지 종류 — AI·저품질(경고: 호박색) · 협찬(주황 톤) · 제휴 링크(정보: 차분한 청회색) */
+  --ncs-slop-bg: #fff4dc;
+  --ncs-slop-fg: #855700;
+  --ncs-slop-bd: #f0dba6;
+  --ncs-spon-bg: #fdf0e8;
+  --ncs-spon-fg: #94461c;
+  --ncs-spon-bd: #f2d6c4;
+  --ncs-aff-bg: #eef2f6;
+  --ncs-aff-fg: #45576b;
+  --ncs-aff-bd: #dce3ea;
+  --ncs-shadow: 0 1px 2px rgba(16, 24, 32, 0.06), 0 4px 14px rgba(16, 24, 32, 0.1);
+  font-family: var(--ncs-font);
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+}
+/* 다크 모드: PC 네이버 검색 화면은 시스템 다크 모드에서도 밝게 그려지므로, 주입 UI도 페이지에 맞춰
+ * 밝은 톤을 유지한다(어두운 막대가 흰 카드 위에 뜨는 부조화 방지). 팝업·설정 화면은 시스템 테마를 따른다. */
+
+.ncs-ico {
+  display: inline-flex;
+  flex: none;
+  line-height: 0;
+}
+.ncs-ico svg {
+  display: block;
+}
+
+/* ---- '숨긴 글 보기' 중인 숨김 카드 — 내용만 흐리게, 사유 막대는 또렷하게 ---- */
+.ncs-revealed {
+  position: relative;
+  outline: 1px dashed rgba(120, 132, 145, 0.45);
+  outline-offset: 4px;
+}
+.ncs-revealed > :not(.ncs-note):not(.ncs-fb) {
+  opacity: 0.45;
+  transition: opacity 0.15s;
+}
+.ncs-revealed:hover > :not(.ncs-note):not(.ncs-fb),
+.ncs-revealed:focus-within > :not(.ncs-note):not(.ncs-fb) {
+  opacity: 0.9;
+}
+/* 드러난 숨김 카드는 사유 막대의 버튼이 같은 일을 하므로 호버 칩은 띄우지 않는다 */
+.ncs-revealed > .ncs-fb {
   display: none !important;
 }
 
-.ncs-badge {
-  display: inline-block;
-  margin: 0 6px 4px 0;
-  padding: 1px 8px;
-  border-radius: 10px;
-  font-size: 11px;
+/* ---- 카드 위 표시(배지 / 숨김 사유 막대) — 한 줄 고정 높이 ---- */
+.ncs-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 24px;
+  margin: 0 0 8px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--ncs-sub);
+  white-space: nowrap;
+  overflow: hidden;
+  text-align: left;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+.ncs-note-label {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 8px 0 7px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  font-size: 12px;
   font-weight: 700;
-  background: #fff1d6;
-  color: #8a6413;
-  border: 1px solid #eeddb4;
-  vertical-align: middle;
+}
+.ncs-note-label .ncs-ico svg {
+  width: 13px;
+  height: 13px;
+}
+.ncs-k-slop .ncs-note-label {
+  background: var(--ncs-slop-bg);
+  color: var(--ncs-slop-fg);
+  border-color: var(--ncs-slop-bd);
+}
+.ncs-k-sponsored .ncs-note-label {
+  background: var(--ncs-spon-bg);
+  color: var(--ncs-spon-fg);
+  border-color: var(--ncs-spon-bd);
+}
+.ncs-k-affiliate .ncs-note-label {
+  background: var(--ncs-aff-bg);
+  color: var(--ncs-aff-fg);
+  border-color: var(--ncs-aff-bd);
+  font-weight: 600;
+}
+/* 숨김 사유 막대: 중립 '숨긴 글' 표시 + 사유 + 근거 + 버튼 */
+.ncs-note-hidden {
+  padding: 5px 6px 5px 6px;
+  border-radius: 10px;
+  background: var(--ncs-surface-2);
+  border: 1px solid var(--ncs-line);
+}
+.ncs-note-hidden .ncs-note-label {
+  background: var(--ncs-surface);
+  color: var(--ncs-sub);
+  border-color: var(--ncs-line);
+  font-weight: 600;
+}
+.ncs-note-msg {
+  flex: none;
+  color: var(--ncs-ink);
+  font-weight: 700;
+}
+.ncs-note-detail {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--ncs-sub);
+}
+.ncs-note-hidden .ncs-note-detail::before {
+  content: "·";
+  margin-right: 8px;
+  color: var(--ncs-line);
+}
+.ncs-note-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  margin-left: auto;
+  padding: 0 10px;
+  border: 1px solid var(--ncs-brand);
+  border-radius: 7px;
+  background: var(--ncs-surface);
+  color: var(--ncs-brand);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ncs-note-btn:hover {
+  background: var(--ncs-brand);
+  color: var(--ncs-on-brand);
 }
 
-/* ---- 피드백 칩(AI/광고/좋은글) ---- */
+/* ---- 피드백 칩(숨기기 / 괜찮은 글 / 블로그 차단) — 카드 위에 겹쳐 띄움(배치 영향 없음) ---- */
 .ncs-fb-host {
   position: relative;
 }
 .ncs-fb {
   position: absolute;
-  top: 2px;
-  right: 2px;
+  top: 0;
+  right: 30px; /* 네이버 카드 오른쪽 위 '더보기(⋮)' 버튼을 가리지 않게 */
   z-index: 2147483000;
   display: inline-flex;
-  gap: 3px;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--ncs-surface);
+  border: 1px solid var(--ncs-line);
+  box-shadow: var(--ncs-shadow);
   opacity: 0;
+  transform: translateY(-2px);
   pointer-events: none;
-  transition: opacity 0.12s;
+  transition: opacity 0.12s, transform 0.12s;
 }
 .ncs-fb-host:hover > .ncs-fb,
 .ncs-fb:focus-within {
   opacity: 1;
+  transform: none;
   pointer-events: auto;
+}
+/* 배지가 있는 카드에 호버하면 칩과 겹치지 않도록 배지 근거 문구만 줄인다(높이 변화 없음) */
+@media (hover: hover) {
+  .ncs-fb-host:hover > .ncs-note-badge {
+    padding-right: 290px;
+  }
 }
 /* 터치 기기(호버 불가)에서는 항상 표시 */
 @media (hover: none) {
   .ncs-fb {
-    opacity: 0.92;
+    opacity: 0.94;
+    transform: none;
     pointer-events: auto;
   }
 }
 .ncs-fb-btn {
-  border: 1px solid #cfd6dd;
-  background: rgba(255, 255, 255, 0.94);
-  color: #5b6673;
-  border-radius: 6px;
-  padding: 1px 7px;
-  font-size: 11px;
-  line-height: 1.6;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 9px 0 8px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ncs-sub);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
   cursor: pointer;
-  font-family: inherit;
+}
+.ncs-fb-btn .ncs-ico svg {
+  width: 13px;
+  height: 13px;
 }
 .ncs-fb-btn:hover {
-  border-color: #8fa1b0;
-  color: #1f2a37;
+  background: var(--ncs-surface-2);
+  color: var(--ncs-ink);
 }
-.ncs-fb-btn.ncs-on.ncs-fb-ai {
-  background: #33507a;
-  border-color: #33507a;
-  color: #fff;
+.ncs-fb-btn.ncs-on {
+  background: var(--ncs-brand);
+  color: var(--ncs-on-brand);
 }
-.ncs-fb-btn.ncs-on.ncs-fb-ad {
-  background: #7a5a1e;
-  border-color: #7a5a1e;
-  color: #fff;
+.ncs-fb-btn.ncs-fb-hide.ncs-on {
+  background: var(--ncs-ink);
+  color: var(--ncs-surface);
 }
-.ncs-fb-btn.ncs-on.ncs-fb-good {
-  background: #2f6b4f;
-  border-color: #2f6b4f;
-  color: #fff;
+.ncs-fb-block {
+  position: relative;
+  margin-left: 5px;
 }
-.ncs-fb-btn.ncs-fb-block {
-  color: #a04040;
-  border-color: #dcc0c0;
+.ncs-fb-block::before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: 6px;
+  bottom: 6px;
+  width: 1px;
+  background: var(--ncs-line);
 }
 .ncs-fb-btn.ncs-fb-block:hover {
-  background: #a04040;
-  border-color: #a04040;
-  color: #fff;
+  background: var(--ncs-danger-soft);
+  color: var(--ncs-danger);
 }
 
-/* 팝업에서 위치 점프 시 강조 */
+/* ---- 키보드 포커스 ---- */
+.ncs-fb-btn:focus-visible,
+.ncs-note-btn:focus-visible,
+.ncs-pill button:focus-visible {
+  outline: 2px solid var(--ncs-brand);
+  outline-offset: 2px;
+}
+
+/* ---- 페이지 요약(글 N건 숨김 · 보기) — 왼쪽 아래 고정 ---- */
+.ncs-pill {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 2147483000;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100vw - 32px);
+  height: 40px;
+  padding: 0 4px 0 12px;
+  border-radius: 999px;
+  background: var(--ncs-surface);
+  color: var(--ncs-ink);
+  border: 1px solid var(--ncs-line);
+  box-shadow: var(--ncs-shadow);
+  font-size: 13px;
+  line-height: 1;
+  animation: ncs-pill-in 0.18s ease-out;
+}
+@keyframes ncs-pill-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.ncs-pill[hidden] {
+  display: none !important;
+}
+.ncs-pill-logo {
+  color: var(--ncs-brand);
+}
+.ncs-pill-logo svg {
+  width: 17px;
+  height: 17px;
+}
+.ncs-pill-text {
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ncs-pill-btn {
+  flex: none;
+  height: 30px;
+  border: 0;
+  background: var(--ncs-brand);
+  color: var(--ncs-on-brand);
+  border-radius: 999px;
+  padding: 0 14px;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ncs-pill-btn:hover {
+  background: var(--ncs-brand-hover);
+}
+.ncs-pill-btn[aria-pressed="true"] {
+  background: var(--ncs-brand-soft);
+  color: var(--ncs-brand);
+}
+/* 되돌리기 안내(토스트) — 진한 배경으로 구분 */
+.ncs-pill.ncs-pill-toast {
+  background: var(--ncs-ink);
+  color: var(--ncs-surface);
+  border-color: transparent;
+}
+.ncs-pill.ncs-pill-toast .ncs-pill-logo {
+  color: inherit;
+}
+.ncs-pill.ncs-pill-toast .ncs-pill-btn {
+  background: transparent;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 0 8px;
+}
+.ncs-pill-x {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  opacity: 0.55;
+  border-radius: 50%;
+  cursor: pointer;
+  padding: 0;
+}
+.ncs-pill-x:hover {
+  opacity: 1;
+  background: var(--ncs-surface-2);
+}
+.ncs-pill-toast .ncs-pill-x:hover {
+  background: rgba(127, 127, 127, 0.25);
+}
+
+/* 팝업에서 위치 이동 시 강조 */
 .ncs-flash {
   animation: ncs-flash-pulse 0.8s ease-in-out 3;
 }
 @keyframes ncs-flash-pulse {
-  0%, 100% { outline: 2px solid transparent; outline-offset: 2px; }
-  50% { outline: 3px solid #2f6b4f; outline-offset: 3px; }
+  0%, 100% { outline: 2px solid transparent; outline-offset: 4px; }
+  50% { outline: 3px solid #2e6b4f; outline-offset: 4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ncs-flash { animation: none; outline: 3px solid #2e6b4f; }
+  .ncs-pill { animation: none; }
+  .ncs-revealed > *, .ncs-fb { transition: none !important; }
 }

@@ -7,3 +7,9 @@ test/corpus_val/html/
 test/corpus_final/html/
 test/corpus_report/html/
 test/corpus_report2/html/
+
+# 하네스 파싱 캐시(재생성 가능)
+test/.cache/
+
+# 스토어 빌드 산출물
+dist/

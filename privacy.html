@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>클린 검색 — 개인정보 처리방침</title>
+<style>
+  :root { --ink: #1f2a37; --sub: #5f6a76; --line: #e2e6ea; --bg: #f6f8f7; --card: #ffffff; --accent: #2f6b4f; --soft: #e9f2ee; }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink: #e8ecef; --sub: #a3adb7; --line: #33393f; --bg: #15191c; --card: #1d2226; --accent: #5fb38a; --soft: #1f2e27; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15px/1.75 -apple-system, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; letter-spacing: -0.01em; }
+  main { max-width: 720px; margin: 0 auto; padding: 36px 16px 72px; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  .meta { color: var(--sub); font-size: 13px; margin: 0 0 20px; }
+  .summary { background: var(--soft); border-radius: 12px; padding: 14px 18px; margin: 0 0 24px; font-weight: 600; }
+  h2 { font-size: 17px; margin: 28px 0 8px; color: var(--accent); }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; font-size: 14px; }
+  th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+  th { background: var(--soft); font-size: 13px; }
+  tr:last-child td { border-bottom: 0; }
+  ul { padding-left: 20px; }
+  code { font-size: 13px; background: var(--soft); padding: 1px 5px; border-radius: 4px; }
+  .note { color: var(--sub); font-size: 13px; }
+  @media (max-width: 560px) { th:nth-child(3), td:nth-child(3) { display: none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>클린 검색 개인정보 처리방침</h1>
+  <p class="meta">시행일: 2026년 9월 27일 · 대상: 크롬 확장 프로그램 ‘클린 검색 - 네이버 블로그 광고·협찬·저품질 글 필터’</p>
+
+  <p class="summary">클린 검색은 검색 결과를 걸러내는 데 필요한 정보만 사용자의 브라우저 안에서 다루며, 어떤 정보도 개발자나 제3자에게 전송·판매하지 않습니다.
+    모든 판정은 사용자의 브라우저 안에서만 이뤄지고, 결과도 사용자의 브라우저에만 저장됩니다.</p>
+  <p class="note">설치하면 아래 내용을 확장 화면에서 먼저 알려 드리고, 사용자가 <b>‘동의하고 시작’</b>을 누른 뒤에만 검색 화면을 읽고 블로그 글을 받아 옵니다.</p>
+
+  <h2>1. 브라우저 안에서 처리하는 정보</h2>
+  <table>
+    <tr><th>정보</th><th>쓰는 이유</th><th>보관</th></tr>
+    <tr><td>네이버 검색 결과 페이지 내용(검색어, 결과에 나온 블로그 글 주소·제목)</td>
+        <td>어떤 블로그 글을 판정할지 찾고, 걸러낸 글을 화면에서 숨기기 위해</td><td>저장하지 않음(아래 ‘내가 표시한 글’에 검색어 일부 포함)</td></tr>
+    <tr><td>블로그 글 본문·이미지 주소·링크 주소, 블로그 RSS(발행 날짜·카테고리)</td>
+        <td>네이버 블로그 서버에서 직접 받아 협찬·AI·저품질 여부를 판정하기 위해</td><td>원문은 저장하지 않음</td></tr>
+    <tr><td>판정 결과(점수·근거·제목)와 블로그 발행 통계</td>
+        <td>같은 글을 다시 받지 않고 빠르게 보여 주기 위해</td><td>브라우저 저장소에 기본 7일(설정에서 변경 가능), 블로그 통계는 1일 보관한 뒤 자동 삭제</td></tr>
+    <tr><td>내가 표시한 글(숨기기·괜찮은 글), 차단·허용 블로그 목록, 설정</td>
+        <td>사용자가 정한 대로 글을 보이거나 숨기기 위해</td><td>사용자가 지울 때까지</td></tr>
+    <tr><td>누적 통계(걸러낸 글 수)</td><td>설정 화면에 보여 주기 위해</td><td>사용자가 확장을 삭제할 때까지</td></tr>
+  </table>
+  <p class="note">블로그 글을 받을 때 로그인 정보(쿠키)는 보내지 않습니다. 설정과 블로그 목록은 크롬 동기화 기능(<code>chrome.storage.sync</code>)으로
+    같은 구글 계정의 다른 크롬 브라우저에 동기화될 수 있으며, 이 동기화에는 Google의 개인정보처리방침이 적용됩니다.</p>
+
+  <h2>2. 외부 전송·제3자 제공</h2>
+  <ul>
+    <li>개발자 서버, 분석 도구, 광고, 외부 서비스를 쓰지 않습니다. 사용 기록을 수집하지 않습니다.</li>
+    <li>확장 프로그램이 보내는 네트워크 요청은 판정을 위해 네이버 블로그 서버(<code>blog.naver.com</code>, <code>m.blog.naver.com</code>,
+      <code>rss.blog.naver.com</code>)에서 공개된 글을 받는 것뿐입니다.</li>
+    <li>어떤 정보도 판매하거나 제3자에게 제공하지 않습니다. 신용 평가·대출 심사 등 본래 목적 외의 용도로 쓰지 않습니다.</li>
+    <li>‘내가 표시한 글’의 JSON 내보내기는 사용자가 직접 누를 때만 사용자의 컴퓨터에 파일로 저장되며, 자동으로 전송되지 않습니다.</li>
+  </ul>
+
+  <h2>3. 삭제 방법</h2>
+  <ul>
+    <li>설정 → 고급 → <b>판정 캐시 비우기</b>: 판정 결과·블로그 통계 삭제</li>
+    <li>설정 → 내가 표시한 글 → <b>모두 삭제</b>: 표시 기록 삭제</li>
+    <li>확장 프로그램을 삭제하면 이 확장이 저장한 모든 정보가 함께 삭제됩니다.</li>
+  </ul>
+
+  <h2>4. 사용하는 권한</h2>
+  <ul>
+    <li><b>저장소(storage)</b>: 설정·판정 결과·표시 기록을 브라우저에 저장</li>
+    <li><b>오프스크린 문서(offscreen)</b>: 받아 온 블로그 글을 검색 화면이 아닌 별도의 보이지 않는 문서에서 분석(검색 화면 속도 유지)</li>
+    <li><b>현재 탭(activeTab)</b>: 확장 아이콘을 눌렀을 때 지금 탭이 네이버 검색 결과인지 확인</li>
+    <li><b>네이버 검색·블로그 사이트 접근</b>: 검색 결과에서 블로그 글을 찾아 숨기고, 판정할 글 본문과 RSS를 받기 위해</li>
+  </ul>
+
+  <h2>5. 기타</h2>
+  <ul>
+    <li>자동 판정이라 틀릴 수 있습니다. 숨긴 글은 검색 화면의 ‘보기’나 확장 아이콘에서 언제든 다시 볼 수 있습니다.</li>
+    <li>클린 검색은 네이버㈜와 관련이 없는 개인 개발 도구입니다.</li>
+    <li>방침이 바뀌면 이 페이지와 크롬 웹스토어 설명에 먼저 알립니다. 데이터를 다루는 방식이 바뀌면 확장 화면에서 다시 알리고 동의를 받습니다.</li>
+    <li>문의: <span id="contact">{{CONTACT_EMAIL}}</span></li>
+  </ul>
+</main>
+</body>
+</html>

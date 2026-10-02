@@ -32,21 +32,22 @@ const t = (name, cond) => {
   const chips = w.document.querySelector('.ncs-fb');
   t('피드백 칩 부착됨', !!chips);
   const btns = chips ? chips.querySelectorAll('.ncs-fb-btn') : [];
-  t('버튼 4개 (AI/광고/좋은글/차단)', btns.length === 4);
+  t('버튼 3개 (숨기기/괜찮은 글/블로그 차단)', btns.length === 3);
+  t('버튼 문구', [...btns].map((b) => b.textContent).join('|') === '숨기기|괜찮은 글|블로그 차단');
   t('호스트 클래스 부여', !!w.document.querySelector('.ncs-fb-host'));
   t('버튼이 data-ncs-ui 내부(재스캔 제외 대상)', chips && chips.getAttribute('data-ncs-ui') === '1');
 
   // 클릭 → 선택 표시
-  const aiBtn = chips.querySelector('.ncs-fb-ai');
-  aiBtn.dispatchEvent(new w.Event('click', { bubbles: true, cancelable: true }));
+  const hideBtn = chips.querySelector('.ncs-fb-hide');
+  hideBtn.dispatchEvent(new w.Event('click', { bubbles: true, cancelable: true }));
   await new Promise((r) => setTimeout(r, 20));
-  t('AI 클릭 시 선택 상태(.ncs-on)', aiBtn.classList.contains('ncs-on'));
+  t('숨기기 클릭 시 선택 상태(.ncs-on, aria-pressed)', hideBtn.classList.contains('ncs-on') && hideBtn.getAttribute('aria-pressed') === 'true');
 
   // 다른 라벨로 변경
   const goodBtn = chips.querySelector('.ncs-fb-good');
   goodBtn.dispatchEvent(new w.Event('click', { bubbles: true, cancelable: true }));
   await new Promise((r) => setTimeout(r, 20));
-  t('좋은글로 변경 시 AI 해제', !aiBtn.classList.contains('ncs-on') && goodBtn.classList.contains('ncs-on'));
+  t('괜찮은 글로 변경 시 숨기기 해제', !hideBtn.classList.contains('ncs-on') && goodBtn.classList.contains('ncs-on'));
 
   // 재클릭 = 취소
   goodBtn.dispatchEvent(new w.Event('click', { bubbles: true, cancelable: true }));

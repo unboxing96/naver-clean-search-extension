@@ -8,7 +8,8 @@ const { JSDOM } = require('jsdom');
 const dom = new JSDOM('<!doctype html><html><body></body></html>');
 globalThis.DOMParser = dom.window.DOMParser;
 
-const SRC = path.join(__dirname, '..', '..', 'src');
+// NCS_SRC: 다른 버전의 src(예: 이전 커밋을 풀어둔 폴더)로 판정해 전후 비교할 때 사용
+const SRC = process.env.NCS_SRC ? path.resolve(process.env.NCS_SRC) : path.join(__dirname, '..', '..', 'src');
 require(path.join(SRC, 'config.js'));
 require(path.join(SRC, 'scoring.js'));
 require(path.join(SRC, 'parse.js'));

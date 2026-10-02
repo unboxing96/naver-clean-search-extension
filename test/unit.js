@@ -264,6 +264,77 @@ t('본문 200자 미만은 판정 보류', () => {
   assert(sl.score === 0 && sl.signals[0].id === 'too_short', '보류 규칙 회귀');
 });
 
+console.log('# v8 — 문체 지문·재가중');
+
+const AI_PARA =
+  '실손보험은 가입 시기에 따라 보장 구조가 달라질 수 있습니다. 특히 자기부담률이 다르다는 점이 중요합니다. ' +
+  '따라서 기존 계약을 먼저 확인하는 것이 좋습니다. 어떤 기준으로 비교해야 할까요? 갱신 주기도 달라질 수 있습니다. ';
+const HUMAN_PARA =
+  '어제 친구랑 다녀왔는데 진짜 맛있더라구요ㅋㅋ 웨이팅이 좀 길었어요ㅠ 그래도 또 갈 거예요~ 사장님도 친절하셨구요~~ ' +
+  '국물이 진하고 면이 쫄깃했어요.. 다음엔 다른 메뉴도 먹어볼래요.. ';
+
+t('생성문 상투구 밀집 → ai_style 가점', () => {
+  const sl = NCS.scoreSlop({ text: AI_PARA.repeat(6), imageCount: 3 });
+  const s = sl.signals.find((x) => x.id === 'ai_style');
+  assert(s && s.pts >= 20, 'ai_style 부족: ' + JSON.stringify(s));
+});
+
+t('사람 구어 표기 2종 이상 → human_voice 감점', () => {
+  const sl = NCS.scoreSlop({ text: HUMAN_PARA.repeat(4), imageCount: 12 });
+  const s = sl.signals.find((x) => x.id === 'human_voice');
+  assert(s && s.pts < 0, 'human_voice 없음');
+});
+
+t('구어 표기 1회 우연 출현은 human_voice 미발화', () => {
+  const sl = NCS.scoreSlop({ text: FILLER + ' 정말 좋았어요~ ', imageCount: 5 });
+  assert(!sl.signals.some((x) => x.id === 'human_voice'), '과민 발화');
+});
+
+t("'좋은 점·아쉬운 점'(사람 후기 표현)은 ‘~라는 점’ 신호가 아님", () => {
+  const body = '이 집의 좋은 점은 양이 많다는 거예요. 아쉬운 점이 있다면 주차예요. 불편한 점도 없었어요. ';
+  const st = NCS.styleProfile(body.repeat(3));
+  assert(!st.aiTop.includes('‘~라는 점’'), '오탐: ' + st.aiTop.join(','));
+});
+
+t('짧은 글의 1~2회 출현은 과대평가하지 않음(밀도 사전 길이)', () => {
+  const body = '특히 좋았던 건 조식이었다. '.padEnd(600, ' ') + '특히 두부가 맛있었다.';
+  const st = NCS.styleProfile(body);
+  assert(st.aiPts < 20, '짧은 글 과대평가: ' + st.aiPts);
+});
+
+t('판정은 검색어와 무관(캐시 일관성) — 제목 기준 키워드 반복', () => {
+  const input = { text: ('강남 맛집 우니도 방문 후기입니다. 우니도 사케동이 맛있어요. ' + FILLER).repeat(2), title: '우니도 사케동 후기', imageCount: 8 };
+  const a = NCS.scoreSlop({ ...input, query: '강남 맛집' });
+  const b = NCS.scoreSlop({ ...input, query: '사케동 추천' });
+  assert(a.score === b.score, `검색어에 따라 점수 다름: ${a.score} vs ${b.score}`);
+});
+
+t('카테고리 수(farm_topics)는 더 이상 가점하지 않음', () => {
+  const sl = NCS.scoreSlop({ text: FILLER, imageCount: 5, rss: { postsPerDay: 1.2, categoryCount: 12 } });
+  assert(!sl.signals.some((x) => x.id === 'farm_topics'), 'farm_topics 잔존');
+});
+
+t('강남맛집 체험단 배지 이미지 → 협찬', () => {
+  const sp = NCS.detectSponsored({
+    text: '맛있게 먹고 왔어요. 또 가고 싶네요.',
+    imgSrcs: ['https://xn--939au0g4vj8sq.net/_sp/wgs.php?ctf=MTEzMzc3fDIxOTM3NDF8YWRt'],
+  });
+  assert(sp.sponsored, '미판정');
+});
+
+t('extractPost: 링크 카드·지도 텍스트는 bodyText에서 제외', () => {
+  const html =
+    '<div class="se-main-container"><div class="se-component se-text"><p>직접 다녀온 후기예요.</p></div>' +
+    '<div class="se-component se-oglink"><strong class="se-oglink-title">남의 글 제목</strong>' +
+    '<p class="se-oglink-summary">요약 문장이 잘립니다...</p><p class="se-oglink-url">blog.naver.com</p></div>' +
+    '<div class="se-component se-placesMap"><strong class="se-map-title">가게</strong>' +
+    '<div class="checkin_button_wrap"><button>이 블로그의 체크인</button></div></div></div>';
+  const p = NCS.extractPost(html);
+  assert(p.text.includes('남의 글 제목') && p.text.includes('이 블로그의 체크인'), 'text는 전체 유지');
+  assert(!p.bodyText.includes('남의 글 제목') && !p.bodyText.includes('체크인'), 'bodyText 오염');
+  assert(p.bodyText.includes('직접 다녀온 후기'), '본문 누락');
+});
+
 // ---- 사용자 신고 실사례 회귀 (원본 HTML 픽스처 기반) ----
 // corpus_report/: '미야히라 호텔' 슬롭 신고 / corpus_report2/: 슬롭 4 + 진성 오탐 5
 function judgeFixture(dir, idPrefix) {
@@ -274,7 +345,7 @@ function judgeFixture(dir, idPrefix) {
   const html = zlib.gunzipSync(fs.readFileSync(path.join(d, f))).toString();
   const p = NCS.extractPost(html);
   const sp = NCS.detectSponsored({ text: p.text, imgSrcs: p.imgSrcs, linkHrefs: p.linkHrefs });
-  const sl = NCS.scoreSlop({ text: p.text, imageCount: p.imageCount, title: p.title, imgSrcs: p.imgSrcs });
+  const sl = NCS.scoreSlop({ text: p.text, bodyText: p.bodyText, imageCount: p.imageCount, title: p.title, imgSrcs: p.imgSrcs });
   return { sp, sl };
 }
 const FIXTURES_OK = fs.existsSync(path.join(__dirname, 'corpus_report2', 'html'));
@@ -328,6 +399,75 @@ if (fs.existsSync(path.join(__dirname, 'corpus_report3', 'html'))) {
       assert(r.sl.score < 70, '접기 점수 도달: ' + r.sl.score);
     });
   }
+}
+
+console.log('# v9 — 협찬 종류(제공 vs 제휴)·제품 동작');
+{
+  const body = '직접 3개월 써본 후기입니다. '.repeat(20);
+  t('쿠팡 파트너스 고지만 있으면 kind=affiliate', () => {
+    const r = NCS.detectSponsored(body + ' 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.');
+    assert(r.sponsored && r.kind === 'affiliate', JSON.stringify(r));
+  });
+  t('쇼핑커넥트 수수료 고지 → affiliate', () => {
+    const r = NCS.detectSponsored(body + ' 이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.');
+    assert(r.kind === 'affiliate', JSON.stringify(r));
+  });
+  t('제휴 링크 도메인 → affiliate', () => {
+    const r = NCS.detectSponsored({ text: body, linkHrefs: ['https://link.coupang.com/a/abc'] });
+    assert(r.kind === 'affiliate', JSON.stringify(r));
+  });
+  t('제품 제공 + 쿠팡 링크 → provided 우선', () => {
+    const r = NCS.detectSponsored({ text: '업체로부터 제품을 제공받아 작성한 후기입니다. ' + body, linkHrefs: ['https://link.coupang.com/a/abc'] });
+    assert(r.kind === 'provided', JSON.stringify(r));
+  });
+  t('캠페인 추적 링크(nt_medium=viral_blog) → provided(브랜드 원고)', () => {
+    const r = NCS.detectSponsored({ text: body, linkHrefs: ['https://brand.naver.com/x/products/1?nt_source=naver&nt_medium=viral_blog'] });
+    assert(r.kind === 'provided', JSON.stringify(r));
+  });
+  t('해시태그 고지 #제품제공 → provided', () => {
+    const r = NCS.detectSponsored(body + ' #제품제공 #베베숲물티슈 #아기물티슈');
+    assert(r.sponsored && r.kind === 'provided', JSON.stringify(r));
+  });
+  t('#제공된 같은 일반 단어는 고지 아님', () => {
+    assert(!NCS.detectSponsored(body + ' #제공된정보 #후기').sponsored);
+  });
+  t('브랜드 활동 기수(크리에디터 11기) → provided', () => {
+    assert(NCS.detectSponsored('이번에 베베숲 크리에디터 11기로 활동하게 되면서 ' + body).kind === 'provided');
+  });
+  t('애드포스트 클릭 부탁은 구매 유도 아님', () => {
+    const r = NCS.detectSponsored({
+      text: body + ' 유익하셨다면 광고를 한 번 꾹~ 눌러주세요! 저에겐 큰 도움이 됩니다!!',
+      linkHrefs: ['https://kor.mizuno.com/a', 'https://kor.mizuno.com/b', 'https://kor.mizuno.com/c'],
+    });
+    assert(!r.sponsored, JSON.stringify(r.matches));
+  });
+  const th = { collapse: 70, badge: 45 };
+  const aff = { sponsored: true, kind: 'affiliate' };
+  t('제휴 + 저품질 신호 적음 → 제휴 링크 표시(숨기지 않음)', () => {
+    const d = NCS.decide(aff, { score: 20 }, th);
+    assert(d.state === 'badged' && d.kind === 'affiliate', JSON.stringify(d));
+  });
+  t('제휴 + 배지 점수 이상 → 숨김', () => {
+    assert(NCS.decide(aff, { score: 45 }, th).state === 'hidden');
+  });
+  t("제휴 + affiliateMode 'hide' → 항상 숨김", () => {
+    assert(NCS.decide(aff, { score: 0 }, { ...th, affiliateMode: 'hide' }).state === 'hidden');
+  });
+  t('제휴 필터 끔 → 점수로만 판정', () => {
+    assert(NCS.decide(aff, { score: 10 }, { ...th, filterAffiliate: false }).state === 'shown');
+    assert(NCS.decide(aff, { score: 80 }, { ...th, filterAffiliate: false }).state === 'hidden');
+  });
+  t('제공형 협찬은 점수와 무관하게 숨김, kind 없는 옛 판정도 협찬 취급', () => {
+    assert(NCS.decide({ sponsored: true, kind: 'provided' }, { score: 0 }, th).state === 'hidden');
+    assert(NCS.decide({ sponsored: true }, { score: 0 }, th).kind === 'sponsored');
+  });
+  t('협찬 필터 끔 → 협찬 글도 점수로만', () => {
+    assert(NCS.decide({ sponsored: true, kind: 'provided' }, { score: 0 }, { ...th, filterSponsored: false }).state === 'shown');
+  });
+  t('목록형 제목 신호', () => {
+    const r = NCS.scoreSlop({ text: FILLER, title: '2026 무선이어폰 BEST 4 추천' });
+    assert(r.signals.some((s) => s.id === 'listicle_title'), JSON.stringify(r.signals));
+  });
 }
 
 console.log(`\n결과: ${pass} 통과, ${fail} 실패`);

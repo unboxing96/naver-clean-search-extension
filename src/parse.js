@@ -19,8 +19,16 @@
     '#post-view',
   ];
 
+  // 플랫폼 자동 생성 컴포넌트(작성자 문장이 아님): 링크 카드, 지도, 쇼핑 카드, 자료, 임베드, 동영상
+  const NON_AUTHOR_COMPONENTS =
+    '.se-oglink, .se-placesMap, .se-map, .se-shopping, .se-material, .se-oembed, .se-video, ' +
+    '.se-module-oglink, .se-module-map-text, .checkin_button_wrap';
+
+  const OGLINK_COMPONENTS = '.se-oglink, .se-module-oglink';
+
   /**
-   * 블로그 글 HTML → { text, imageCount, title, imgSrcs, linkHrefs }
+   * 블로그 글 HTML → { text, bodyText, imageCount, title, imgSrcs, linkHrefs }
+   * - bodyText: text에서 플랫폼 자동 생성 컴포넌트 텍스트를 뺀 작성자 본문(문체 판정용)
    * - text에는 본문 컨테이너 밖의 플랫폼 고지 배너(.se-line-banner — 쇼핑커넥트
    *   수수료 고지 등)를 뒤에 덧붙인다(협찬 판정 문구가 거기에만 있는 경우가 있음).
    * - imgSrcs/linkHrefs는 본문 내 이미지·링크 주소(체험단 배너/제휴 링크 판정용).
@@ -36,17 +44,34 @@
 
     const clone = node.cloneNode(true);
     clone.querySelectorAll('script,style,noscript').forEach((e) => e.remove());
-    let text = (clone.textContent || '')
-      .replace(/\u200b/g, '')
-      .replace(/\s+/g, ' ')
-      .trim();
+    const norm = (s) => (s || '').replace(/\u200b/g, '').replace(/\s+/g, ' ').trim();
+    let text = norm(clone.textContent);
+
+    // \uc791\uc131\uc790 \ubcf8\ubb38\ub9cc(\ubb38\uccb4 \ubd84\uc11d\uc6a9): \ub9c1\ud06c \uce74\ub4dc\u00b7\uc9c0\ub3c4\u00b7\uc0c1\ud488 \uce74\ub4dc\u00b7\uc784\ubca0\ub4dc\ucc98\ub7fc \ud50c\ub7ab\ud3fc\uc774 \uc790\ub3d9\uc73c\ub85c
+    // \ucc44\uc6b0\ub294 \ucef4\ud3ec\ub10c\ud2b8 \ud14d\uc2a4\ud2b8\ub294 \uc791\uc131\uc790\uc758 \uae00\uc774 \uc544\ub2c8\ubbc0\ub85c \ube80\ub2e4("\ub364..." \uc694\uc57d \ub9d0\uc904\uc784, \uc8fc\uc18c,
+    // "\uc774 \ube14\ub85c\uadf8\uc758 \uccb4\ud06c\uc778" \uac19\uc740 \ubc84\ud2bc \ubb38\uad6c\uac00 \ubb38\uccb4 \uc2e0\ud638\ub97c \uc624\uc5fc\uc2dc\ud0a4\ub294 \uac83\uc744 \ubc29\uc9c0).
+    // 협찬 문구 판정용(spText): 블로그 글 링크 카드(다른 글 미리보기)의 요약 텍스트만 뺀다 —
+    // 내 다른 글 카드 요약에 "쿠팡 파트너스 … 수수료" 고지가 들어 있어 이 글까지 협찬으로
+    // 잡히는 오탐(v9 홀드아웃). 링크 주소(linkHrefs)는 그대로 판정에 쓴다.
+    clone.querySelectorAll(OGLINK_COMPONENTS).forEach((e) => {
+      // 블로그 글 미리보기 카드만(상품·외부 사이트 카드의 고지·유도 문구는 판정 근거라 유지)
+      const a = e.querySelector('a[href]');
+      // (클립·동영상 카드는 같은 캠페인의 본인 고지가 담겨 있어 유지 — logNo 주소만 대상)
+      if (a && /blog\.naver\.com\/(PostView|[A-Za-z0-9_.-]+\/\d{6,})/i.test(a.getAttribute('href') || '')) e.remove();
+    });
+    let spText = norm(clone.textContent);
+    clone.querySelectorAll(NON_AUTHOR_COMPONENTS).forEach((e) => e.remove());
+    const bodyText = norm(clone.textContent);
 
     let banner = '';
     doc.querySelectorAll('.se-line-banner, .se-shopping-connect-line-banner').forEach((b) => {
       const t = (b.textContent || '').replace(/\s+/g, ' ').trim();
       if (t && !banner.includes(t)) banner += (banner ? ' ' : '') + t;
     });
-    if (banner) text = text ? text + ' ' + banner : banner;
+    if (banner) {
+      text = text ? text + ' ' + banner : banner;
+      spText = spText ? spText + ' ' + banner : banner;
+    }
 
     const imageCount = node.querySelectorAll('img').length;
 
@@ -67,7 +92,7 @@
     const og = doc.querySelector('meta[property="og:title"]');
     const title = (og && og.getAttribute('content')) || doc.title || '';
 
-    return { text, imageCount, title: title.trim(), imgSrcs, linkHrefs };
+    return { text, bodyText, spText, imageCount, title: title.trim(), imgSrcs, linkHrefs };
   };
 
   /**

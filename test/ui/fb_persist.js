@@ -11,7 +11,10 @@ const t = (name, cond) => {
   if (!cond) fail++;
 };
 
+// 데이터 처리 동의(config.js CONSENT_*) — 동의한 상태로 시작
+const CONSENT_V = Number(/CONSENT_VERSION = (\d+)/.exec(fs.readFileSync(path.join(SRC, 'config.js'), 'utf8'))[1]);
 function makeChrome(backing) {
+  if (!('ncs:consent' in backing.local)) backing.local['ncs:consent'] = { v: CONSENT_V, at: 1 };
   backing.listeners = backing.listeners || [];
   backing.msgs = backing.msgs || [];
   function notify(area, obj) {
@@ -112,7 +115,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const b2 = { local: {}, sync: {}, quotaFull: true, pruneClears: false };
   const p3 = await newPage(b2);
   const a = p3.document.querySelector('#c1 .ncs-fb-good');
-  const bBtn = p3.document.querySelector('#c2 .ncs-fb-ai');
+  const bBtn = p3.document.querySelector('#c2 .ncs-fb-hide');
   click(p3, a);
   await wait(80);
   t('쿼터 실패: A 선택은 메모리 유지', a.classList.contains('ncs-on'));
@@ -128,11 +131,11 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   // ===== 시나리오 3: 정리로 공간 확보되면 재시도 저장 성공 =====
   const b3 = { local: {}, sync: {}, quotaFull: true, pruneClears: true };
   const p4 = await newPage(b3);
-  click(p4, p4.document.querySelector('#c1 .ncs-fb-ad'));
+  click(p4, p4.document.querySelector('#c1 .ncs-fb-hide'));
   await wait(100);
   t(
     '정리 후 재시도로 저장 성공',
-    b3.local['ncsfb:testblog/223000000001']?.label === 'ad'
+    b3.local['ncsfb:testblog/223000000001']?.label === 'hide'
   );
 
   // ===== 시나리오 4: 차단 — 해당 블로그만 숨김 =====

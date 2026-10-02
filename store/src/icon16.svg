@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+  <!-- 16px용 단순화: 체크 대신 굵은 렌즈 -->
+  <circle cx="8" cy="8" r="8" fill="#2f6b4f"/>
+  <circle cx="7" cy="7" r="3.6" fill="none" stroke="#ffffff" stroke-width="1.9"/>
+  <path d="M9.7 9.7 L12.3 12.3" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round"/>
+</svg>

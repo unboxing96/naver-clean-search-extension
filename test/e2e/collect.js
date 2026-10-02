@@ -65,6 +65,7 @@ async function collectOne(keyword, kwIdx, post, rank) {
   });
   const sl = NCS.scoreSlop({
     text: extracted.text,
+    bodyText: extracted.bodyText,
     imageCount: extracted.imageCount,
     title: extracted.title,
     query: keyword,

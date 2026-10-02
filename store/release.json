@@ -1,0 +1,5 @@
+{
+  "_설명": "tools/build.js가 읽는 출시 설정. contactEmail은 개인정보 처리방침 '문의'에 공개됩니다(웹스토어 개발자 연락처와 같은 주소 권장). supportUrl(선택)은 설정 화면의 '문의·오판 신고' 링크(구글 폼 주소나 mailto:).",
+  "contactEmail": "",
+  "supportUrl": ""
+}

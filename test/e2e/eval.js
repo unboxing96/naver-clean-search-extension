@@ -48,6 +48,7 @@ if (rejudge) {
     });
     const sl = NCS.scoreSlop({
       text: post.text,
+      bodyText: post.bodyText,
       imageCount: post.imageCount,
       title: post.title,
       query: r.keyword,
