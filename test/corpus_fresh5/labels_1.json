@@ -1,0 +1,224 @@
+[
+ {
+  "id": "1-05_cheri2314_224419207764",
+  "sponsored": true,
+  "sponsored_type": "banner",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "reviewplace.co.kr/blog_traffic.php",
+   "[3줄 요약] 내 고양이에게 딱 맞는 사료 어떻게 찾아야 할까요?",
+   "반려묘사료 선택 시 자주 묻는 질문 (FAQ)"
+  ],
+  "notes": "리뷰플레이스 체험단 트래킹 이미지로 banner. 3줄 요약 표·AAFCO 일반론·FAQ 템플릿과 브랜드 카피 위주의 LLM형 원고로 급여 반응 묘사는 짧아 slop."
+ },
+ {
+  "id": "1-06_heeonne_224425673471",
+  "sponsored": true,
+  "sponsored_type": "banner",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "해링턴 펫푸드는 100년 역사를 가진 영국 펫푸드 브랜드로, 영국 1위 프리미엄 사료로 잘 알려져 있는 브랜드에요",
+   "그레가 저 멀리에서 달려와서 봉투에 머리르 집어 넣고 냄새 맡더니 폭풍흡입을 시도 하더라고요?"
+  ],
+  "notes": "extImgs에 체험단 플랫폼 트래킹 픽셀(wgs.php)이 있고 1-12와 동일한 해링턴 브랜드 카피를 공유해 체험단 원고로 banner. 4마리 급여 반응 등 사람 문체라 slop은 아니나 키워드 반복·단점 없는 홍보라 품질 후기로는 부족."
+ },
+ {
+  "id": "1-07_eh60135_224362155383",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "고양이 사료 등급이나 고양이 사료 순위는 고르기 쉽게 만든 기준일 뿐인데요.",
+   "WSAVA는 원재료 목록만으로 원료의 품질과 완성된 사료의 영양 균형을 판단하기 어렵다고 안내해요."
+  ],
+  "notes": "링크·고지 없음. 동생 고양이 언급 외 실사용 없이 체크리스트·AAFCO/WSAVA 인용과 키워드 반복으로 만든 일반 정보성 SEO 글이라 slop."
+ },
+ {
+  "id": "1-08_ink250511_224421852216",
+  "sponsored": true,
+  "sponsored_type": "banner",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "reviewplace.co.kr/blog_traffic.php",
+   "⬇️ 구매링크 바로가기 ⬇️",
+   "총 1.2kg 구성인데 300g씩 4봉으로 나눠져 있어서 좋더라고요"
+  ],
+  "notes": "리뷰플레이스 체험단 트래킹 이미지로 banner(쿠팡 구매링크 3회 반복도 있음). 순둥이 급여 반응은 실제 서술이나 성분 설명은 '~했다고 해요' 식 브랜드 카피이고 단점이 없어 품질 후기로는 부족."
+ },
+ {
+  "id": "1-09_happisimba_224428808675",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "사료 구매 전 성분표 3가지 체크 포인트",
+   "자주 묻는 질문 (FAQ)",
+   "오늘도 세상 모든 고양이들이 햅삐하길 바라며"
+  ],
+  "notes": "링크·고지 없음. 반말 톤만 입힌 성분표·연령별 가이드·FAQ 템플릿 일반 정보글로 실경험이 전혀 없어 slop."
+ },
+ {
+  "id": "1-10_withcoffee24_224422338943",
+  "sponsored": true,
+  "sponsored_type": "banner",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "cloudreview.co.kr/app/popup/blogWidget",
+   "창립 이래 단 한 번의 리콜 없다고 합니다. 이건 정말 대박이네요!",
+   "1초의 고민도 필요없이 바로 얼굴을 그릇에 집어넣고 먹기 시작하네요"
+  ],
+  "notes": "클라우드리뷰 체험단 위젯으로 banner(동일 블로거의 다른 체험단 글과 같은 구성). 만두·보레 급여 반응과 급여량 표기 등 실제 서술은 있어 slop 아니나 기호성 외 정보·단점이 없는 홍보성 체험단 글."
+ },
+ {
+  "id": "1-11_kangsamo2019_224397179531",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "고양이사료추천 꼭 알아야 할 3가지",
+   "고양이사료추천 자주 묻는 질문 FAQ",
+   "결론적으로 고양이사료추천의 핵심은 인기 순위가 아니라"
+  ],
+  "notes": "링크·고지 없음. 하루 12건 올리는 블로그의 요약·번호 Q&A·FAQ·주의문 구조 LLM형 정보글로 실경험이 없어 slop."
+ },
+ {
+  "id": "1-12_1bgenesis_224428849550",
+  "sponsored": true,
+  "sponsored_type": "banner",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "xn--939au0g4vj8sq.net/_sp/wgs.php",
+   "실제 개봉해보니 고소하다기보다는 제법 꼬릿꼬릿한 육류 향이 느껴졌습니다.",
+   "해링턴 펫푸드는 100년 역사를 가진 영국 펫푸드 브랜드에요. 영국 1위 프리미엄 사료로 소개되고 있어요"
+  ],
+  "notes": "1-06과 같은 체험단 트래킹 픽셀과 동일 브랜드 카피로 banner. 냄새·알갱이·점진 전환 등 실제 급여 서술이 있어 slop은 아니나 Q&A 템플릿과 브랜드 소개 비중이 크고 첫날 반응뿐이라 품질 후기로는 약함."
+ },
+ {
+  "id": "2-01_tjrwogh_224417259189",
+  "sponsored": true,
+  "sponsored_type": "campaign",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "국산 옥수수와 감자에서 얻은 식이섬유 원료를 활용해서 단일 원료가 아닌 복합적인 식사 루틴을 챙길 수 있다는 점",
+   "- 배달음식, 밀가루 음식 섭취가 잦으신 분 - 탄수화물 야식습관 섭취가 잦으신 분",
+   "2026.09.구매확정"
+  ],
+  "notes": "내돈내산 구매확정 표기가 있으나 2-06·2-07 협찬 글과 동일한 바비컷 브랜드 카피(복합 포뮬러, 추천 대상 목록)를 그대로 써 브랜드 배포 원고로 campaign. 회사에서 점심 후 섭취 외 실사용·효과 서술이 거의 없는 카피 낭독이라 slop."
+ },
+ {
+  "id": "2-02_rndnsqkd_224391724622",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "low",
+  "evidence": [
+   "SCI급 논문으로 검증된 프리미엄 균주인 LGG 유산균이랑 락토바실러스 가세리(BNR17 성분)가 고함량으로 배합",
+   "예전에 재미있게 했던 클라이밍을 다시 시작해봤어요!",
+   "2026.08.구매확정"
+  ],
+  "notes": "내돈내산 구매확정 인증, 일반 스마트스토어 링크로 대가성 근거 없음. 지퍼·클라이밍 등 사람 문체 경험은 있으나 제품명을 숨긴 채 기능성·특허 홍보 문구와 비포애프터로 구성된 바이럴형 글이라 유용 후기로 보기 어려움."
+ },
+ {
+  "id": "2-03_hewtbylvv_224419250700",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "제주 여행 준비할 때 렌트카나 숙소 후기를 샅샅이 뒤져보는 것처럼 이번에도 꼼꼼한 기준으로 체크해 보았답니다.",
+   "💡 핵심 원료 파헤치기! 다이어트 성분 추천 조합",
+   "⚠️ 실패 없는 선택 가이드"
+  ],
+  "notes": "링크·고지 없음. 하루 5건 이상 쓰는 블로그의 이모지 소제목·선택 가이드 구조 LLM형 글로, 육아맘 페르소나와 원료 설명 위주이며 체험은 '2주간 2알' 수준의 일반 서술이라 slop."
+ },
+ {
+  "id": "2-04_leejh339_224395378424",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "다이어트보조제추천, '기능성' 먼저 보세요",
+   "내 지갑 지키는 다이어트보조제추천 활용법",
+   "마무리다이어트보조제추천은 결국 '나에게 맞는 것'을 '꾸준히' 먹는 게 핵심이에요."
+  ],
+  "notes": "링크·고지 없음. 특정 제품·구체 경험 없이 키워드를 반복한 일반론 구성의 SEO 글(이미지 1장)이라 slop."
+ },
+ {
+  "id": "2-05_00dhdld00_224419804139",
+  "sponsored": true,
+  "sponsored_type": "banner",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "reviewplace.co.kr/blog_traffic.php",
+   "utm_medium=blog&utm_campaign=pinkjuice",
+   "물 300~500ml면 너무 밍밍할 것 같아 적게 태웠더니 색깔도 진하고 맛도 엄청 진해서 바로 500ml 때려박았다"
+  ],
+  "notes": "리뷰플레이스 체험단 트래킹 이미지와 브랜드 utm 캠페인 링크로 banner. 맛·희석량·1~2주 체감 등 사람 문체의 실경험은 있어 slop은 아니나 SCI 논문 등 브랜드 카피와 일방적 추천 비중이 커 품질 후기로는 부족."
+ },
+ {
+  "id": "2-06_yej200628_224421125381",
+  "sponsored": true,
+  "sponsored_type": "disclosure",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "[제품을 협찬 받아 체험 후 솔직하게 작성한 후기입니다]",
+   "알파 CD 36,000mg을 섭취 시 지방량은 324g, 열량은 무려 2,916kcal로 환산할 수 있어",
+   "(*원료의 특성에 따른 설명)"
+  ],
+  "notes": "협찬 명시로 disclosure. 도입부 일상 외 본문 대부분이 '*원료의 특성에 따른 설명' 꼬리표가 붙은 브랜드 가이드 카피 낭독이고 효과 서술이 없어 slop."
+ },
+ {
+  "id": "2-07_lhc200_224416281581",
+  "sponsored": true,
+  "sponsored_type": "disclosure",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "본 포스팅은 협찬으로 업체로부터 제품만 무상 제공받아 작성한 리뷰입니다.",
+   "다이어트 보조제 추천 바비컷 뚜껑입니다.",
+   "몇일 먹어본 결과 아직은 어떤 효과가 나온건 아니었지만"
+  ],
+  "notes": "협찬 명시로 disclosure. 사진마다 '다이어트 보조제 추천 바비컷' 키워드 도배와 브랜드 카피·언박싱 나열뿐이고 사용 효과는 없다고 밝혀 slop."
+ },
+ {
+  "id": "2-08_sweetjhye_224426007985",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "싸구려 중국산 원산지가 아니라 가장 비싸고 품질 좋은 인도산을 사용했는데",
+   "성공한 간헐적 단식 후기들을 살펴보면 거의 대부분 다이어트보조제 + 영양제 + 쉐이크 이 세 가지는 필수로 드시더라구요.",
+   "사실 3개월간 11kg을 빼는 것 자체가 쉬운건 아니에요."
+  ],
+  "notes": "링크·고지 없음. 제품명을 숨긴 가르시니아 다이어트약 바이럴 원고 패턴(감량 수치 제목 -12kg와 본문 11kg 불일치, 원산지 비하 카피, 호르몬 설명)으로 페르소나형 광고 글이라 slop."
+ }
+]

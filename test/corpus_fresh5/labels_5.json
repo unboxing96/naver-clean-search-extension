@@ -1,0 +1,221 @@
+[
+ {
+  "id": "6-09_fullmoon0303_224427512363",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "전체 구조는 이렇습니다. 계약 전 서류 확인 + 계약 직후 조회 + 잔금·이사 당일 조치 + 보증보험 가입 = 보증금 보호",
+   "2025년에는 1조 2,446억 원으로 전년보다 72.3% 줄었습니다"
+  ],
+  "notes": "통계와 제도를 정리한 기사형 정보글로 1인칭 경험 없음. 공식형 구조와 수식형 요약이 LLM 원고 정황."
+ },
+ {
+  "id": "6-10_emfpvmxm_224426793694",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "오늘은 계약 전후로 꼼꼼하게 따져보아야 할 핵심 안전장치 세 가지를 정리해 보았으니",
+   "사소한 꼼꼼함이 내 소중한 주거 공간과 자산을 안전하게 지켜주는"
+  ],
+  "notes": "일 9.5건 발행 계정의 일반 정보글. 경험 없는 매끈한 LLM식 서술."
+ },
+ {
+  "id": "6-11_cm227740_224417737920",
+  "sponsored": true,
+  "sponsored_type": "self_promo",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "광교신도시에서 해송부동산 운영하면서",
+   "궁금사항은 연락주세요. 010-8256-7900.",
+   "자주 묻는 질문"
+  ],
+  "notes": "부동산 중개업소 운영자의 상담 유도(전화번호) 셀프 홍보. 실무 어조는 있으나 FAQ 템플릿의 일반 정보 위주."
+ },
+ {
+  "id": "6-12_hff018_224424153050",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "아파트 전세사기 예방 등기부등본 확인법 꿀팁 및 활용 가이드에 대한",
+   "💡 블로거 실전 꿀팁:",
+   "📌 핵심 3줄 요약"
+  ],
+  "notes": "제목 키워드를 본문에 반복 삽입하고 3줄 요약·꿀팁·FAQ·비교표 템플릿을 쓴 전형적 LLM SEO 원고. 중개사 사례도 상투적."
+ },
+ {
+  "id": "7-01_diamond31_224411702962",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "3줄 요약 핵심만 먼저 정리하면",
+   "미국 학습심리학회지(Psychological Science in the Public Interest)에 실린 연구는",
+   "표로 보는 과목별 핵심 전략"
+  ],
+  "notes": "목차·3줄 요약·표 템플릿의 장문 정보글. '19년째' 언급 외 구체 학생 사례 없이 일반론을 정리한 원고형."
+ },
+ {
+  "id": "7-02_jip1010_224427550566",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "이 글에는 쇼핑 커넥트 상품이 포함되어 있으며, 상품 판매 시 크리에이터는 수수료를 받습니다.",
+   "👉 [수험생 스터디 플래너 보기]",
+   "brandconnect.naver.com/affiliates"
+  ],
+  "notes": "쇼핑커넥트 제휴 링크와 수수료 고지로 affiliate. 일반 공부법 정보에 플래너·타이머·독서대 판매 링크를 끼운 퍼널 원고."
+ },
+ {
+  "id": "7-03_hapdongz_224426891402",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "교육 인플루언서 곰가족입니다",
+   "수능 D-50, 지금 새 문제집보다 먼저 해야 할 수능공부법 5가지"
+  ],
+  "notes": "일 5건 이상 발행 계정의 일반 공부법 정리글. 실경험·구체 사례 없는 키워드형 정보 원고."
+ },
+ {
+  "id": "7-04_hobbynsoul_224424970868",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "자주 묻는 질문 Q1.",
+   "놓치면 아쉬운 best 3",
+   "www.ottdrama.kr"
+  ],
+  "notes": "목차·FAQ 템플릿의 LLM식 정보글이며 외부 수익형 사이트(ottdrama.kr)로 트래픽 유도. 실경험 없음."
+ },
+ {
+  "id": "7-05_wongyah_224415336655",
+  "sponsored": true,
+  "sponsored_type": "self_promo",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "low",
+  "evidence": [
+   "중하위권 전문 입시학원 대표",
+   "[선착순 할인 EVENT] 2027 꾸준로그 하반기 영어/수학 클래스 수강생 모집",
+   "3번 연속 혼자 맞힐 때까지 반복"
+  ],
+  "notes": "강사 본인 클래스 수강생 모집으로 이어지는 셀프 홍보. 다만 오답노트 양식·재풀이 기준 등 강사 고유의 구체적 방법론이라 slop은 아님."
+ },
+ {
+  "id": "7-06_silver3199_224420332859",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "자료에서 제시한 흐름은 아주 간단해",
+   "자료에서는 연휴 공부를 망가뜨리는 대표적인 행동을 네 가지로 정리하고 있어"
+  ],
+  "notes": "외부 자료를 반말체로 재정리한 요약글로 본인 경험 없음. 일반 정보성 원고."
+ },
+ {
+  "id": "7-07_chloe0823_224426957438",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "low",
+  "evidence": [
+   "봉주르~ 봉봉티처입니다",
+   "10월 수능 공부, 이런 게 궁금해요 Q.",
+   "D-50 TEAM08 여러분, 오늘도 굿데이!"
+  ],
+  "notes": "교사 개인 인사말은 있으나 본문은 주차별 일반론과 Q&A 템플릿으로 구체 사례 없음."
+ },
+ {
+  "id": "7-08_cyondong_224426441316",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "📌 핵심요약",
+   "━━━━━━━━━━━━━━━━━━",
+   "이 내용은 2편에서 자세히 정리해 보겠습니다"
+  ],
+  "notes": "타인(이진우) 인터뷰를 재가공한 2차 요약 콘텐츠로 작성자 본인 경험 없음. 핵심요약·구분선 템플릿."
+ },
+ {
+  "id": "7-09_nrvorigin_224424203966",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "◆ 오늘의 한 문장",
+   "◆ 함께 읽으면 좋은 글",
+   "#대학으로가는길을읽다"
+  ],
+  "notes": "일 4건 발행 계정의 일반 공부법 정리글과 내부 링크 퍼널. 구체 경험 없음."
+ },
+ {
+  "id": "7-10_lcw11371_224419053652",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "2027 수능 D-30 날짜는? 시험일·시간표·준비물·마지막 한달 공부법 총정리",
+   "✅ 2027 수능 D-30 총정리"
+  ],
+  "notes": "일 11건 발행 계정의 이모지 템플릿 정보 총정리글. 경험 없음."
+ },
+ {
+  "id": "7-11_35div_224374258176",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "제 블로그 포스팅은 학부모의 시선에서 정리한 개인적인 의견입니다",
+   "EBSi에서도 고3 수능 학습 과정에서",
+   "아빠 생각"
+  ],
+  "notes": "학부모 시점 코멘트가 있으나 본문은 일반적인 시간 배분 예시와 체크리스트로 구체 자녀 경험이 거의 없음."
+ },
+ {
+  "id": "7-12_allahim_224417034121",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "https://www.kice.re.kr/?utm_source=chatgpt.com",
+   "2027 수능 잘 보는 공부법 총정리",
+   "14. 수능 직전 절대 하지 말아야 할 것"
+  ],
+  "notes": "utm_source=chatgpt.com 링크 잔재로 ChatGPT 생성 원고가 명확하며 일 16건 발행 계정."
+ }
+]

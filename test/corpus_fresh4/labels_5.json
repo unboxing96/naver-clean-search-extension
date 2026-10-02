@@ -1,0 +1,219 @@
+[
+ {
+  "id": "6-09_slyeon_224425022908",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "nt_source=blog&nt_medium=guarantee&nt_detail=AMH-9002",
+   "<3개월 실사용 3줄 요약>",
+   "초음파식의 세균 공포와 가열식의 화상·전기세 위험, 이 지옥 같은 딜레마에서 저를 완벽하게 구원해 준"
+  ],
+  "notes": "브랜드 링크에 nt_medium=guarantee 캠페인 추적 파라미터 — 대가성 바이럴 확정. '두 달간'과 '3개월 실사용'이 충돌하고 과장된 LLM풍 카피·비교표 위주라 slop."
+ },
+ {
+  "id": "6-10_altnr_061206_224415629828",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "이 글에는 쇼핑 커넥트 상품이 포함되어 있으며, 상품 판매 시 크리에이터는 수수료를 받습니다.",
+   "원룸에서 생활을 했었는데 주택이라 겨울에는 외풍이 심해서",
+   "센서 불량률도 0.001% 수준으로 대폭 낮추고"
+  ],
+  "notes": "쇼핑커넥트 수수료 고지. 원룸 외풍·3년 사용·구연산 팁 등 실경험은 있어 slop은 아니나, 2세대 리뉴얼·불량률 등 판매페이지 카피 비중이 커서 품질 후기로는 부족."
+ },
+ {
+  "id": "6-11_1210phh_224426460853",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "이 글에는 쇼핑 커넥트 상품이 포함되어 있으며, 상품 판매 시 크리에이터는 수수료를 받습니다.",
+   "제가 눈여겨본 가정용 가열식 가습기 3가지를 비교해 봤어요",
+   "▼ 조지루시 가열식 가습기 할인 가격 확인하기 ▼"
+  ],
+  "notes": "직접 사용하지 않은 3개 제품을 스펙표로 비교하고 쇼핑커넥트 링크로 유도하는 제휴 원고. 실경험 없음."
+ },
+ {
+  "id": "6-12_jjinjookim_224427826511",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "brand.naver.com/carepod/products/9182523514?nt_source=viral_blog&nt_medium=jjinjookim_x50v_2609",
+   "이미 1년 넘게 사용하고 있어서",
+   "스탠드에 올려놓으면 분무구 자체가 높아지니까"
+  ],
+  "notes": "nt_source=viral_blog 블로거별 추적 링크로 대가성 바이럴 원고. 거실 사용·스탠드 실용성 등 사람 손 문체의 사용 서술이 있어 slop은 아니나, 단점·수치 없는 일방적 홍보라 품질 후기로는 부족."
+ },
+ {
+  "id": "7-01_zongmoto_224424935740",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "대환 전 1분 점검표",
+   "대출도 결국 숫자의 문제가 아니라 계획의 문제입니다."
+  ],
+  "notes": "경험 없이 대환 체크포인트 4가지를 일반론으로 정리한 템플릿형 정보 글(표·점검표·마무리 격언)."
+ },
+ {
+  "id": "7-02_lsyivy0722_224420537680",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "핵심 요약 - 기준금리 3.00%, 은행 주담대 대환 −55%",
+   "질문 핵심 답변 대환대출과 대출 갈아타기는 다른 건가요?",
+   "네이버 데이터랩 실측 데이터를 근거로 독자들이 실제로 궁금해하는 주제를 선정합니다"
+  ],
+  "notes": "수치·출처가 풍부하나 핵심 요약/질문-답변 표/FAQ/한 줄 정리 템플릿의 LLM 생성형 SEO 원고. 데이터랩 키워드 기반 주제 선정을 스스로 밝힘. 1인칭 실경험 없음."
+ },
+ {
+  "id": "7-03_ya_nt_224418614126",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "신용대출 5,000만원을 가지고 있다면 금리를 1%포인트 낮추는 것만으로 연간 이자가 약 50만원 줄어듭니다",
+   "#신용대출갈아타기 #대환대출 #신용대출금리"
+  ],
+  "notes": "일 21.75건 발행 블로그의 계산 예시·보도자료 재구성 정보 원고. 경험 서술 없이 같은 계산을 반복하는 SEO 글."
+ },
+ {
+  "id": "7-04_hey_hey_ya_224422592083",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "저 역시 지난 전세 만기 당시 번거롭다는 이유로 연장을 고민하다가 온라인 비대면 대환 인프라를 통해 대출을 변경해 본 경험이 있습니다",
+   "최종 실익을 산출하는 치밀함이 필요합니다"
+  ],
+  "notes": "경험 주장은 한 문장뿐이고 ■ 소제목·요약 불릿·장황한 결론의 LLM풍 정보 원고. 청년월세·상병수당 등 이종 SEO 글로 내부 링크 유도."
+ },
+ {
+  "id": "7-05_danndesign_224425143443",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "utm_source=chatgpt.com",
+   "대표 이미지는 AI로 제작한 책 표지형 이미지입니다.",
+   "아래는 계산 방법을 설명하기 위한 가상의 사례입니다."
+  ],
+  "notes": "링크에 utm_source=chatgpt.com이 남아 있는 ChatGPT 기반 원고로 AI 이미지 사용도 자인. 내용은 정돈됐으나 실경험 없는 가정 사례 위주 정보 글."
+ },
+ {
+  "id": "7-06_wjswnekdma_224416857263",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "6. 자주 묻는 질문 (FAQ) Q1.",
+   "매달 나가는 이자 비용의 극적인 절감:",
+   "원금의 1.2%~1.4% 수준에 달하는 중도상환수수료가 부과됩니다"
+  ],
+  "notes": "일 12건 발행 블로그. 번호 목차·FAQ·과장 수사의 전형적 LLM 템플릿이며 '표로 비교해 보았습니다' 뒤 표 부재, 구 수수료율 등 부정확 정보까지 있는 저품질 SEO 글."
+ },
+ {
+  "id": "7-07_bless79__224413920109",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "[금융위원회 — 2026년 새해부터 달라지는 금융제도](https://www.fsc.go.kr/)",
+   "= 실제 순절 감액 😊"
+  ],
+  "notes": "출처란에 마크다운 링크 문법이 그대로 남은 생성형 원고. 조건 총정리·계산표·체크리스트·핵심 정리 템플릿에 실경험 없음."
+ },
+ {
+  "id": "7-08_seulgi_tip_224381441580",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "💡핵심 요약",
+   "목차 1. 주택담보대출 갈아타기 서비스 ... 5. 대환대출 관련 자주 묻는 실무 Q&A"
+  ],
+  "notes": "핵심 요약·목차·표·Q&A로 구성된 템플릿 정보 원고. 말미 한 줄 감상 외 실경험 없음."
+ },
+ {
+  "id": "7-09_sky230718_224420039164",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "2026년 9월 자영업자 대출 갈아타기 조건과 방법 총정리",
+   "#자영업자대출갈아타기#자영업자대출#사업자대출갈아타기"
+  ],
+  "notes": "일 40건 발행 블로그의 날짜 키워드 총정리 글. 해시태그 40여 개 키워드 도배와 일반론 반복의 콘텐츠팜 원고."
+ },
+ {
+  "id": "7-10_red597_224420789711",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "■ [스마트폰 5분 컷, 2026년 대환대출 인프라 핵심 구조]",
+   "핵심 궁금증 Q&A",
+   "금리 다이어트에 돌입하시길 바랍니다"
+  ],
+  "notes": "■ 소제목·표·Q&A의 LLM풍 정보 원고로 근거 불명 금리 범위 제시. 내일배움카드 등 이종 SEO 글로 내부 링크 유도."
+ },
+ {
+  "id": "7-11_banker_dad_224421866187",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "이 타이밍을 정확히 포착하는 자가 이자 비용을 가장 크게 아낄 수 있습니다",
+   "오늘 당장 실천할 수 있는 1가지 미션"
+  ],
+  "notes": "'30일 루틴' 시리즈형 일반론 원고. 금리 하락기 전제 자체가 현 상황과 무관하고 구체적 수치·경험 없이 과장 수사로 채운 LLM풍 글."
+ },
+ {
+  "id": "7-12_baegidon_224353271592",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "([금융위원회][1])",
+   "([정책브리핑][2])",
+   "--- 유의사항 이 글은 공개된 정책 자료와 금융 정보를 바탕으로 작성한 일반 정보 제공 목적의 콘텐츠입니다."
+  ],
+  "notes": "ChatGPT 인용 표기([n])와 --- 구분선이 그대로 남은 생성형 원고. 이미지 설명 캡션·표·체크리스트 템플릿에 실경험 없음."
+ }
+]

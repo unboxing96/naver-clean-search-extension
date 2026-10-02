@@ -1,0 +1,225 @@
+[
+ {
+  "id": "2-09_unity1005_224415761637",
+  "sponsored": true,
+  "sponsored_type": "campaign",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "탄수화물 억제 카테고리 1위 재구매율 90% 이상",
+   "[BABICUT] 바비컷 : 하루바른"
+  ],
+  "notes": "2-10과 동일한 하루바른 스마트스토어 링크·동일 브랜드 소구점(HACCP, 흰강낭콩, 8종 유산균)을 쓰는 브랜드 원고로 고지 없음. 출산 후 잡담이 있으나 본문 대부분이 성분·복용법 카피 낭독이라 slop."
+ },
+ {
+  "id": "2-10_klh_6102_224417886601",
+  "sponsored": true,
+  "sponsored_type": "campaign",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "4-Layer 시너지 배합",
+   "1. 현실 고민",
+   "5. 추천 대상"
+  ],
+  "notes": "2-09와 같은 바비컷 스마트스토어 링크·카피의 캠페인 원고(고지 없음). 번호 템플릿에 성분 설명과 스펙표를 붙인 LLM식 구성으로 구체적 실사용이 없다."
+ },
+ {
+  "id": "2-11_lynnn____224367125090",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "내돈내산",
+   "생선 썩은내가 납니다",
+   "원래 53-55 정도 였는데"
+  ],
+  "notes": "링크·고지 없음. 약국 구매가 30,000원, 복용법, 생선 비린내 단점, 체중 변화 등 구체적 실사용 후기라 Q&A가 있어도 slop 아님."
+ },
+ {
+  "id": "2-12_comint3_224418838824",
+  "sponsored": true,
+  "sponsored_type": "banner",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "nt_source=blog&nt_medium=viral",
+   "식약처로부터 ‘체지방 감소에 도움을 줄 수 있음’",
+   "누적 7천만정을 돌파했다고 해요"
+  ],
+  "notes": "revu 체험단 배너와 viral 추적 파라미터 브랜드 링크. 요일 표기 외에는 제품 소구점·판매량 카피를 옮긴 원고로 실제 효과·체험 디테일이 없다."
+ },
+ {
+  "id": "3-01_next1518_224382665907",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "오전 10:30 웨이팅 걸고, 오후 1시30분에 연락옴",
+   "월요일인데도 약 1시간 정도 대기",
+   "나쁜엄마죠"
+  ],
+  "notes": "자기 블로그 링크뿐 제휴 없음. 아이 둘과 8박9일 일정, 숙소·대기시간·실수와 아쉬움까지 구체적인 실여행 후기."
+ },
+ {
+  "id": "3-02_hyen_eeeee_224424454186",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "medium",
+  "evidence": [
+   "도쿄만 네 번 다녀오면서",
+   "전체 관람까지 약 4시간 정도 걸렸답니다",
+   "저는 벚꽃 시즌과 가을에 모두 방문했는데요"
+  ],
+  "notes": "링크·고지 없음. 분량은 짧은 TOP5 리스트지만 방문 시기·소요시간·촬영 포인트 등 본인 방문 경험에 기반한 추천이라 slop 아님."
+ },
+ {
+  "id": "3-03_nyom_bara_224408068132",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "medium",
+  "evidence": [
+   "비행기가 2시간 가까이 지연되는 바람에",
+   "팡메종은 번호표가 끝나서 아쉽게 실패했지만",
+   "6시 50분부터 디즈니씨 오픈런"
+  ],
+  "notes": "자기 블로그 링크뿐 제휴 없음. 해시태그 도배와 홍보성 문체가 있으나 일정·식당·실패담 등 실여행 디테일이 풍부하다."
+ },
+ {
+  "id": "3-04_thestarrr_224381262594",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "링크를 통해 구매시 수수료를 받습니다",
+   "https://3ha.in/r/632928",
+   "방문했던 소바집은 이후 폐업해서"
+  ],
+  "notes": "3ha.in 제휴 링크(트립닷컴·클룩)와 수수료 고지로 affiliate. 항공·숙소 가격, 경비 내역, 카페 맛 아쉬움 등 구체적 실여행 기록이라 slop 아님."
+ },
+ {
+  "id": "3-05_minjeong1128_224410334701",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "medium",
+  "evidence": [
+   "skyscanner.pxf.io",
+   "스카이스캐너에서 인천-도쿄 항공권 최저가를 꼭 먼저 비교해보시고요",
+   "12:42 / 13:02 / 13:16 열차를 봐뒀고"
+  ],
+  "notes": "말미 스카이스캐너 제휴(pxf.io) 링크로 affiliate(고지 없음). 시간대·동선·나리타역 즉흥 방문 등 실여행 경험이 구체적이다."
+ },
+ {
+  "id": "3-06_juunxxo_224346077890",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "medium",
+  "evidence": [
+   "저는 늘 lcb 버스를 타고 도심으로 갈 만큼",
+   "lcb 버스 ( 긴자 도쿄역 ) - 약 15000원",
+   "전 도쿄타워를 매일 보려고 늘 미나토구에 숙소를 잡는답니다"
+  ],
+  "notes": "자기 블로그 링크뿐 제휴 없음. 가이드형 구성이지만 반복 방문자의 교통편 비교·숙소 습관 등 개인 경험이 담긴 추천."
+ },
+ {
+  "id": "3-07_canby_kr_224424664460",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "이 글에는 제휴 링크가 포함되어 있습니다",
+   "myrealt.rip",
+   "그냥 걷다가 들어간 라멘집도 웬만하면 평타 이상이라"
+  ],
+  "notes": "마이리얼트립 제휴 링크와 수수료 고지로 affiliate. 1인칭 문체지만 상호·날짜·가격 등 구체적 경험 없이 일반적 동선 조언만 나열하고 예약 링크로 귀결된다."
+ },
+ {
+  "id": "3-08_jinjitai_224375374245",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "처음 도쿄를 방문한다면 그대로 따라가도 좋은 일정입니다",
+   "📍 위치 ⏰ 운영시간 💰 입장료",
+   "※ 명소의 운영시간과 요금은 변경될 수 있으므로"
+  ],
+  "notes": "링크·고지 없음. 위치·운영시간·입장료 템플릿으로 명소 정보를 나열한 정보성 원고로 본인 여행 경험이 거의 없다."
+ },
+ {
+  "id": "3-09_gorgeousyj_224415153306",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "▼▼▼▼ 시부야 스카이 전망대 입장권 예약하기",
+   "https://3ha.in/r/715787",
+   "날씨가 맑으면 후지산까지 보인대요"
+  ],
+  "notes": "3ha.in 제휴 링크 7개(클룩·마이리얼트립)로 affiliate. '~보인대요/~좋을 것 같아요' 전언형으로 15곳을 나열한 예약 퍼널 원고라 slop."
+ },
+ {
+  "id": "3-10_lovemw3_224424085846",
+  "sponsored": true,
+  "sponsored_type": "campaign",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "일본 전문 여행사 #일본스토리 에 딱 우리 가족끼리만 떠나는 패키지가 있어요",
+   "site_cd=1070",
+   "재예약자 10만원 할인되고요"
+  ],
+  "notes": "여행사 상품 페이지(site_cd 파트너 코드)와 계열사 이미지가 들어간 여행사 홍보 원고로 고지 없음. 이용하지도 않은 패키지 장점과 명소 목록 나열이 대부분."
+ },
+ {
+  "id": "3-11_jsb_neu_224397356082",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "아사쿠사는 관광객이 몰리기 전 아침부터 걸어보세요",
+   "01. 예상 경비",
+   "04. 도시간 이동 방법"
+  ],
+  "notes": "링크·고지 없음. 명령형 일반론과 경비·시기·꿀팁 번호 섹션으로 구성된 LLM식 여행 가이드로 실제 방문 디테일이 전무하다."
+ },
+ {
+  "id": "3-12_gunbbang84_224419070088",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "해리포터 스튜디오에 있는 무료 락커를 이용하세요",
+   "어트랙션 2개? 탔는데 대기가 2시간이",
+   "약 1시간정도 웨이팅을 가졌습니다"
+  ],
+  "notes": "자기 블로그 링크뿐(쿠팡 문구는 링크된 다른 글 미리보기). 락커 팁, 디즈니씨 대기 불만, 츠키지 오후 방문 실패 등 솔직한 실여행 후기."
+ }
+]

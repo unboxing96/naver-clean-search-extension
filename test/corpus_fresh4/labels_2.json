@@ -1,0 +1,210 @@
+[
+ {
+  "id": "2-09_alsyffl2_224395472456",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "오늘은 출근부터 데이트와 주말 나들이까지 따라 입기 좋은 여자 트렌치코트 코디 7가지와 체형에 맞는 제품 선택법을 정리해 볼게요",
+   "결국 실패 없는 여자 트렌치코트 코디는 코트의 길이와 이너의 허리선을 맞추는 것이 핵심이에요"
+  ],
+  "notes": "착용·구매 경험 없이 7가지 코디를 일반론으로 나열하고 해시태그를 도배한 정보성 원고(일 11건 발행). 링크·고지 없어 대가 근거는 없음."
+ },
+ {
+  "id": "2-10_jigum__224426030277",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "가을 명품 트렌치코트 코디 따라입으면서 뭐입냐는 걱정 싹 날려보자",
+   "1879년 토머스 버버리가 개발한 '개버딘' 원단은"
+  ],
+  "notes": "5개 명품 브랜드 룩북 사진에 코멘트를 붙인 큐레이션 글로 본인 착용·구매 경험이 없음. 문체는 사람 냄새가 나지만 실경험 없는 정보 나열이라 slop, 제휴 링크는 없음."
+ },
+ {
+  "id": "2-11_claris_20_224426896395",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "EDITOR'S PICK 올가을 위시리스트! 무신사 하프 트렌치코트 추천 6",
+   "https://www.musinsa.com/curator/goods/FvHblhEu"
+  ],
+  "notes": "무신사 큐레이터(수수료형) 상품 링크 6개로 귀결되는 커머스 원고. 핀터레스트 코디 설명+추천 포인트 템플릿으로 실착 경험이 없음."
+ },
+ {
+  "id": "2-12_business-__224391267427",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "※ 제휴 링크를 통한 구매 시 일정 수수료를 제공받을 수 있습니다",
+   "울혼방 스탠카라 싱글 하프 코트 보러가기 ↓"
+  ],
+  "notes": "지그재그 제휴 링크와 수수료 고지가 명시됨. '~좋을 것 같음' 식으로 실착 없이 일반 코디론만 나열한 원고라 slop."
+ },
+ {
+  "id": "3-01_z2inny_224419927254",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "low",
+  "evidence": [
+   "그래서 기준을 단순하게 잡아봤다. 러닝 초보가 각 브랜드에서 한 켤레만 산다면 무엇을 고를까?",
+   "개인적으로 벨로시티 나이트로에서 눈여겨볼 부분은 접지력이다"
+  ],
+  "notes": "10개 브랜드 러닝화를 스펙과 일관된 기준으로 정리한 사람 작성 큐레이션으로 템플릿·키워드 도배는 아님. 다만 실착 경험이 없어 1인칭 리뷰로서의 가치는 제한적."
+ },
+ {
+  "id": "3-02_beauty_best_item_224423906691",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "밸롭 티바트1.0 운동화 발편한 조깅화 니트 워킹화 BALLOP 밸롭 naver.me",
+   "초보 러닝화 추천 BEST 3"
+  ],
+  "notes": "naver.me 쇼핑커넥트 상품카드 3개를 반복 배치한 판매 퍼널. 상세페이지 스펙만 옮긴 BEST3/비교표 템플릿이며 착용 경험 없음(일 10건 발행)."
+ },
+ {
+  "id": "3-03_bling_livingnote_224422042396",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "[내부링크 ①: 슈퍼노바 라이즈3 후기] [내부링크 ②: 러닝 호흡법 정리 글]",
+   "저는 아직 실주행 전이라 먼저 신어본 분들의 의견을 함께 담았습니다"
+  ],
+  "notes": "'30초 요약' 표·FAQ·자리표시 '[내부링크 ①]' 잔재가 남은 LLM 템플릿 원고. 매장에서 만져본 정도이고 착용 후기는 해외 리뷰 짜깁기."
+ },
+ {
+  "id": "3-04_sso12e_224385930185",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "저는 원래 225를 신는데 품절이라 230으로 사 왔는데 아주 살짝 크긴 해도",
+   "굽 높이는 뒷굽 전체를 재어보니 약 6cm 정도네요"
+  ],
+  "notes": "신세계 나이키 매장 방문·229,000원 구매·사이즈 선택·실측 굽높이 등 실구매 후기가 구체적. 링크·고지 없음."
+ },
+ {
+  "id": "3-05_dailytreasures_224389433246",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "MeToMe 러닝화 바이블 핵심 요약 포스팅 : 2026 국내외 실측 데이터 및 러너 투표 기반",
+   "에디터 추천 기준 :"
+  ],
+  "notes": "핵심 요약 블록·비교표·'~라고 하네요' 전언형 서술의 LLM식 종합 가이드. 본인 착용 경험이 전혀 없음."
+ },
+ {
+  "id": "3-06_cosreader_224422724948",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "\"런닝화 계급도 모르고 사면 20만 원 날립니다\"",
+   "오늘은 입문, 중급, 고급으로 나눠서 지금 가장 많이 찾는 모델을 스펙 기준으로 정리해 드릴게요"
+  ],
+  "notes": "자극적 제목 뒤 무게·드롭·가격 등 스펙만 나열한 계급도 정리글로 실착 경험 없음. 링크·고지 없음."
+ },
+ {
+  "id": "3-07_rndwriter_224404105102",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "한 달 전 미리 구매해 열심히 길들여보며 느낀 후기를 공유드리려고 해요",
+   "결과는 전날 기록대비 3 km 정도 증가된 수치 (7 --> 10 km)입니다"
+  ],
+  "notes": "3개 브랜드 매장 시착 비교, 슈퍼와이드 선택 이유, 한 달 실사용 기록까지 구체적인 내돈내산 후기. 링크는 미즈노 공식몰이며 '광고 눌러주세요'는 애드포스트라 대가 아님."
+ },
+ {
+  "id": "3-08_yexnnieee_224399900695",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "229,000원 -> 206,100 [레이스먼트 신규 가입 10% 쿠폰 사용]",
+   "10mm 업해서 구매했는데 딱 맞았던 이전 러닝화에 비해 확실히 편안했다"
+  ],
+  "notes": "부산 편집샵 풋스캔·구매가·사이즈 업 이유·주행감까지 실구매 경험이 구체적. 링크는 공식 홈페이지뿐."
+ },
+ {
+  "id": "3-09_bling_livingnote_224421975110",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "🔎 30초 요약 (바쁜 분은 여기만!)",
+   "[내부링크 ①: 러닝 호흡법 정리 글] [내부링크 ③: 2026 남은 러닝대회 일정]"
+  ],
+  "notes": "3-03과 동일 블로그의 LLM 템플릿(30초 요약·기준표·FAQ·내부링크 자리표시). 매장에서 만져본 수준이고 착용 후기 없음."
+ },
+ {
+  "id": "3-10_uncle_pet_224425622469",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "※ AI 프로그램 챗GPT와 클로드를 활용하여 만듬 이 포스팅은 쿠팡 파트너스 활동의 일환으로",
+   "1위. 나이키 레볼루션 8 엑스트라 와이드"
+  ],
+  "notes": "쿠팡 파트너스 고지·link.coupang 5개, AI 작성 자인. 쿠팡 노출 순위·리뷰수 기반 TOP5로 실사용 없음."
+ },
+ {
+  "id": "3-11_nstartkkh_224423209254",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "본 가이드는 나이키 페가수스, 호카 클리프톤, 아식스 젤 카야노를 중심으로",
+   "본 콘텐츠에 수록된 러닝화 제품 정보 및 신체 건강 관련 가이드는 일반적인 스포츠 정보 제공을 목적으로"
+  ],
+  "notes": "postsPerDay 100의 대량 발행 계정, 요약·비교표·면책문으로 구성된 전형적 AI 장문 가이드. 실경험 전무."
+ },
+ {
+  "id": "3-12_dlwlgido_224428533567",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "가격은 크림에 구매가 163,000원에 수수료 3,790원 + 배송비 + 5,000원해서 최종 171,000원으로 구매했습니다",
+   "235 정사이즈로 구매했는데 결론적으로 완전 만족했어요"
+  ],
+  "notes": "KREAM 구매가 내역, 사이즈·색상 고민, 첫 러닝 체감까지 실사용이 구체적인 내돈내산 후기. 크림 링크는 구매처 표기로 제휴 아님."
+ }
+]

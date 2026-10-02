@@ -1,0 +1,224 @@
+[
+ {
+  "id": "0-01_vividinfo1000_224426920151",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+   "현재 판매 검색 기준 체어원 (re)은 13만원대에서 확인됩니다."
+  ],
+  "notes": "쿠팡 파트너스 링크 5개와 고지로 affiliate. 실사용 없이 공식 스펙·판매가·별점표로 구성한 5종 추천 라운드업이라 slop."
+ },
+ {
+  "id": "0-02_jshsea_224422116051",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "이 글에는 쇼핑 커넥트 상품이 포함되어 있으며, 상품 판매 시 크리에이터는 수수료를 받습니다.",
+   "[최종 요약 결론]",
+   "오늘 짚어드린 3가지 핵심 체크리스트를 꼭 기억해 보세요."
+  ],
+  "notes": "쇼핑커넥트 고지와 naver.me 상품 카드로 affiliate. 제목은 '10개 바꿔보고'지만 실사용 서술 없이 일반 선택 기준과 LLM식 요약 결론(utm_source=gemini 링크 잔재)으로 구성돼 slop."
+ },
+ {
+  "id": "0-03_lovelyyun05_224417632331",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "medium",
+  "evidence": [
+   "저는 바닥 쿠션이 2배로 들어가 있는 2세대, 크림 베이지 색상으로 구입했어요.",
+   "파우치에 넣으면 가로 42cm, 세로 11cm로 에코백에도 쏙 들어가는 사이즈",
+   "페스티벌이나 공연은 앉아있는 시간이 길어서 사용할 때마다 거의 2시간 이상 앉아있게 되는데"
+  ],
+  "notes": "내돈내산 표기에 고지·배너·제휴링크 없음(일반 스마트스토어 링크). 브랜드 소개가 다소 홍보조이나 옵션 선택·수납 크기·조립·페스티벌 사용 등 구체적 실사용이 있어 유용 후기로 판단."
+ },
+ {
+  "id": "0-04_ourgarden521_224420667674",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "이 글에는 쇼핑 커넥트 상품이 포함되어 있으며, 상품 판매 시 크리에이터는 수수료를 받습니다.",
+   "31개월 아이 혼자 올라가서 앉을 정도로 의자가 흔들리지 않고 튼튼해요.",
+   "보관가방에 넣어서 들고 다니기에는 생각보다 부피가 있다."
+  ],
+  "notes": "쇼핑커넥트 고지와 상품 카드로 affiliate. 31개월 아이 실사용, 공원 피크닉 사진 맥락, 부피·무게 단점까지 적은 실사용 후기라 slop 아님."
+ },
+ {
+  "id": "0-05_kiki1004yj_224416027714",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "실제 사용후기들을 종합해서 살펴봐도 이 발받침에 대한 만족도가 특히 높았어요.",
+   "제품 상세페이지에서는 5cm 두께의 충전 구조와 600D 옥스포드 원단을 적용했다고 안내하고 있어요.",
+   "★ 현재 가격과 상품 구성 확인하기"
+  ],
+  "notes": "쿠팡 파트너스 링크 2회 반복으로 affiliate(본문 고지는 없음). 본인 사용 없이 상세페이지·타인 리뷰를 종합한 단일 상품 소개 원고라 slop."
+ },
+ {
+  "id": "0-06_lucir_life_224429384122",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "이 글에는 쇼핑 커넥트 상품이 포함되어 있으며, 상품 판매 시 크리에이터는 수수료를 받습니다.",
+   "실패없는 캠핑의자 추천 유형 TOP3",
+   "고민은 휴식을 늦출 뿐입니다."
+  ],
+  "notes": "쇼핑커넥트 제휴 링크 5개와 고지로 affiliate. 특정 제품 사용기 없이 돗자리 대비 장점·유형 일반론과 상품 카드만 나열한 글이라 slop."
+ },
+ {
+  "id": "0-07_yujnel_224398667520",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "품번 10467232 가격 5,000원 크기 약 39 x 27 x 24cm 제한하중 약 70kg",
+   "피크닉이나 캠핑에서 편하게 앉아 쉬기도 좋아보였어요"
+  ],
+  "notes": "다이소몰 일반 상품 링크(naver_ep 유입 파라미터)로 대가성 근거는 없음. 실제로 앉거나 써본 경험 없이 품번·가격·크기·하중을 나열한 다이소 상품 정리글(다작 블로그)이라 slop."
+ },
+ {
+  "id": "0-08_sbok74_224418447783",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "medium",
+  "evidence": [
+   "얼마전 끝난 여의도 불꽃축제에 다녀왔거든요",
+   "2026.09.구매확정",
+   "특히 저희집 냥이가 이 의자만 펴놓으면 바로가서 앉아요"
+  ],
+  "notes": "내돈내산 구매확정 인증, 링크는 일반 스마트스토어. 짧지만 불꽃축제 계기·집 TV시청 사용 등 실사용 맥락이 있어 slop 아님(단점 언급은 부족)."
+ },
+ {
+  "id": "0-09_maruchi7401_224417583604",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "low",
+  "evidence": [
+   "지난주 파쇄석 그늘 아래 직접 세팅하여 여유롭게 즐기면서 느낀 점을 가감 없이 알려드려볼게요.",
+   "프레임 재질은 스틸로 살짝 무거운 느낌이 들어 아쉽습니다.",
+   "삼각형 구조를 적용하여 불편함과 내구성 등을 개선했다고 합니다."
+  ],
+  "notes": "고지·배너 없이 공식 스토어 naver.me 링크 1개. 제조사 설명(GG Nylon, 삼각 구조) 비중이 커 제공 원고 의심은 있으나 근거 부족. 30년 캠퍼의 현장 사용감·스틸 프레임 무게 단점 등 실사용 서술이 있어 품질 후기로 판단."
+ },
+ {
+  "id": "0-10_japdongdasani_224426312706",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+   "쿠팡에서 상품평이 1만 3천 개가 넘고 한 달에 1,000명 이상 구매하는 스테디셀러더라고요.",
+   "★ 코멧 와이드 캠핑의자 2개 세트 자세히 보기"
+  ],
+  "notes": "쿠팡 파트너스 고지와 링크로 affiliate. 하루 5건 넘게 올리는 블로그의 정형화된 '고르는 법 4가지+제품 소개' 쿠팡 템플릿으로, 사진·구체 일화 없는 일반적 사용 묘사라 페르소나형 원고로 판단해 slop."
+ },
+ {
+  "id": "0-11_komensee99_224427103064",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.",
+   "캠핑 경량의자 10종 비교표",
+   "공식 판매 페이지 기준 가격은 약 3만원대이며 내하중은 120kg으로 확인됩니다."
+  ],
+  "notes": "쇼핑커넥트 고지와 naver.me 상품 카드 11개로 affiliate. 실사용 없이 공식 스펙·가격 비교표로 엮은 시리즈형 SEO 라운드업이라 slop."
+ },
+ {
+  "id": "0-12_jungbae1022_224351198146",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "medium",
+  "evidence": [
+   "입장권은 현장 발권 시 15,000원 이지만 고카프 앱으로 미리 결제해두면 10,000원에 들어갈 수 있기 때문에",
+   "SOLID LOW CHAIR는 원래 32,000원짜리를 박람회 특가 25,000원(배송비 포함)에 팔고 있었거든요.",
+   "중고 전시품 은 8,000원"
+  ],
+  "notes": "고지·제휴 링크 없음(자기 블로그 링크만). 키워드 반복은 있으나 고카프 박람회 현장 방문으로 부스별 특가·스펙을 직접 정리한 1차 정보라 slop 아님."
+ },
+ {
+  "id": "1-01_ytksuj93_224341232544",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "광고❌, 소중한 반려묘를 위해 솔직하게 작성한 내돈내산 컨텐츠입니다.",
+   "사실 이 사료 배송오는 아침에도 선홍빛 혈토를 해서 근심이 너무컸다",
+   "2026.07.구매확정"
+  ],
+  "notes": "내돈내산 구매확정 인증, 링크는 본인 구매 스마트스토어. 노묘 IBD 의심 소견, 수의사 추천 3종 비교와 탈락 사유, 사료 이력·급여 계획까지 구체적인 실경험 글."
+ },
+ {
+  "id": "1-02_withcoffee24_224417619366",
+  "sponsored": true,
+  "sponsored_type": "banner",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "cloudreview.co.kr/app/popup/blogWidget",
+   "꺼내서 하나씩 펼쳐봤더니 100g짜리가 총 12봉입니다.",
+   "적극 추천하는 사료입니다."
+  ],
+  "notes": "extImgs에 클라우드리뷰 체험단 위젯이 있어 banner. 만두·보레 급여 반응, 12봉 소포장 등 실제 개봉 서술이 있어 slop은 아니나 단점 없는 일방적 홍보와 해시태그 도배로 품질 후기로는 부족."
+ },
+ {
+  "id": "1-03_ejsj1004_224416481309",
+  "sponsored": true,
+  "sponsored_type": "campaign",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "low",
+  "evidence": [
+   "\"프로가 만드는 베스트 사료\"라는 슬로건을 가진 국내 펫푸드 브랜드입니다.",
+   "자체 생산 시설인 우리와 펫푸드 키친에서 생산하며, 분쇄 배합 성형 건조 자동화 시스템과 금속 검출기, 중량검사, X-ray 검사 등을 통해",
+   "구매는 하단 링크에서 가능합니다."
+  ],
+  "notes": "명시 고지는 없으나 공식 브랜드스토어 링크, 브랜드 슬로건·공장 설비 카피·Q&A 템플릿 등 브랜드 원고 정황으로 campaign(근거 약함). 시루·설기의 사료토 등 실제 반려 맥락은 있어 slop은 아니나 홍보 비중이 커 품질 후기로는 부족."
+ },
+ {
+  "id": "1-04_milky_way159_224422951026",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "low",
+  "evidence": [
+   "https://3ha.in/r/675124",
+   "중간에 그릇이 끼어버려서 as 한번 보낸 것 말고는 큰 문제 없이 잘 쓰고 있다.",
+   "고양이 사료 등급 있다면 사료 급식기에도 등급이 있지 않을까."
+  ],
+  "notes": "3ha.in 경유 쿠팡 제휴 링크 4개(사료·급식기·사료통)로 affiliate. 로테이션 급여·진공 사료통 등 실사용 맥락은 있으나 '고양이 사료 등급/양' 키워드 삽입이 심하고 제품 자체 정보가 빈약해 유용 후기로 보기 어려움."
+ }
+]
