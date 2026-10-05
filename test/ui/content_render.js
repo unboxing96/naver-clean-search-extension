@@ -346,6 +346,20 @@ const click = (w, el) => el.dispatchEvent(new w.Event('click', { bubbles: true, 
   t('꺼져 있으면 안내 알약도 없음', !$(w14, '.ncs-pill') || $(w14, '.ncs-pill').hidden);
   w14.__ncs.destroy();
 
+  // 8-5 네이버 날씨 '주간 예보' 박스 안의 공식 블로그 도움말 링크(link_temperature)를 결과 카드로 잡지 않음
+  //     (2026-10 실제 DOM: div.api_subject_bx._weekly_weather_wrap > .weekly_forecast_area._toggle_panel)
+  const WEATHER = `<!doctype html><html><body>
+    <div id="wx" class="api_subject_bx _weekly_weather_wrap"><h2>주간예보</h2>
+      <div class="weekly_forecast_area _toggle_panel"><ul><li>오늘 맑음 13° / 22°</li></ul>
+        <a class="link_temperature" href="https://blog.naver.com/naver_weather/222199399966">기온 그래프 안내</a></div></div>
+    <ul><li id="n2"><a href="https://blog.naver.com/slop/223000000002">AI 글 제목</a></li></ul></body></html>`;
+  const bWx = { local: {}, sync: {} };
+  const wWx = await pageWith(WEATHER, bWx, judgeFrom({ ...VERDICTS, 'naver_weather/222199399966': VERDICTS['slop/223000000002'] }));
+  t('날씨 주간 예보는 숨기지 않음', !hidden(wWx, 'wx') && !$(wWx, '#wx .ncs-fb'));
+  t('날씨 도움말 링크는 판정 요청 안 함', !bWx.msgs.some((m) => m.type === 'NCS_JUDGE' && m.blogId === 'naver_weather'));
+  t('같은 페이지 블로그 글은 그대로 판정', hidden(wWx, 'n2'));
+  wWx.__ncs.destroy();
+
   console.log(fail ? `\n${fail}건 실패` : '\n렌더링 테스트 통과');
   process.exit(fail ? 1 : 0);
 })().catch((e) => {

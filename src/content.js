@@ -866,10 +866,16 @@
   }
 
   // ------------------------------------------------------------ scan
+  // 블로그 결과가 아닌 네이버 정보 모듈 — 안에 공식 블로그 도움말 링크가 있어도 카드로 잡지 않는다.
+  // 날씨 주간 예보(.weekly_forecast_area)의 기온 그래프 안내 링크가 naver_weather 블로그 글이라
+  // 모듈 전체가 '블로그 글'로 판정·숨김되던 문제(2026-10 실제 DOM 확인)
+  const NON_RESULT_MODULES = '[class*="weather"]';
+
   function findBlogItems(scope) {
     const found = [];
     scope.querySelectorAll('a[href*="blog.naver.com"]').forEach((a) => {
       if (a.closest('[data-ncs-ui]') || a.closest('[data-ncs-ad]')) return;
+      if (a.closest(NON_RESULT_MODULES)) return;
       const parsed = parseBlogHref(a.getAttribute('href') || a.href || '');
       if (!parsed) return;
       const container = findContainer(a);
