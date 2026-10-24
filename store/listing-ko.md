@@ -141,7 +141,10 @@ No account or login is needed.
 All processing happens locally; the only network requests are to Naver blog pages and RSS feeds.
 ```
 
-## 5. 개인정보처리방침 공개 주소 만들기(둘 중 하나)
+## 5. 개인정보처리방침 공개 주소
+**https://clean-search-privacy.vercel.app** (Vercel 프로젝트 clean-search-privacy, 빌드된 privacy.html을 index.html로 배포)
+
+수정 시: `node tools/build.js` → dist/store/privacy.html을 index.html로 복사해 `vercel deploy --prod`. 다른 방법:
 - **노션**: 새 페이지에 `store/privacy-policy.md` 내용 붙여넣기 → 공유 → 웹에 게시 → 주소 복사
 - **GitHub Gist**: gist.github.com에서 `privacy-policy.md`로 공개 gist 생성 → 주소 복사
 - 문의 이메일은 `store/release.json`의 contactEmail과 같은 주소로 맞춘다
