@@ -1,0 +1,226 @@
+[
+ {
+  "id": "2-09_joy61062_224474478113",
+  "sponsored": true,
+  "sponsored_type": "campaign",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "https://danghh.com/?utm_source=naver&utm_medium=sponsored",
+   "이런 조건을 알아볼 수 있는 가입처 중 하나가 당현함이에요.",
+   "당현함 | 놓친 지원금 3분 확인"
+  ],
+  "notes": "고지는 없으나 utm_medium=sponsored 추적 링크와 '당현함' 가입처 홍보 CTA로 구매된 업체 원고(campaign). 재약정 전화 계기만 있고 실제 가입·견적 내역 없이 일반 비교 설명과 키워드 해시태그 도배로 구성돼 slop."
+ },
+ {
+  "id": "2-10_ogga2_224460118860",
+  "sponsored": true,
+  "sponsored_type": "banner",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "reviewplace.co.kr/blog_traffic.php",
+   "오늘은 혜택의 투명성과 개인정보 보호를 강조하는 인터넷 가입 비교 서비스 기가팡을 소개해 드리려고 합니다.",
+   "기가팡 측 설명에 따르면"
+  ],
+  "notes": "extImgs에 리뷰플레이스 체험단 트래픽 배너가 있어 banner. 이용 경험 없이 기가팡 업체 설명(안심 ARS, 150% 보상제)을 옮긴 홍보 원고라 slop."
+ },
+ {
+  "id": "2-11_sajapyung_224474331355",
+  "sponsored": true,
+  "sponsored_type": "campaign",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "만원더통신에서 같은 속도와 약정으로 견적을 받아보세요.",
+   "인터넷가입 KT / SK / LG 최대 49만원+비밀지원금 cafe.naver.com",
+   "비교에 참고한 인터넷 단독 3년 약정 기본요금은 100메가 월 22,000원"
+  ],
+  "notes": "고지는 없으나 같은 블로그가 동일 카페 링크로 '만원더통신'을 반복 홍보하는 업체 원고(campaign). 쇼핑몰 운영 주부 페르소나 서사는 정교하지만 참고 견적 수치가 일반 표준값이고 실제 가입 확인·개통 후기가 없어 페르소나형 원고로 보고 slop."
+ },
+ {
+  "id": "2-12_sajapyung_224471590227",
+  "sponsored": true,
+  "sponsored_type": "campaign",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "인터넷비교사이트 만원더통신에서 KT LG SK 견적을 받아보는 걸 추천해요.",
+   "인터넷가입 KT / SK / LG 최대 49만원+비밀지원금 cafe.naver.com",
+   "저희 집은 휴대폰을 결합한 SK가 가장 유리했어요."
+  ],
+  "notes": "2-11과 같은 블로그·같은 카페 링크로 만원더통신을 홍보하는 원고(campaign). 이번엔 이직·이사 페르소나로 서사만 바뀌고 견적 금액·사은품·설치 결과 등 구체 수치가 없어 slop."
+ },
+ {
+  "id": "3-01_qor10221_224475410248",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "medium",
+  "evidence": [
+   "참고로 우리가 묵었던 객실은 최대 인원 16인까지의 3룸으로 공간이 꽤 컸던 곳이예요.",
+   "10월 말이어서 이후에 에어바운스 돔을 쳐서",
+   "화장실과 욕실이 분리되어 있어서 화장실 사용시 물기가 없어서 너무 좋았어요."
+  ],
+  "notes": "고지·배너·링크 없음. 칭찬 일색이라 초청 숙박 의심은 있으나 근거 없음. 아이들과 3룸 객실 숙박, 오로라 조명·매점 메뉴·바비큐 구성 등 실경험 디테일이 있어 유용 후기로 판단."
+ },
+ {
+  "id": "3-02_zzang242424_224466647081",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "2026.10.영수증",
+   "아쉬웠던점은 화장실에 샤워기 위치가 세면대와 굉장히 가까워서",
+   "옆방 코고는 소리가 굉장히 크게 들리더라고요."
+  ],
+  "notes": "내돈내산 영수증 인증, 링크는 플레이스·자기 블로그뿐. 주차장 동선, 커튼 부재, 하드한 침대, 방음 등 단점까지 구체적인 실숙박 후기."
+ },
+ {
+  "id": "3-03_lovelyheej_224465989600",
+  "sponsored": true,
+  "sponsored_type": "banner",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "xn--939au0g4vj8sq.net/_sp/wgs.php",
+   "저는 10번 룸을 예약해서 다녀왔어요~",
+   "*개별 온수풀은 2인 이용시 5만원 4인 이상 객실은 10만원 유료비가 있어요!"
+  ],
+  "notes": "extImgs에 강남맛집(punycode 도메인) 체험단 위젯이 있어 banner. 10번 룸·유료 요금·곤충포획기 등 실방문 흔적은 있어 slop까진 아니나, '~겠죠'식 가정형 홍보 문장이 대부분이고 단점이 없어 품질 후기로는 부족."
+ },
+ {
+  "id": "3-04_belle1775_224469861181",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "low",
+  "evidence": [
+   "📌전화예약시 추가할인가능! (010-7766-5278)",
+   "저는 디즈니+에서 재혼황후를 시청했답니다 ㅎㅎ",
+   "물의 깊이는 성인 어른의 하체 높이로 대략 80cm로 낮아요."
+  ],
+  "notes": "고지·배너 없음(공식 홈페이지·지도 링크만). 전 객실 종류·가격표·예약 번호까지 홍보 원고처럼 정리돼 초청 숙박 의심이 있으나 근거 부족. 객실 사양·추가요금·풀 깊이 등 정보가 구체적이라 유용으로 판단."
+ },
+ {
+  "id": "3-05_bb00dd_224470762144",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "low",
+  "evidence": [
+   "이번에는 복층 구조의 슬기 302호와 원룸형 가람 202호를 중심으로 소개해 보겠습니다.",
+   "리뉴얼 오픈 : 2026년 5월 23일",
+   "가스버너를 대여해 실내 바비큐를 즐길 수 있다는 점도"
+  ],
+  "notes": "고지·링크 없음. 한 번에 두 객실을 촬영·소개하고 예약문의 번호를 넣은 사진작가 글이라 초청 촬영 의심이 크나 명시 근거 없음. 문장이 길고 균일해 홍보 카피 같지만 객실 구조·설비 정보는 구체적이라 slop 아님(경계)."
+ },
+ {
+  "id": "3-06_jylepol_224469822780",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "딸들과 2박 3일 가평 여행 중 숙박했던 내돈내산 후기입니다",
+   "저는 기업체 특판으로 2박에 258,000원에 예약했고",
+   "그런데 하나 없는 거 프라이팬"
+  ],
+  "notes": "내돈내산 명시, 기업 특판 가격·추가비용, 수영장 크기 실측 추정, 프라이팬 없음·얇은 매트 등 단점까지 있는 실숙박 후기."
+ },
+ {
+  "id": "3-07_molsm78_224475470964",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "25,26년 6월에 두번 연속 방문했고",
+   "파인센트 풀빌라 홈페이지 사진입니다.",
+   "자세한건 홈피참조.... (여긴 정확한 정보없음.......지지)"
+  ],
+  "notes": "대가 근거 없는 친목 모임 여행 일기. 실방문은 맞지만 시설 사진은 홈페이지 것이고 객실·가격 등 정보가 거의 없어 검색자에게 유용성은 낮음."
+ },
+ {
+  "id": "3-08_p_garden3_224469953560",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "전화해서 바베큐장 안 춥냐고 여쭤 보니 두꺼운 비닐로 막혀 있어서 괜찮다고 해서 예약!",
+   "바베큐는 2만원, 20분 전에 연락 드리기",
+   "다만 여기가 도시는 아니라서 12시쯤 밤에 문 닫으니"
+  ],
+  "notes": "내돈내산 제목, 링크·배너 없음. 11월 추위 속 바베큐, 편의점 영업시간, 시설 노후 등 구체적 실경험 후기."
+ },
+ {
+  "id": "3-09_kdh01215_224464053928",
+  "sponsored": true,
+  "sponsored_type": "banner",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "xn--939au0g4vj8sq.net/_sp/wgs.php",
+   "복층 올라가는 계단이 조금 좁아서 조심조심 올라와야해요!",
+   "가족여행이나 친구들, 회사 단체펜션으로 왕추천이에요!"
+  ],
+  "notes": "extImgs에 강남맛집 체험단 위젯이 있어 banner. 무제한 바베큐 현장 등 실방문은 있어 slop은 아니나, 가격 정보 없이 칭찬·추천 문구 위주라 품질 후기로는 부족."
+ },
+ {
+  "id": "3-10_harim_0309_224462151179",
+  "sponsored": true,
+  "sponsored_type": "banner",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "xn--939au0g4vj8sq.net/_sp/wgs.php",
+   "201호, 202호만 애견 동반이 가능하다고 해여 애견 추가 비용은 15,000원!",
+   "기저귀는 준비 안 되어 있으니 챙겨와야 됨 !"
+  ],
+  "notes": "extImgs에 강남맛집 체험단 위젯이 있어 banner. 애견 동반 객실 제한·추가요금 상세, 강아지 안전문, 준비물 안내 등 실사용 정보가 구체적이라 체험단이지만 유용 후기."
+ },
+ {
+  "id": "3-11_dayeon1019_224466097965",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "내돈내산 인증 방문",
+   "바베큐는 2인 기준 2만원!",
+   "벌써 세번째 오는 가평 급! 다녀오는거라 전날 예약했는데"
+  ],
+  "notes": "내돈내산 예약 인증, 링크는 플레이스 공유뿐. 개별 바베큐 요금·숯 추가, 객실 구조 등 실숙박 경험이 담긴 캐주얼 후기."
+ },
+ {
+  "id": "3-12_kh508112_224474988718",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "미끄럼틀 위가 뚫려있는 a2로 선택함!!!!",
+   "가격은 40만원 후반으로 예약",
+   "치약 칫솔 없습니다 챙겨오세요!"
+  ],
+  "notes": "공구로 직접 예약한 숙박, 링크·고지 없음. 객실 선택 이유, 식기 노후·파리·화장실 추위 등 단점과 아이 동반 디테일이 풍부한 실경험 후기."
+ }
+]

@@ -1,0 +1,215 @@
+[
+ {
+  "id": "0-01_ggusdnd543_224462355645",
+  "sponsored": true,
+  "sponsored_type": "self_promo",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "송파 근처 골프샵을 찾고 계신다면 도곡 골프프렌드에서 9도와 10.5도 드라이버를 직접 쳐 보고 비교해 보세요.",
+   "골프프렌드 도곡점에서 데이터 시타와 비교 가능"
+  ],
+  "notes": "골프프렌드 도곡점 매장 주소·전화·영업시간으로 마무리하는 매장 자체 홍보글. 로프트 일반론을 이모지 소제목 구조로 정리한 SEO 설명글로 실측 데이터나 사례가 없어 slop."
+ },
+ {
+  "id": "0-02_paris-uncle_224442996024",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "이 글에는 쇼핑 커넥트 상품이 포함되어 있으며, 상품 판매 시 크리에이터는 수수료를 받습니다.",
+   "2026 골프 드라이버 추천 TOP 7",
+   "빠리삼촌 추천점수: 9.5/10"
+  ],
+  "notes": "쇼핑커넥트 고지와 brandconnect 링크로 affiliate. 시타·사용 경험 없이 제조사 설명·판매순위·가격으로 엮은 결론-목차-TOP7 라운드업이라 slop."
+ },
+ {
+  "id": "0-03_golf79s8888_224468118881",
+  "sponsored": true,
+  "sponsored_type": "self_promo",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "안녕하십니까 김해골프샵 박프로입니다",
+   "저희 매장에 있는 제품들을 소개해보고자 글을 쓰게 되었습니다"
+  ],
+  "notes": "골프프렌드 김해점 직원이 쓴 매장 보유 고반발 브랜드 소개 홍보글. 사람이 쓴 어투라 slop으로 보긴 어려우나 브랜드 일반 설명뿐이라 유용 후기는 아님."
+ },
+ {
+  "id": "0-04_bs37_golf_224471406475",
+  "sponsored": true,
+  "sponsored_type": "self_promo",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "low",
+  "evidence": [
+   "결국 직접 제품을 비교하고 전문적인 상담고 받아보기 위해 가평 골프샵을 알아보고 방문했습니다",
+   "#가평골프샵 #가평골프매장 #가평골프채"
+  ],
+  "notes": "골프 계정이 고객 시점으로 쓴 가평 골프샵 방문기 형식이나 매장명·모델·수치가 전혀 없고 제목 반복·해시태그 도배로 매장 바이럴(자체 홍보 추정, 근거 약함). 구체 경험 없는 키워드 글이라 slop."
+ },
+ {
+  "id": "0-05_jinichi88_224443044797",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "이 글에는 쇼핑 커넥트 상품이 포함되어 있으며, 상품 판매 시 크리에이터는 수수료를 받습니다.",
+   "사람들에게 오랫동안 사랑받고, 만족도 높은 클럽들을 선별해서 포스팅 하였습니다."
+  ],
+  "notes": "쇼핑커넥트 고지와 brandconnect 링크 2개로 affiliate. 본인 사용기 없이 클럽별 브랜드 기술·판매비중을 정리한 국민템 총정리 글이라 slop."
+ },
+ {
+  "id": "0-06_skfmsgksdhgn23_224471924028",
+  "sponsored": true,
+  "sponsored_type": "self_promo",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "low",
+  "evidence": [
+   "프라임골프 동대문점에 직접 다녀왔습니다.",
+   "직접 휘둘러보고 손맛을 느껴보시면 제 후기가 절대 과장이 아니었다는 걸 바로 아실 겁니다!",
+   "상담 문의: 02-6014-8972"
+  ],
+  "notes": "고객 시타 후기 형식이나 수치 없는 과장 수사와 매장 상담 문의 번호로 끝나는 프라임골프 동대문점 홍보글(단일 카테고리 블로그, 매장 자체 또는 대행 원고 추정). 제조사 설명+LLM식 '이런 분께 추천' 구조로 slop."
+ },
+ {
+  "id": "0-07_tgun2_224441636362",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "드라이버 종류 중 아마추어 골퍼에게 가장 익숙한 것이 관용성을 강조한 모델입니다.",
+   "여러분은 드라이버를 선택할 때 비거리와 관용성 중 무엇을 더 중요하게 생각하시나요?"
+  ],
+  "notes": "링크·고지 없음. 하루 10건 발행 블로그의 드라이버 종류 일반 설명글로 경험·제품·데이터가 없는 정형화된 SEO 정보글이라 slop."
+ },
+ {
+  "id": "0-08_ibooks-_224436112472",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "이 글에는 쇼핑 커넥트 상품이 포함되어 있으며, 상품 판매 시 크리에이터는 수수료를 받습니다.",
+   "입문자 추천 골프채 TOP 3",
+   "가격대는 오픈마켓 기준 60만원대 후반선에 형성되어 있습니다."
+  ],
+  "notes": "쇼핑커넥트 고지와 brandconnect 상품 링크 4개로 affiliate. 결론-기준-TOP3-FAQ-요약 템플릿의 스펙·가격 나열이고 사용 경험이 없어 slop."
+ },
+ {
+  "id": "0-09_golf79s144_224468440571",
+  "sponsored": true,
+  "sponsored_type": "self_promo",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "안녕하세요. 골프프렌드 서울 목동점입니다.",
+   "골프프렌드 서울 목동점에서는 기존 골프채 중고 매입 및 보상판매를 진행하고 있습니다."
+  ],
+  "notes": "골프프렌드 목동점이 직접 쓴 Qi4D 소개 및 보상판매 홍보글(톡톡 링크). 제조사 사양 요약과 일반 선택 조언뿐이고 시타 데이터·사례가 없는 정형 원고라 slop."
+ },
+ {
+  "id": "0-10_golf79s199_224469306679",
+  "sponsored": true,
+  "sponsored_type": "self_promo",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "안녕하세요 주말마다 연습장에 출근도장 찍는 30대 평범한 직장인 골퍼입니다",
+   "제가 방문한 곳은 인천 골프샵 골프프렌드 구월점이에요"
+  ],
+  "notes": "골프프렌드 매장 계열 블로그(golf79s…)에서 고객 페르소나로 쓴 구월점 방문기라 사실상 매장 자체 홍보. 수치 없이 라인업 설명·이모지 소제목·보상판매 유도로 구성된 연출형 원고라 slop."
+ },
+ {
+  "id": "0-11_3148wldnjs_224404468229",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "좀 더 세부적인 내용은 아래 링크를 참고하세요.",
+   "https://naver.me/xvCVxU1e",
+   "비거리와 안정성 → 테일러메이드 Qi4D"
+  ],
+  "notes": "고지 문구는 없으나 naver.me 상품 카드 5개를 모델마다 반복 배치해 affiliate. 직접 시타·사용 없이 판매순위와 일반론으로 골퍼별 추천을 나열한 글이라 slop."
+ },
+ {
+  "id": "0-12_8943golf1_224463336990",
+  "sponsored": true,
+  "sponsored_type": "self_promo",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "부산 골프매장 박실장 인사드립니다",
+   "제가 근무하는 매장에서 가장 올 한해 인기가 좋았던 코브라 OPTM 드라이버 할인 소식"
+  ],
+  "notes": "골프프렌드 동래점 직원의 코브라 OPTM 할인 홍보글. 매장 고객 반응·슬리브 QR 피팅 등 직원 시각의 서술은 있어 slop은 아니나 일방적 홍보라 유용 후기로는 부족."
+ },
+ {
+  "id": "1-01_hello2052_224471344033",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "도대체 강아지 유모차가 왜 이렇게 인기가 많을까요?",
+   "강아지가 행복한 세상, 함께 만들어가요! 화이팅!"
+  ],
+  "notes": "링크·고지 없음. 본인 반려견·제품 경험 없이 필요성·추천 대상·종류·소품을 나열한 일반 설명글이라 slop(KTX 이동장 규정 등 일부 정보는 있음)."
+ },
+ {
+  "id": "1-02_sapo2917_224457627429",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "오늘은 강아지 유모차 구입 시 체크할 사항과 저렴하게 구매하는 방법을 10가지로 정리했어요.",
+   "이 금액은 계산 방법을 보여주는 가상의 예시예요."
+  ],
+  "notes": "링크·고지 없음. 반려견·구매 경험 없이 10가지 체크리스트를 균일한 문단으로 풀어낸 LLM식 정보글(일 3건 발행)이라 slop."
+ },
+ {
+  "id": "1-03_sendoh0326_224472125865",
+  "sponsored": true,
+  "sponsored_type": "campaign",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "low",
+  "evidence": [
+   "로얄테일즈는 2016년부터 한국 본사에서 직접 설계해 온 프리미엄 펫 모빌리티 브랜드인데요.",
+   "6. 로얄테일즈 아리아 자주 묻는 질문 Q&A",
+   "https://smartstore.naver.com/selectedpets/products/13807966072"
+  ],
+  "notes": "명시 고지는 없으나 브랜드 연혁·사양 카피, 스펙표, FAQ 템플릿, 판매 스토어 링크 등 브랜드 제공 원고 정황으로 campaign(근거 약함). 11살 말티즈 구름이·카페 첫 탑승 등 실제 맥락은 있어 slop은 아니나 개봉기 수준이라 품질 후기로는 부족."
+ },
+ {
+  "id": "1-04_lyuiopiiy_224458584216",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "low",
+  "evidence": [
+   "맹구는 건강이 좋지 않아 오래 걸으면 힘들 수 있지만, 꼬들이는 산책을 짧게 끝내면 에너지가 충분히 풀리지 않거든요.",
+   "디자인이나 가격만 보고 선택하면 정작 사용하면서 불편할 수 있다고 해요."
+  ],
+  "notes": "링크·고지 없음. 두 반려견 산책 맥락은 있으나 사용 중인 제품·구체 경험 없이 일반 선택 기준을 나열한 글이고 하루 5건 이상 발행 블로그라 slop으로 판단(경계선)."
+ }
+]

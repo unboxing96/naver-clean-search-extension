@@ -1,0 +1,103 @@
+[
+ {
+  "id": "0-01_xez77_224469567706",
+  "keyword": "제습기 추천",
+  "reason": "same_author",
+  "seenIn": [
+   "corpus_fresh9"
+  ]
+ },
+ {
+  "id": "0-02_beauty_best_item_224468357698",
+  "keyword": "제습기 추천",
+  "reason": "same_author",
+  "seenIn": [
+   "corpus_fresh4",
+   "corpus_fresh5",
+   "corpus_fresh6"
+  ]
+ },
+ {
+  "id": "0-07_vicky-shopping_224469322285",
+  "keyword": "제습기 추천",
+  "reason": "same_author",
+  "seenIn": [
+   "corpus_fresh8",
+   "corpus_hold1"
+  ]
+ },
+ {
+  "id": "0-08_cocounni__224465010649",
+  "keyword": "제습기 추천",
+  "reason": "same_author",
+  "seenIn": [
+   "corpus_fresh10",
+   "corpus_fresh5",
+   "corpus_hold1"
+  ]
+ },
+ {
+  "id": "0-11_jazzlubu_224400972844",
+  "keyword": "제습기 추천",
+  "reason": "same_author",
+  "seenIn": [
+   "corpus_fresh"
+  ]
+ },
+ {
+  "id": "1-02_al23story_224472965784",
+  "keyword": "남자 지갑 추천",
+  "reason": "same_author",
+  "seenIn": [
+   "corpus_fresh7"
+  ]
+ },
+ {
+  "id": "2-01_rtg8303_224469512314",
+  "keyword": "대구 맛집",
+  "reason": "same_author",
+  "seenIn": [
+   "corpus_hold1"
+  ]
+ },
+ {
+  "id": "2-07_rtg8303_224467093512",
+  "keyword": "대구 맛집",
+  "reason": "same_author",
+  "seenIn": [
+   "corpus_hold1"
+  ]
+ },
+ {
+  "id": "3-05_l_b_v_224468285069",
+  "keyword": "교토 여행",
+  "reason": "same_author",
+  "seenIn": [
+   "corpus_fresh4"
+  ]
+ },
+ {
+  "id": "3-08_easy_zero_224470305353",
+  "keyword": "교토 여행",
+  "reason": "same_author",
+  "seenIn": [
+   "corpus_fresh10"
+  ]
+ },
+ {
+  "id": "5-09_sunsun_i_224464853273",
+  "keyword": "리프팅 시술 후기",
+  "reason": "same_author",
+  "seenIn": [
+   "corpus_fresh9"
+  ]
+ },
+ {
+  "id": "6-05_hihi0806__224468765638",
+  "keyword": "자동차 보험 갱신",
+  "reason": "same_author",
+  "seenIn": [
+   "corpus_fresh11"
+  ]
+ }
+]

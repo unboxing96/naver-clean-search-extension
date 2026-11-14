@@ -1,0 +1,226 @@
+[
+ {
+  "id": "4-01_zxc4541124_224465724152",
+  "sponsored": true,
+  "sponsored_type": "self_promo",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "광주광역시코딩학원을 알아보시는 분들께 코딩 입문을 설명할 때 저희가 강조하는 것도 바로 이 생각의 순서입니다.",
+   "https://gwangju.sbsart.com/class/certification/?utm_source=scn&utm_medium=viral_monthly&utm_campaign=aix_gwangju",
+   "등록번호 광주동부 제4774호 학원명칭 에스비에스(SBS)아카데미컴퓨터아트학원"
+  ],
+  "notes": "SBS아카데미 광주점이 자기 학원을 홍보하는 글(학원 등록번호·전화·카톡 링크)이라 self_promo. '광주광역시코딩학원' 키워드를 문단마다 반복 삽입한 일반 입문 설명이라 slop."
+ },
+ {
+  "id": "4-02_nikyzzang_224468070335",
+  "sponsored": true,
+  "sponsored_type": "self_promo",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "서초·반포·방배 대표 로봇 코딩 전문 ROBO STEAM ACADEMY 방배센터(브릭앤멘사영재학원) 고원장입니다.",
+   "오늘은 어릴 때부터 로봇 코딩을 접했을 때 우리 아이들에게 일어나는 긍정적인 변화 5가지를 나누고자 합니다.",
+   "#서초코딩학원 #방배코딩학원 #반포코딩학원"
+  ],
+  "notes": "학원 원장의 자기 학원 홍보글로 self_promo. 구체 수업 사례 없이 '좋은 이유 5가지' 일반론과 해시태그 도배로 구성돼 slop."
+ },
+ {
+  "id": "4-03_overcome6_224467530042",
+  "sponsored": true,
+  "sponsored_type": "campaign",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "http://koreaisacademy.co.kr/2025/landing/codingescape.asp?utm_source=naver&utm_medium=viral_monthly&utm_campaign=ai_main",
+   "제가 고른 코리아AI아카데미에는 코린이 탈출이라는 입문 정규과정이 있었고",
+   "코리아AI아카데미 전국7개 지점 koreaisacademy.co.kr #코딩학원"
+  ],
+  "notes": "고지 없이 viral_monthly 캠페인 추적 링크로 특정 학원 과정에 유도하는 바이럴 원고라 campaign. 17개 카테고리 다작 블로그에 '재고 담당 34세 문과' 페르소나의 정형 후기 서사라 실경험으로 보기 어려워 slop."
+ },
+ {
+  "id": "4-04_taleteller_0715_224469188529",
+  "sponsored": true,
+  "sponsored_type": "self_promo",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "부산기초코딩학원에서 학부모 상담을 하다 보면 이야기가 결국 여기로 모입니다.",
+   "이 두 가지만 들고 부산기초코딩학원 무료 상담에서 아이 이야기부터 나눠 보셔도 됩니다.",
+   "[ 전화 상담 신청 ] 051 - 914 - 5904"
+  ],
+  "notes": "학원 지점이 상담 신청 폼·전화로 유도하는 자기 홍보글이라 self_promo. 언어 비교 설명은 무난하나 지역 키워드 반복과 상담 유도 중심의 마케팅 원고라 slop."
+ },
+ {
+  "id": "4-05_gashwoon_224470739283",
+  "sponsored": true,
+  "sponsored_type": "campaign",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "http://koreaisacademy.co.kr/2025/landing/codingescape.asp?utm_source=naver&utm_medium=viral_monthly&utm_campaign=ai_main",
+   "저는 스물아홉, 인쇄물 편집 일을 하다가 웹 쪽으로 옮기고 싶었던 비전공자였는데요.",
+   "코리아AI아카데미 전국7개 지점 koreaisacademy.co.kr"
+  ],
+  "notes": "4-03과 동일한 viral_monthly 캠페인 링크·말미 학원 카드 구조의 바이럴 원고라 campaign. 번호 섹션·Q&A·비교표 템플릿에 페르소나 후기 서사를 얹은 양산형이라 slop."
+ },
+ {
+  "id": "4-06_youonlyliveonce365_224465632852",
+  "sponsored": true,
+  "sponsored_type": "self_promo",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "SBS아카데미게임학원에는 유니티로 게임을 직접 만드는 게임 프로그래밍 과정이 있어요.",
+   "▶ 게임 프로그래밍 과정 ▶ 수강생 프로그래밍 작품 ▶ 카카오톡 상담 ▶ 전화: 031-811-8078",
+   "SBS아카데미게임학원 / 경기도고양교육지원청 제 5961호"
+  ],
+  "notes": "SBS아카데미게임학원 과정·상담 링크와 학원 등록번호를 붙인 학원 홍보글이라 self_promo. 짧은 일반 팁에 '김포코딩학원' 키워드를 반복한 SEO 원고라 slop."
+ },
+ {
+  "id": "4-07_hands_on_coding_224459165559",
+  "sponsored": true,
+  "sponsored_type": "self_promo",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "안녕하세요, 핸즈온 Ai&코딩교육센터입니다. 오늘은 플레이웰(PLAYWELL) 용인죽전센터 소개를 하려고 해요",
+   "그 결과, 플레이웰과 함께한 아이들이 경기과학고, 외대부고, 북일고 같은 국내 최우수 자사고는 물론",
+   "플레이웰 용인죽전센터에서 시작해 보세요!"
+  ],
+  "notes": "교육센터가 플레이웰 용인죽전센터의 커리큘럼·진학 실적을 소개하는 브로슈어형 자기 홍보글로 self_promo(운영 주체 동일로 추정). 단계별 교구 등 구체 정보는 있으나 일방적 광고라 품질 정보로 보기 어려움."
+ },
+ {
+  "id": "4-08_starlab_gwangjin_224464910244",
+  "sponsored": true,
+  "sponsored_type": "self_promo",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "medium",
+  "evidence": [
+   "안녕하세요 광진구 구의동 스타랩 코딩학원입니다.",
+   "1~2학년: 레고 에듀케이션 스파이크 에센셜. ... 3학년부터: 스파이크 프라임.",
+   "2학년까지는 나이별로 반을 나누지만, 3학년부터는 수준별로 반을 나눕니다."
+  ],
+  "notes": "학원 자체 블로그의 커리큘럼 안내라 self_promo. 키워드 도배 없이 학년별 교구·수업 방식·반 편성을 구체적으로 설명해 해당 학원을 알아보는 학부모에게 실질 정보가 있음."
+ },
+ {
+  "id": "4-09_newsnaeil_224464094166",
+  "sponsored": true,
+  "sponsored_type": "campaign",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "LG연구원 출신으로 경북대 컴퓨터공학과를 나온 원장님이 수업을 하는 대구 수성구 중고등 코딩학원으로 인지도가 높은 코딩시티컴퓨터학원에서 추천하는",
+   "2026 동부교육지원청영재교육원 창의적산출물 발표회를 개최할 예정이라고 합니다.",
+   "코딩시티컴퓨터학원 대구광역시 수성구 청수로 154 3층"
+  ],
+  "notes": "고지는 없으나 제3자 뉴스형 블로그(일 2건, 11개 카테고리)가 영재교육원 소식에 특정 학원 홍보와 지도를 엮은 기사형 광고 원고라 campaign(추정). 장황한 일반론으로 slop."
+ },
+ {
+  "id": "4-10_bobna1028_224470562028",
+  "sponsored": true,
+  "sponsored_type": "campaign",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "체계적인 가이드와 실제 수강생들의 높은 만족도가 돋보였던 코리아AI아카데미를 알게 되었습니다.",
+   "수강현황 파악, 출결관리, 강의 변동 시 사전 공지를 통해 실시간으로 확인이 가능해서",
+   "확실한 시스템과 실무 중심의 코딩학원을 찾고 계신 분들에게 제 후기가 도움이 되길 바라며 자신 있게 추천드립니다."
+  ],
+  "notes": "고지는 없으나 학원 공식 링크와 홍보 카피(어플 수강관리·듀얼 모니터 등)로 채운 후기형 원고라 campaign. 취득 자격증명·수업 구체 내용이 전혀 없는 일반적 칭찬 나열이라 slop."
+ },
+ {
+  "id": "4-11_sunnycoding_224464004965",
+  "sponsored": true,
+  "sponsored_type": "self_promo",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "은평구 코딩학원 써니코딩에서 상담할 때 가장 먼저 드리는 말씀입니다.",
+   "수업은 원장이 직접 1:1로 합니다.",
+   "은평구코딩학원 써니코딩 방문 상담 예약"
+  ],
+  "notes": "학원 원장의 자기 학원 홍보(톡톡·상담 예약)라 self_promo. 원장 본인 화법과 아두이노 작품 예 등 자체 내용이라 양산형은 아니나 세특 정보는 얕고 상담 유도 중심이라 품질 정보로는 부족."
+ },
+ {
+  "id": "4-12_steamplus_suwon_224459344302",
+  "sponsored": true,
+  "sponsored_type": "self_promo",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "현재 호매실 캠퍼스와 광교 캠퍼스에서 신규 학생을 모집하고 있으며",
+   "🎁 무료 체험수업 안내｜직접 경험해 보고 결정하세요!",
+   "메카코딩학원 광교캠퍼스 ... ☎ 031-895-5774"
+  ],
+  "notes": "학원이 직접 올린 신규 원생 모집 광고라 self_promo. 정형 체크리스트·이모지 구성의 홍보문으로 정보 가치는 낮으나 키워드 SEO 양산글이라기보다 단순 모집 공지라 slop은 아님(경계)."
+ },
+ {
+  "id": "5-01_mijiway_224469386417",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "https://3ha.in/r/878025",
+   "📌 할인쿠폰: TRIPCAR12 할인쿠폰은 위 링크로 클릭했을때만 적용 되는 전용 할인 쿠폰입니다",
+   "롯데 렌터카 골드회원이라 아반떼 가격으로 G70으로 업그레이드까지 받았습니다."
+  ],
+  "notes": "3ha.in 제휴 링크와 전용 할인코드 퍼널로 affiliate. 보험 포함 총액 비교표, 셔틀 간격, 완전자차 촬영 불필요 안내 등 실이용 디테일이 있어 slop 아님."
+ },
+ {
+  "id": "5-02_specialsso-_224464072942",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "medium",
+  "evidence": [
+   "내돈내산 인증 방문 제주공항렌트카 ... 2026.10.영수증",
+   "2023년식 싼타페 하이브리드(7인승) 360,000원 예약하면서 선결제 108,000원을 한 후 나머지 252,000원은 현장에서 결제",
+   "저희도 못 채우고 와서 추가결제 했어요ㅎㅎ"
+  ],
+  "notes": "영수증 인증 내돈내산, 링크는 업체 공식 홈페이지·카톡 채널로 제휴 아님. 칭찬 일변도이나 비용·셔틀 위치·인수 절차·주유비 등 실이용 정보가 구체적."
+ },
+ {
+  "id": "5-03_thgus7424_224463393347",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "사람들이 너무 덥다덥다 외치고 에어컨 안트나 이런말도 했는데 에어컨을 틀어줄법도한데 안틀어주심..",
+   "로그인렌터카와 같이 운영해서 대기실이 대혼돈 그 자체.",
+   "저는 다음에 온다면 고민이 될 것 같아요.."
+  ],
+  "notes": "링크·고지 없음. 만원 셔틀·대기실 혼잡 등 단점을 솔직히 적은 실이용 후기라 유용."
+ },
+ {
+  "id": "5-04_kub1231_224471489136",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "2박 3일 동안 카니발 하이브리드 9인승을 완전면책 보험 포함 203,510원에 이용했고",
+   "셔틀버스가 크지 않다 보니 대기하던 몇 팀은 탑승하지 못하고 다음 버스를 기다려야 했습니다.",
+   "우선 차량 옵션이 거의 없는 깡통 사양이었습니다."
+  ],
+  "notes": "공식 홈페이지 직접 예약, 링크·고지 없음. 가격·셔틀 정보·조기 인수 문제·깡통 옵션 단점·주유량까지 담은 구체적 실이용 후기."
+ }
+]

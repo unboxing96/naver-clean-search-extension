@@ -1,0 +1,226 @@
+[
+ {
+  "id": "2-09_bbyool89_224464357707",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "medium",
+  "evidence": [
+   "주문한 디저트가 나왔어요 맛있겠다",
+   "아메리카노 5,500원 MARU 6,000원 에그타르트 5,300원",
+   "카페에서 만난 귀여운 댕댕이 임보 훈련중이라던데"
+  ],
+  "notes": "고지·배너·링크 없음. '여행 인플루언서' 자칭이라 초대 방문 가능성은 있으나 근거 없음. 메뉴 가격·주차·본관/별관 구조·임보견 등 직접 방문 디테일이 있어 slop 아님."
+ },
+ {
+  "id": "2-10_nanadam__224465511318",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "친구랑 맛있게 점심을 먹고 바다가 보이는 카페를 찾아보다가",
+   "위에 올려진 한라봉은 진짜 과일이라 직접 까먹을 수도 있었어요",
+   "이날은 바람이 많이 불어 야외 좌석을 이용하지 못한 점은 아쉬웠지만"
+  ],
+  "notes": "링크·고지 없음. 우연한 방문 계기, 주문 메뉴, 바람 때문에 야외석 못 쓴 아쉬움 등 실방문 후기."
+ },
+ {
+  "id": "2-11_parangusl__224460371762",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "medium",
+  "evidence": [
+   "추적추적 비 오는 날 찾아갔던",
+   "오픈하자마자 발 들이니 한가해서 좋았어요",
+   "목요일은 정기 휴일이에요"
+  ],
+  "notes": "자기 블로그 링크만 있고 고지 없음. 다작 블로그(일 3.5건)이고 키워드 반복이 있으나 비 오는 날 방문·고양이·영업정보 등 실방문 서술이 있어 slop 아님."
+ },
+ {
+  "id": "2-12_kst0712_224462843376",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "low",
+  "evidence": [
+   "1. 제주당 첫인상과 탁 트인 웅장한 공간",
+   "물멍 힐링 spot: 연못 주변 좌석에 앉아 졸졸 흐르는 물소리를 들으며",
+   "점심을 먹고 바로 갔기 때문에 우린 음료만 주문했습니다"
+  ],
+  "notes": "대가 근거 없음. 방문 흔적(주차장 만차, 음료만 주문)은 한두 줄뿐이고 본문 대부분이 번호 목차·콜론 항목·일반론 미사여구로 된 LLM식 소개문이라 slop으로 봄(경계)."
+ },
+ {
+  "id": "3-01_jitothewon_224462249772",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "medium",
+  "evidence": [
+   "저희가 예약했을 당시에는 평일 기준 2박에 약 36만 5천 원이었어요.",
+   "다만 주방 역시 개방형이라 더위와 모기, 개미가 조금 불편했는데요.",
+   "댓글 남겨주시면 예약 링크를 보내드릴게요!"
+  ],
+  "notes": "제휴 링크는 없음(댓글로 링크 제공 유도는 제휴 의심 정황). 정형화된 목차 구조지만 5인 서른 살 여행, 가격, 개방형 주방 더위·벌레 단점 등 구체적 실숙박 후기."
+ },
+ {
+  "id": "3-02_love2011115_224473418968",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "실제 최종 결제 금액은 205,469원이었어요",
+   "예약 과정에서 상품을 제대로 확인하지 못해 조식이 포함되지 않은 약 20만 원 상품으로 결제했더라고요",
+   "이틀 동안 사용했음에도 필터 색상에 큰 변화 없이"
+  ],
+  "notes": "링크·고지 없음. 신혼여행 2박 실숙박, 실제 결제액, 예약 실수, 샤워필터 확인, 자물쇠 형태 잠금 등 구체적 디테일."
+ },
+ {
+  "id": "3-03_fogsubin_224472570115",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "3박 이용요금: 약 440,000원",
+   "샤워부스같이 막힌 구조가 아니고 한쪽에 유리 파티션만 있기 때문에 물이 사방팔방 튀어요",
+   "#내돈내산"
+  ],
+  "notes": "내돈내산 표기, 링크 없음. 3박 요금, 샤워 물튐 단점, 필터 상태, 유료 미니바 등 실숙박 디테일이 구체적."
+ },
+ {
+  "id": "3-04_aart4170_224464731078",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "medium",
+  "evidence": [
+   "브라이덜휘수원 이벤트때 제휴 여행사로 투어민 계약해서 발리신혼여행패키지로 다녀오니",
+   "뭔가 먼지 많은 방 느낌이긴했는데",
+   "ATV타면서 다치는 바람에 트라이브발리꾸따비치 호텔 레스토랑에서 대부분 밥을 먹었어요"
+  ],
+  "notes": "여행사 패키지 구매 후기로 '출처: 투어민 홈페이지' 사진을 쓰지만 제공·제휴 근거는 없음. 탁한 냄새·먼지·뷰 없음 등 단점과 조식·레스토랑 실이용이 구체적."
+ },
+ {
+  "id": "3-05_hsmom25_224470566894",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "medium",
+  "evidence": [
+   "https://3ha.in/r/871535",
+   "4월이라 성수기가 아닌 가격으로 1박에 10만원 초반대로 결제했어요",
+   "하루에 2번씩 룸 메이크업 해주고, 저녁엔 벌레 퇴치약도 뿌려주고 가심."
+  ],
+  "notes": "3ha.in 경유 아고다 제휴 링크 1개로 affiliate(내돈내산 표기). 15박 일정 중 3박 실숙박, 301호, 요가 요일, 애프터눈티 등 실경험이 구체적."
+ },
+ {
+  "id": "3-06_bulnaby404_224469385086",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "🔥발리지킴이가 짚어드리는 목차",
+   "📢지킴이의 자주 묻는 질의응답 코너 📢",
+   "권역 및 핵심 지역 지역 분위기 및 해변 특징 잘 맞는 여행자 및 주요 활동 공항 편도 시간 및 거점 팁"
+  ],
+  "notes": "제휴 링크·고지 없음. 특정 숙소 숙박 경험 없이 지역 비교표·목차·FAQ 템플릿으로 구성된 일반 정보 원고(시리즈형 SEO 글)라 slop."
+ },
+ {
+  "id": "3-07_hineul73_224470936351",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "마이리얼트립 147,799원 https://3ha.in/r/883861",
+   "아고다 139,713원 https://3ha.in/r/883852",
+   "우붓을 구경하는 시간과 리조트에서 쉬는 시간을 함께 챙기고 싶은 여행에 잘 맞아 보입니다."
+  ],
+  "notes": "3ha.in 제휴 링크(마이리얼트립·아고다)를 3번 반복한 가격비교 예약 퍼널. 숙박 경험 서술 없이 '~해 보입니다'식 추정과 공식 면적표·추천 동선으로 채운 글이라 slop."
+ },
+ {
+  "id": "3-08_elwmsl369_224467285495",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "웰컴드링크와 파베초콜릿을 준비해줬는데 빨리 드세요^^ 안그럼 쥐가 가져가요",
+   "솔직히 음식맛은 5점만점에 3.5점이지만",
+   "이 미친개구리 3-4마리가 너무 시끄러워서 바로 못 잤어요"
+  ],
+  "notes": "에어비앤비 일반 숙소 링크만 있고 고지 없음. 위치·벌레·개구리 소음·음식 평점 등 솔직한 단점까지 담은 실숙박 신혼여행 후기."
+ },
+ {
+  "id": "3-09_mooongbin__224466405652",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "medium",
+  "evidence": [
+   "리조트 자체가 너무 커서 어딜 가더라도 버기카 같은거 타야만 한다는게 살짝쿵 불편했다",
+   "진짜 한번만 씻고 나와도 금새 더러워져서 바로 필터 갈고",
+   "위생은 그리 좋아보이진 않았따"
+  ],
+  "notes": "링크·고지 없음. 신혼여행 일기형 글로 숙소 정보 밀도는 낮지만 림바 바이 아야나 숙박 불편점·수질·주변 식당 혹평 등 실경험이라 slop 아님."
+ },
+ {
+  "id": "3-10_travel_haji_224465519000",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "https://3ha.in/r/847963",
+   "▼▼▼ 꾸따 가성비 숙소 아리아두타 예약 바로가기",
+   "드라이기는 바람이 상당히 약했어요 ! 버튼을 계속 누르고 있어야 작동이 돼서"
+  ],
+  "notes": "3ha.in 아고다 제휴 링크와 '가격 확인/예약 바로가기' 유도로 affiliate. 1층 객실 배정, 약한 드라이기, 필터 오염 등 3박 실숙박 디테일과 단점이 있어 slop 아님."
+ },
+ {
+  "id": "3-11_whgusdn1588_224469533638",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "medium",
+  "evidence": [
+   "https://3ha.in/r/878887",
+   "2명해서 2,057,000루피아였어요",
+   "다만 이게 식사 한끼량이 좀 적은 느낌이 없지 않아 있어서"
+  ],
+  "notes": "내돈내산 표기지만 3ha.in 경유 여기어때 제휴 예약 링크가 있어 affiliate. 얼리체크인, 마사지 가격, 특전 식사 양 아쉬움 등 실숙박 서술이 있어 slop 아님."
+ },
+ {
+  "id": "3-12_ji0645_224469613000",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "https://3ha.in/r/879291",
+   "평일 주말 여기어때 157,000원 157,000원 아고다 145,000원 147,000원",
+   "다만 개인적으로 조식은 그냥 쏘쏘했어요."
+  ],
+  "notes": "3ha.in 제휴 링크 4개와 OTA 가격비교표로 affiliate. 플로팅 조식·조식 향신료 등 숙박 흔적은 있으나 짧고 '실제 투숙객 평점' 인용 등 예약 유도 비중이 커 유용 후기로는 부족(slop 경계)."
+ }
+]

@@ -7,6 +7,10 @@
  * 를 1급 지표로 보고한다.
  *
  * 사용: node e2e/product_eval.js [--dirs a,b,c] [--high] [--detail] [--collapse 70] [--badge 45]
+ *        [--scorer hand|v2] [--campaign on|off]
+ *   --scorer  : hand(손 가중치) | v2(학습형 도전자, src/scoring.js의 <v2-model>). 기본은 확장 기본값(judgeModel)
+ *   --campaign: 페이지 단위 캠페인 의심 배지(키워드 묶음 = 검색 결과 한 페이지). 기본은 확장 기본값(campaignBadge)
+ *   기본 코퍼스 목록은 test/lib/corpora.js(OPEN). 봉인 홀드아웃은 지정해도 거부한다.
  *   --high    : 라벨 신뢰도 high만 집계
  *   --detail  : 오류 사례 목록 출력(숨김된 클린 · 무표시 문제글 · 배지만 된 문제글)
  *   --json F  : 행 단위 결과를 JSON으로 저장(분석용)
@@ -28,8 +32,9 @@ const arg = (name, def) => {
 const DIRS = (arg('--dirs', '') || '')
   .split(',')
   .filter(Boolean);
-const ALL_DIRS = ['corpus', 'corpus_val', 'corpus_final', 'corpus_fresh', 'corpus_fresh2', 'corpus_fresh3', 'corpus_fresh4', 'corpus_fresh5'];
-const dirs = DIRS.length ? DIRS : ALL_DIRS;
+const CORPORA = require('../lib/corpora');
+const ALL_DIRS = CORPORA.OPEN;
+const dirs = CORPORA.assertNotSealed(DIRS.length ? DIRS : ALL_DIRS);
 const highOnly = argv.includes('--high');
 const detail = argv.includes('--detail');
 const S = NCS.DEFAULT_SETTINGS;
@@ -38,6 +43,9 @@ const BADGE = Number(arg('--badge', S.slopBadgeThreshold));
 const jsonOut = arg('--json', null);
 // 제휴 링크 글 처리(quality | hide) — 기본은 확장 기본값
 const AFF_MODE = arg('--aff', S.affiliateMode);
+const SCORER = arg('--scorer', S.judgeModel || 'hand');
+const CAMPAIGN = arg('--campaign', S.campaignBadge === false ? 'off' : 'on') !== 'off';
+if (SCORER === 'v2' && !NCS.V2_MODEL) throw new Error('V2 모델 없음 — node e2e/train_v2.js 먼저 실행');
 
 // ---- 파싱 캐시 (parse.js가 바뀌면 자동 무효화) ----
 const SRC_DIR = process.env.NCS_SRC ? path.resolve(process.env.NCS_SRC) : path.join(ROOT, '..', 'src');
@@ -85,7 +93,7 @@ function parsed(dir, id) {
 }
 
 function judge(row, post) {
-  const sp = NCS.detectSponsored({ text: post.spText || post.text, imgSrcs: post.imgSrcs, linkHrefs: post.linkHrefs });
+  const sp = NCS.detectSponsored({ text: post.spText || post.text, imgSrcs: post.imgSrcs, linkHrefs: post.linkHrefs, blog: post.blog });
   const sl = NCS.scoreSlop({
     text: process.env.NCS_EXP_BODY ? post.bodyText || post.text : post.text,
     bodyText: post.bodyText,
@@ -96,9 +104,12 @@ function judge(row, post) {
     linkHrefs: post.linkHrefs,
     rss: row.rss,
   });
-  const d = NCS.decide(sp, sl, { collapse: COLLAPSE, badge: BADGE, affiliateMode: AFF_MODE });
-  return { sp, sl, outcome: d.state, kind: d.kind };
+  const m = NCS.V2_MODEL;
+  const v2 = m ? { score: NCS.scoreV2(NCS.v2Features(post, row.rss, sp, sl), m), mv: m.version } : null;
+  const bi = NCS.blogIdentity(post.blog);
+  return { sp, sl, v2, ct: NCS.campaignTargets(post.linkHrefs), bi: bi.entity || bi.phone ? bi : null };
 }
+const decideOpts = { collapse: COLLAPSE, badge: BADGE, affiliateMode: AFF_MODE, judgeModel: SCORER, campaignBadge: CAMPAIGN };
 
 // aff: 판매 수수료 링크만 있고(제품 제공 아님) 내용은 저품질이 아닌 글 — v9부터 '숨기지 않음'이 정답
 //      (affiliateMode=hide로 평가하면 예전처럼 협찬과 같이 취급)
@@ -127,7 +138,24 @@ for (const dir of dirs) {
     if (highOnly && l.confidence !== 'high') continue;
     const post = parsed(dir, r.id);
     const j = judge(r, post);
-    rows.push({ dir, id: r.id, keyword: r.keyword, title: post.title, label: l, cls: cls(l), ...j });
+    rows.push({ dir, id: r.id, blogId: r.blogId, keyword: r.keyword, title: post.title, label: l, cls: cls(l), ...j });
+  }
+}
+// 페이지 단위 캠페인 표시: 키워드 묶음(코퍼스×검색어) = 검색 결과 한 페이지
+const pages = new Map();
+for (const r of rows) {
+  const k = r.dir + '|' + r.keyword;
+  if (!pages.has(k)) pages.set(k, []);
+  pages.get(k).push(r);
+}
+for (const g of pages.values()) {
+  const marks = NCS.campaignMarks(g.map((r) => ({ key: r.id, blogId: r.blogId, ct: r.ct })));
+  for (const r of g) {
+    r.mark = marks[r.id] || null;
+    const d = NCS.decideVerdict({ sp: r.sp, sl: r.sl, v2: r.v2, bi: r.bi }, decideOpts, r.mark);
+    r.outcome = d.state;
+    r.kind = d.kind;
+    r.score = d.score;
   }
 }
 if (cacheDirty) {
@@ -185,7 +213,11 @@ function printSummary(title, rs) {
   return s;
 }
 
-console.log(`# 제품 동작 평가 (접기 ${COLLAPSE} / 배지 ${BADGE}${highOnly ? ' / 신뢰도 high만' : ''})`);
+const M2 = NCS.V2_MODEL;
+console.log(
+  `# 제품 동작 평가 (점수기 ${SCORER}${SCORER === 'v2' ? ` 숨김 ${M2.thresholds.hide}/제휴 ${M2.thresholds.aff}/배지 ${M2.thresholds.badge}` : ` 접기 ${COLLAPSE} / 배지 ${BADGE}`}` +
+    ` · 캠페인 배지 ${CAMPAIGN ? 'on' : 'off'}${highOnly ? ' / 신뢰도 high만' : ''})`
+);
 const total = printSummary('전체', rows);
 if (!argv.includes('--brief')) {
   for (const d of dirs) {
@@ -199,7 +231,7 @@ if (!argv.includes('--brief')) {
 
 if (detail) {
   const fmt = (r) =>
-    `  - [${r.dir}/${r.id}] ${r.sl.score}점${r.sp.sponsored ? ' 협찬(' + (r.sp.matches[0] || '') + ')' : ''} | ${r.cls}(${r.label.confidence}) | ${(r.title || '').slice(0, 50)}\n` +
+    `  - [${r.dir}/${r.id}] ${r.sl.score}점${r.v2 ? '(v2 ' + r.v2.score + ')' : ''}${r.mark ? ' 캠페인(' + r.mark.targets[0] + ')' : ''}${r.sp.sponsored ? ' 협찬(' + (r.sp.matches[0] || '') + ')' : ''} | ${r.cls}(${r.label.confidence}) | ${(r.title || '').slice(0, 50)}\n` +
     `    신호: ${r.sl.signals.filter((s) => s.pts !== 0 || s.id === 'experience_damp').map((s) => s.id + ':' + s.pts + (s.detail ? '(' + s.detail + ')' : '')).join(' ')}\n` +
     (r.label.notes ? `    노트: ${String(r.label.notes).slice(0, 160)}\n` : '');
   const sect = (name, list) => {
@@ -230,6 +262,9 @@ if (jsonOut) {
         conf: r.label.confidence,
         outcome: r.outcome,
         score: r.sl.score,
+        v2: r.v2 ? r.v2.score : null,
+        campaign: r.mark,
+        kind: r.kind,
         sponsored: r.sp.sponsored,
         spMatches: r.sp.matches,
         spKind: r.sp.kind,

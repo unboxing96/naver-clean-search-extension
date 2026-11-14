@@ -1,0 +1,226 @@
+[
+ {
+  "id": "4-01_junmega_224467051110",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "low",
+  "evidence": [
+   "사진출처: 에이스 공홈",
+   "· FTF 공법 (쏠림 방지): 2개의 스프링이 한 조가 되어 마주 보게 조립하는 에이스침대만의 특수 공법입니다.",
+   "가까운 매장에 방문하여 직접 그 견고함을 느껴보시길 바라요."
+  ],
+  "notes": "고지·링크·배너 없음. 매장 방문 언급은 있으나 동생이 누워본 소감 한두 줄 외엔 공식몰 사진과 제조사 기술 설명 나열(일 4건 이상 발행)이라 slop. 브랜드 원고 의심은 있으나 근거 부족."
+ },
+ {
+  "id": "4-02_jwlove0501_224466097599",
+  "sponsored": true,
+  "sponsored_type": "disclosure",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "소정의 원고료를 제공받아 작성하였습니다",
+   "더슬립에서는 침실 크기와 원하는 디자인에 맞춰 프레임을 100%맞춤제작할 수 있다고 해서 관심이 갔어요.",
+   "특정 브랜드부터 정해 두지는 않았고요."
+  ],
+  "notes": "첫 줄 원고료 고지로 disclosure. 매장 방문기 형식이지만 구매한 브랜드·모델·가격이 하나도 없고 '할인행사·100%맞춤제작' 등 키워드를 반복하는 매장 홍보 원고라 slop."
+ },
+ {
+  "id": "4-03_kikisa05_224471248760",
+  "sponsored": true,
+  "sponsored_type": "banner",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "revu.net/campaign/img.php",
+   "2주 이상의 충분한 기간 동안 매일 밤 사용해 보며",
+   "항공기나 슈퍼카 엔진에 쓰이는 티타늄 소재의 독립 포켓 스프링이"
+  ],
+  "notes": "extImgs에 레뷰 캠페인 배너가 있어 banner. 무압축 배송·냄새·누운 자세 등 실사용 서술은 있으나 제조사 카피 비중이 크고 60일/30일 체험 표기가 엇갈리며 단점이 없어 품질 후기로는 부족."
+ },
+ {
+  "id": "4-04_uniblue1_224458871778",
+  "sponsored": true,
+  "sponsored_type": "disclosure",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "[제품제공] 매일 밤 호텔로 퇴근하는 방법",
+   "utm_medium=sponsored&utm_campaign=blog_nconnect_posting_sleeper_matt_signature_prestige&utm_content=nconnect_seeding",
+   "저희 딸이 제 침대로 올라와 자는 날도 많은데"
+  ],
+  "notes": "[제품제공] 표기와 sponsored/seeding 추적 링크로 disclosure. 허리 통증·딸과 함께 수면 등 사용 맥락은 있으나 브랜드 스펙·매장 안내 카피가 대부분이고 단점 없어 품질 후기로는 부족."
+ },
+ {
+  "id": "4-05_mars_sleep_224463620023",
+  "sponsored": true,
+  "sponsored_type": "self_promo",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "안녕하세요, 마스베드입니다.",
+   "마스베드는 제품에 대해 🏆20년 품질보증을 제공하고 있습니다.",
+   "비교할수록, 마스베드!"
+  ],
+  "notes": "매트리스 브랜드 마스베드가 직접 운영하는 블로그의 자사 홍보글이라 self_promo. 템퍼 비교를 내세운 일반론과 체크리스트로 구성된 마케팅 원고라 slop."
+ },
+ {
+  "id": "4-06_ramom7_224467362401",
+  "sponsored": true,
+  "sponsored_type": "disclosure",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "본 포스팅은 해당 업체로부터 제품을 무상으로 지원받아 솔직하게 작성하였습니다.",
+   "기존에 사용하던 제품은 가장자리 쪽에 아이 발이 끼는 일이 종종 있어 불편했어요.",
+   "SS 사이즈는 359,000원으로 만나볼 수 있어요."
+  ],
+  "notes": "첫 줄 제품 무상지원 고지로 disclosure. 아이 수면 습관 등 맥락은 있으나 '고르는 법' 틀에 제조사 설명·행사 안내를 얹은 원고(일 6건 발행)로 실사용 디테일이 얕아 품질 후기로는 부족."
+ },
+ {
+  "id": "4-07_kind_influencer_224472158911",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "100일부터 돌이 된 지금까지 9개월 써본 솔직한 결론부터",
+   "저는 매트리스 방수커버(25,000) 포함해서 64만원 정도에 구매했어요",
+   "쇼룸에서도 그날의 인터넷 최저가와 동일한 가격으로 구매할 수 있었어요."
+  ],
+  "notes": "링크·고지 없는 내돈내산 후기. 9개월 사용, 구매가·사은품·쇼룸 구매 조건, 양면 사용법 등 구체적 1차 정보가 있어 유용."
+ },
+ {
+  "id": "4-08_sarah6612_224437426414",
+  "sponsored": true,
+  "sponsored_type": "campaign",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "utm_source=naver&utm_medium=sponsored&utm_campaign=blog_sleeper&utm_term=living_keyword",
+   "저는 근처 몇 군데 중 일산파주쇼룸이 편해서 이곳으로 다녀왔어요.",
+   "누적 판매량 100,000 + 전국 직영 쇼룸 전국 29 개"
+  ],
+  "notes": "고지 문구는 없으나 브랜드의 sponsored 캠페인 추적 링크와 쇼룸 확장·판매 실적 등 공급 카피로 campaign. 추천 3종 비교·쇼룸 체험 서사는 있으나 가격·사용 후기가 없어 품질 후기로는 부족(일 4.8건 발행)."
+ },
+ {
+  "id": "4-09_u_truth_224468125362",
+  "sponsored": true,
+  "sponsored_type": "campaign",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "low",
+  "evidence": [
+   "서울에서 유일하게 온누리상품권을 사용할 수 있는 씰리침대 매장이라고 안내받았는데요.",
+   "✔️700만 원 이상 구매 시 : 순금 증정",
+   "전시상품인 퍼포먼스 등급인 샹떼 2 매트리스를 구매하기로 결정했어요."
+  ],
+  "notes": "고지·링크는 없으나 단일 대리점(아현점)의 할인·사은품 혜택을 상세 홍보하는 매장 원고 구조라 campaign으로 추정(근거 약함). 구매 모델 언급은 있으나 가격·사용감이 없어 유용성은 낮음."
+ },
+ {
+  "id": "4-10_kma841_224412193801",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "하루의 3분의 1을 보내는 침대는 단순한 가구를 넘어",
+   "* 6개월 주기 위치 회전: 매트리스의 머리와 발 방향을 180도 회전시켜 주면",
+   "침대 구매 전 반드시 확인해야 할 체크리스트"
+  ],
+  "notes": "대가 근거 없음. 경험 없이 매트리스·프레임 종류와 관리법, 체크리스트를 나열한 LLM식 일반 가이드(일 3.6건 발행)라 slop."
+ },
+ {
+  "id": "4-11_foren00n_224468088872",
+  "sponsored": true,
+  "sponsored_type": "banner",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "revu.net/campaign/img.php",
+   "며칠간의 사용 후기: 아침에 일어날 때 가벼워진 몸 컨디션",
+   "100% 국내 제작에 항공기/슈퍼카 엔진 소재의 티타늄 스프링 10년 보증까지"
+  ],
+  "notes": "extImgs에 레뷰 캠페인 배너가 있어 banner. '며칠째' 사용이라면서 같은 제품 다른 체험단 글과 동일한 스펙 카피를 반복하고 자취생·신혼부부 키워드를 섞은 정형 원고라 slop."
+ },
+ {
+  "id": "4-12_sarahzz_224470362683",
+  "sponsored": true,
+  "sponsored_type": "banner",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "revu.net/campaign/img.php",
+   "항공기나 슈퍼카 엔진에 쓰이는 프리미엄 티타늄 소재의 독립 포켓스프링이라",
+   "👉 쿠버트 럭스7 매트리스 자세히 보러가기"
+  ],
+  "notes": "extImgs에 레뷰 캠페인 배너가 있어 banner. 제목은 2주 차 후기지만 본문은 '며칠'로 엇갈리고 브랜드 스펙 카피와 일반적 칭찬만 있어 slop."
+ },
+ {
+  "id": "5-01_fieldefacez3444_224471789174",
+  "sponsored": true,
+  "sponsored_type": "campaign",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "오늘은 ELA어학원의 운영 프로그램을 중심으로 영어회화 학원을 선택할 때 살펴보면 좋은 주요 기준들을 정리해 보겠습니다.",
+   "미국 로스쿨 출신 한국인 강사와 스탠퍼드 출신 원어민 벤자민 강사가 수업을 진행하고 있습니다.",
+   "다만 할인 대상과 적용 기간, 세부 조건은 시기에 따라 달라질 수 있기 때문에"
+  ],
+  "notes": "고지·링크는 없으나 '선택 기준' 정보글 형식으로 특정 학원(ELA어학원)의 강사진·프로그램·위치·할인을 소개하는 홍보 원고라 campaign(학원 직접 운영 여부는 불명). 경험 없는 LLM식 정형 문장이라 slop."
+ },
+ {
+  "id": "5-02_culcom__224463336673",
+  "sponsored": true,
+  "sponsored_type": "self_promo",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "컬컴 청라점은 주 2회, 회당 2시간 동안 100% 말하기 중심으로 진행되는 영어회화 스터디예요.",
+   "자주 묻는 질문 FAQ 💬",
+   "https://booking.naver.com/booking/6/bizes/1140986/items/5867842"
+  ],
+  "notes": "컬컴 청라점 공식 블로그가 상담 예약·톡톡 링크로 자사 수업을 홍보해 self_promo. '확인할 5가지'·체크리스트·FAQ 템플릿의 마케팅 글이라 slop."
+ },
+ {
+  "id": "5-03_jung040803_224465936450",
+  "sponsored": true,
+  "sponsored_type": "banner",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "reviewnote.cloud/gongjeong/v1/image.webp",
+   "승무원 준비중이라고하니 시나리오 만들어주신 선생님💗",
+   "영어 수업이 끝난 후 다 같이 우동을 만들어 먹는 쿠킹 액티비티였어요."
+  ],
+  "notes": "extImgs에 리뷰노트 체험단 배너가 있어 banner. 버킷리스트 주제 수업, 배운 표현, 교정 방식, 쿠킹 액티비티 등 실제 수업 체험 디테일이 있어 slop 아님(가격 정보는 없음)."
+ },
+ {
+  "id": "5-04_sosoule_224463745322",
+  "sponsored": true,
+  "sponsored_type": "campaign",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "low",
+  "evidence": [
+   "필기고사, 교수법 교육, 시범강의까지 거친 강사진이라는 설명도 믿음이 갔다.",
+   "맨 위에 CEFR B1. 육각형 그래프에선 어휘 61점, 유창성 59점이 푹 꺼져 있었다",
+   "오피아어학원은 인천송도 말고도 강남, 수원, 분당, 동탄삼성에 있고"
+  ],
+  "notes": "고지·링크는 없으나 단일 카테고리 저빈도 블로그에서 학원 홍보 문구(강사 선발 과정, 전 지점 안내)가 삽입된 '솔직후기'라 페르소나형 바이럴 원고로 추정해 campaign(근거 약함). 레벨테스트 점수·수업 대화 등 구체 서술이 있어 slop은 아님."
+ }
+]

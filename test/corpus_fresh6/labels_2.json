@@ -1,0 +1,224 @@
+[
+ {
+  "id": "2-09_ssy1110_224469000444",
+  "sponsored": true,
+  "sponsored_type": "banner",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "reviewnote.cloud/gongjeong/v1/image.webp",
+   "아이스아메리카노 7,500원 고구마라떼 8,500원 더블치즈케이크 8,000원",
+   "예전에 방문했을 때는 6층, 7층에 앉았어서"
+  ],
+  "notes": "extImgs에 리뷰노트 체험단 배너가 있어 banner. 층별 좌석 구성·메뉴 가격·재방문 맥락 등 실방문 디테일이 있어 slop 아님(단점 언급은 없음)."
+ },
+ {
+  "id": "2-10_grace348_224473007624",
+  "sponsored": true,
+  "sponsored_type": "banner",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "medium",
+  "evidence": [
+   "d3i7y4ugnppb9p.cloudfront.net/contract/track",
+   "시그니처 메뉴인 클라리티 8,900원 아르테미스 핫(장미백차) 7,000원",
+   "3층에는 루프탑이 준비되어 있었는데 겨울시즌에는 이용하기 조금 추울 것 같았다"
+  ],
+  "notes": "extImgs의 cloudfront contract/track 배너는 체험단 계약 추적 배너로 보여 banner(플랫폼명 미확인이라 medium). 평일 방문, 메뉴 가격, 밀리스페이스 할인, 루프탑 추위 등 실방문 서술이 있어 slop 아님."
+ },
+ {
+  "id": "2-11_lemon3543_224468708214",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "medium",
+  "evidence": [
+   "말차오트(6,500원) + 라임파이 (8,000원)을 주문했어요",
+   "최근에는 홉의 두 번째 공간인 ‘홉 하우스’도 오픈했다고 하는데요"
+  ],
+  "notes": "링크·배너·고지 없음. 소제목·말미 정보 박스 등 정형화된 구성이지만 주문 메뉴·가격·테라스 이용 등 실방문 서술이 있어 slop은 아님. 다만 디테일이 얕음."
+ },
+ {
+  "id": "2-12_reg0312_224470510503",
+  "sponsored": true,
+  "sponsored_type": "banner",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "medium",
+  "evidence": [
+   "d3i7y4ugnppb9p.cloudfront.net/contract/track",
+   "인플루언서 설이츄입니다",
+   "콜롬비아 라 베타니아 게이샤워시드 XI 10.0"
+  ],
+  "notes": "extImgs에 cloudfront contract/track 체험단 배너가 있어 banner. 주문한 원두명·가격, 층별 공간, 서빙 방식 등 실방문 디테일이 구체적이라 slop 아님(홍보 톤 강함)."
+ },
+ {
+  "id": "3-01_sofun123456_224466672731",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "총계 418,572원 항공권 199,900원 숙박비 52,500원",
+   "우기 한복판, 그것도 태풍과 함께 갔다온 다사다난 다낭여행",
+   "2025년 6월에 이스타항공에서 특가 행사를 진행했었고"
+  ],
+  "notes": "링크는 자기 블로그 글뿐, 대가 근거 없음. 항목별 실제 지출액과 항공권 구매 시점·숙소 선택 이유 등 1차 경험 기반 경비 정리라 유용."
+ },
+ {
+  "id": "3-02_fromrei8_224469246672",
+  "sponsored": true,
+  "sponsored_type": "campaign",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "투어비만 보면 어른 4인 기준 예약금 24만 원, 현지결제 1,250달러다.",
+   "항공권이나 숙소가 막막하면 무료로 견적도 짜주고, 여행자 보험도 무료로 제공해 줬다.",
+   "[다낭 여행 코스에 대한 더 많은 정보는 여기]"
+  ],
+  "notes": "명시 고지는 없으나 특정 단독투어 상품(다낭 여행사 카페 상품 링크)의 요금·포함사항·혜택을 상세히 홍보하는 업체 원고 구조라 campaign. '내년 1월에 가볼 마음'이라는 등 실제 여행 시점이 모호하고 일반론·요금표 위주라 slop."
+ },
+ {
+  "id": "3-03_minekooo_224473547122",
+  "sponsored": true,
+  "sponsored_type": "campaign",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "이번 다낭 패키지는 [세친구투어]를 이용했는데",
+   "다낭 여행 계획하고 있다면 세친구투어 함 살펴보세유~! >> 다낭 세친구투어 보러가기 <<",
+   "이번엔 반팔셔츠 4천원대에 많이 구매했고요."
+  ],
+  "notes": "고지는 없으나 특정 투어사의 장점(노옵션·노팁·무료견적)을 나열하고 상품 카페 링크로 유도하는 브랜드 원고라 campaign. 한시장 쇼핑가·린응사 재방문 등 일부 실경험은 있어 slop은 아니나 홍보 비중이 커 품질 후기로는 부족."
+ },
+ {
+  "id": "3-04_my50cent_224467790738",
+  "sponsored": true,
+  "sponsored_type": "campaign",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "https://guideman.kr/url/9q3p45",
+   "▼ 다낭 3박5일 간편 견적 확인하기 ▼",
+   "직원분이 직접 스테이크를 구워주시는데 육즙 가득한 소고기가 정말 부드러웠고"
+  ],
+  "notes": "가이드맨 단독투어를 추천하며 업체 단축 추적 링크(guideman.kr/url/)와 견적 유도 문구를 반복해 campaign. 일자별 식당·마사지숍·메뉴 등 실여행 디테일이 풍부해 slop은 아님."
+ },
+ {
+  "id": "3-05_dlfauddl_224473264201",
+  "sponsored": true,
+  "sponsored_type": "campaign",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "비오비투어 3박 5일 핫플레이스 투어 이용했어요",
+   "4인 전체 2,077,500원 환율 1500원 기준, 숙소 & 항공 제외 가격",
+   "견적은 무료로 받을 수 있으니까요 !"
+  ],
+  "notes": "고지는 없으나 같은 투어 상품이 체험단 추적 링크로 홍보되는 캠페인과 동일 상품이며 업체 장점·특전 목록을 그대로 옮긴 원고라 campaign. 카페 추가·벱꾸온 웨이팅·환전 방법 등 실경험이 있어 slop은 아니나 업체 홍보가 주가 됨."
+ },
+ {
+  "id": "3-06_oming_holic_224468150774",
+  "sponsored": true,
+  "sponsored_type": "campaign",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "utm_source=reviewnote&utm_medium=danang&utm_campaign=rn_blog_danang_hp_mngus2611",
+   "⬇️ 현재 43% 할인 중!! (2인부터 가능)⬇️",
+   "후기 좋은 비오비투어 추천드려요🫶"
+  ],
+  "notes": "리뷰노트 캠페인 추적 링크(utm_source=reviewnote)로 체험단 원고가 확실해 campaign. 실제 일정·날짜·가족 등 구체 경험 없이 상품 구성·특전을 일반적으로 나열해 slop."
+ },
+ {
+  "id": "3-07_xlancer_224469479220",
+  "sponsored": true,
+  "sponsored_type": "campaign",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "네이버 인터넷 검색창에 \"여행엔보험\" 으로 검색 후 홈페이지로 가시거나",
+   "1인당 커피 한두잔값에 신청하는 방법까지 담았으니",
+   "쌀 1kg 0.82 식빵 한묶음 1.2 계란 10개 1.3"
+  ],
+  "notes": "링크·고지는 없으나 단일 카테고리 블로그가 일반 여행정보를 미끼로 특정 여행자보험 서비스 가입 절차를 상세 홍보하는 바이럴 원고 구조라 campaign(추정). 실여행 경험 없는 날씨·물가·콘센트 일반 정보 나열이라 slop."
+ },
+ {
+  "id": "3-08_yooky617_224471136388",
+  "sponsored": true,
+  "sponsored_type": "campaign",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "utm_source=reviewnote&utm_medium=danang&utm_campaign=rn_blog_danang_hp_gamsungi2611",
+   "다낭 3박5일 패키지 예약 핵심 요약",
+   "인원이 5인이다 보니 택시가 쉽게 잡히지 않는데 그런 스트레스도 줄더라고요."
+  ],
+  "notes": "리뷰노트 캠페인 추적 링크로 체험단 원고가 확실해 campaign. 시부모님·아이 동반 맥락은 있으나 대부분 상품 구성·포함사항 표와 핵심요약 템플릿이라 품질 후기로는 부족(slop까지는 아님)."
+ },
+ {
+  "id": "3-09_jysim8585_224475677816",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "영상공모전에서 수상해서 에어부산 왕복항공권 2장을 받았는데",
+   "다낭공항에서 큐알만 필요한거 아니고, 입국신고서 PDF 서류 꼭 캡처해서 가세요 !"
+  ],
+  "notes": "링크·배너·고지 없음(항공권은 공모전 상품). 두 아들과의 출국·입국 과정, 입국신고서 PDF 요구 같은 실전 팁이 있는 1차 경험 일기라 유용."
+ },
+ {
+  "id": "3-10_hjk8427__224474764263",
+  "sponsored": true,
+  "sponsored_type": "campaign",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "https://m.site.naver.com/2kV8Q",
+   "가장 편안하고 알찬 비오비 투어를 예약했다.",
+   "✅한국과 베트남에 등록된 정식 허가 업체"
+  ],
+  "notes": "고지는 없으나 협업문의를 받는 인플루언서가 특정 투어사 특전 목록을 그대로 옮기고 단축 링크로 견적을 유도해 campaign. 바구니배·모닝글로리 등 경험 서술은 있으나 일반적이고 업체 홍보가 중심이라 품질 후기로는 부족."
+ },
+ {
+  "id": "3-11_staygold___224467155685",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "https://affiliate.klook.com/sl/2p3lw1e",
+   "클룩에서 프라이빗 공항 이동 서비스를 예약해보세요.",
+   "마침 제 사촌언니도 베트남 가족여행 간다며 어디 가면 좋겠냐고 연락이 왔던터라 겸사겸사 포스팅 준비해봤어요!"
+  ],
+  "notes": "클룩 제휴 링크 2개로 affiliate. 이번 가족여행 실경험이 아닌 일반 추천 코스와 체크리스트 팁 위주로 구성된 정보글이라 slop(작성자의 다낭 방문 이력은 있어 medium)."
+ },
+ {
+  "id": "3-12_foresten_224467742465",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "medium",
+  "evidence": [
+   "https://skyscanner.pxf.io/B53X6y",
+   "저는 이번에 아오자이 두 벌을 550,000동에 맞췄답니다.",
+   "Courtyard by Marriott Danang Han River 118,845원 X 3박 / 2인 = 178,267원"
+  ],
+  "notes": "스카이스캐너 제휴 추적 링크(pxf.io)와 특가 유도 문구로 affiliate. '봄철 평일' 등 일부 문맥이 어긋나지만 항공·호텔·쇼핑 실지출과 식당 등 구체 경험이 많아 slop은 아님."
+ }
+]

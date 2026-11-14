@@ -1,0 +1,226 @@
+[
+ {
+  "id": "1-05_dltmdgns2525_224470758788",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "11월 9일 다나와 기준 JBL 플립7은 12만9,100원, 보스 사운드링크 플렉스 2세대는 13만2,220원까지 내려왔습니다.",
+   "마샬 엠버튼3의 출력은 자료마다 달라 확인하지 못했습니다.",
+   "[소비코AV 국내정품] 마샬 엠버튼 3 캠핑 휴대용 포터블 소형 앰버튼 블루투스 스피커 N정품스토어 naver.me"
+  ],
+  "notes": "고지 문구는 없으나 말미 naver.me 상품 카드로 affiliate. 하루 5건 넘게 올리는 블로그의 뉴스 기사체 가격·스펙 비교글로 실사용이 전혀 없어 slop."
+ },
+ {
+  "id": "1-06_dicalsk_224465837335",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "https://link.coupang.com/a/iqeHPxQxVc",
+   "👉 엑스붐 미니 지금 할인가 확인하기",
+   "볼륨을 최대 가까이 올리면 소리가 살짝 거칠어진다는 리뷰가 있어요."
+  ],
+  "notes": "link.coupang.com 링크 2회 반복과 할인가 유도로 affiliate. 제목은 '후기'지만 공식 스펙과 타인 리뷰 인용뿐 본인 사용이 없어 slop."
+ },
+ {
+  "id": "1-07_victoryace89_224466614349",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "low",
+  "evidence": [
+   "제가 메인으로 사용 중인 포칼 네임뮤조2 우드에디션이 주인공입니다.",
+   "34평 일반 주거 공간의 거실은 10%의 볼륨만으로도 전체를 커버한다.",
+   "쿠팡이 추천하는 음향 셀렉트샵 관련 혜택과 특가 ... vvd.bz"
+  ],
+  "notes": "vvd.bz 단축 링크가 쿠팡 셀렉트샵으로 연결되는 제휴 유도라 affiliate. 본인 사용 주장과 볼륨 체감 등 짧은 소감은 있으나 스펙·외부 매체 평 위주라 slop 경계이며 유용성은 제한적."
+ },
+ {
+  "id": "1-08_uju_byul_224459586774",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "이 글에는 쇼핑 커넥트 상품이 포함되어 있으며, 상품 판매 시 크리에이터는 수수료를 받습니다.",
+   "이번에 함께한 제품은 삼성전자 하만카돈 오라스튜디오5입니다.",
+   "하만카돈 오라스튜디오5는 최대 RMS 160W 출력을 기반으로 풍성한 사운드를 구현합니다."
+  ],
+  "notes": "쇼핑커넥트 고지와 brandconnect 링크로 affiliate('함께한 제품' 표현상 제품 제공 의심도 있으나 명시 없음). 개봉 사진·영상은 있으나 본문은 제조사 소개 문구 재서술 위주이고 단점·실사용 소감이 없어 유용 후기로는 부족."
+ },
+ {
+  "id": "1-09_imm9505_224465078660",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "medium",
+  "evidence": [
+   "이 글에는 쇼핑 커넥트 상품이 포함되어 있으며, 상품 판매 시 크리에이터는 수수료를 받습니다.",
+   "제가 구매할 당시 정상가는 1,180,000원이었지만, 할인 혜택을 적용받아 934,000원에 구매했습니다",
+   "블루투스만 연결하려면 블루투스 버튼을 약 5초간 길게 누르면 됩니다"
+  ],
+  "notes": "쇼핑커넥트 고지로 affiliate. 스펙 설명 비중이 크고 단점은 없지만 내돈내산 구매가·6개월 사용·색상 선택·앱 연결 절차 등 실사용 정보가 있어 유용 후기로 판단."
+ },
+ {
+  "id": "1-10_althoughiam_224462347010",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "삼성공식파트너 JBL Authentics 500 어센틱 블루투스 스피커 블랙 삼성JBL온라인스토어 naver.me",
+   "🔺현재 15% 인하 금액으로 구매 가능하구요!(추후에 바뀔수 있어요)",
+   "공간감이 완전 미쳤고 음질도 당연 최곱니당 이게 스피커죠ㅎㅎ"
+  ],
+  "notes": "naver.me 상품 카드 3회 반복과 할인 구매 유도로 affiliate. 하루 6건 이상 발행 블로그에서 '내돈내산 5개월'을 내세우지만 구체 수치·사진 맥락 없이 과장된 일반 칭찬만 있는 페르소나형 원고라 slop."
+ },
+ {
+  "id": "1-11_rlawnstn119_224461415969",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "제품 출고가 129,000원 즉시 할인 적용 -50,000원 스토어 전 고객 쿠폰 -1,000원 최종 결제 금액 78,000원",
+   "위 동영상을 통해 제닉스 타이탄 SB9 모델의 음질을 직접 살펴보시기 바랍니다.",
+   "하단 링크를 통해 좀 더 자세히 살펴보시기 바라며"
+  ],
+  "notes": "naver.me 상품 카드로 affiliate(프로모션 가격 구조 안내로 판매처 원고 가능성도 있음). 실사용 없이 할인 구조·스펙·RGB 설명만 있는 홍보문이라 slop."
+ },
+ {
+  "id": "1-12_ycaon_224464217254",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "하만카돈 루나2 샌드의 체감가는 144,840원입니다(11월 3일 기준, 최대할인가).",
+   "하만카돈루나2 리뷰는 233건, 평점은 4.91이에요.",
+   "삼성전자 하만카돈 루나2 포터블 무선 블루투스 스피커 LUNA2 샌드색상 삼성공식파트너 씨앤에이치 naver.me"
+  ],
+  "notes": "naver.me 상품 카드 반복으로 affiliate. 하루 11건 이상 발행하는 블로그의 '체감가 총정리' 시리즈로 상황극 도입·판매처 평점·쿠폰 정보만 있고 사용 경험이 없어 slop."
+ },
+ {
+  "id": "2-01_bettyray_224464947607",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "오늘은 오래 입을 수 있는 겨울 패딩을 고르는 기준 5가지를 간단하게 정리해 볼게요.",
+   "구스다운은 거위털, 덕다운은 오리털을 사용한 충전재예요.",
+   "패딩을 구매하기 전에 아래 다섯 가지만 다시 확인해 보세요."
+  ],
+  "notes": "링크·고지 없음. 특정 제품이나 착용 경험 없이 충전재·필파워·핏 일반론과 체크리스트 요약으로 구성한 LLM식 정보 글이라 slop."
+ },
+ {
+  "id": "2-02_rtg8303_224469872470",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "오늘은 올겨울 눈여겨볼 만한 경량패딩 브랜드 7가지를 가져왔다.",
+   "사진처럼 와이드한 블랙 팬츠에 흰색 이너를 살짝 보이게 입으면 꽤 힙한 느낌이 난다.",
+   "코디 추천 : 와이드 팬츠 + 흰색 이너 + 스니커즈"
+  ],
+  "notes": "제휴·고지 없음. 문체에 개성은 있으나 브랜드 7종의 착용 사진 감상과 가격만 나열한 라운드업으로 본인 착용 경험이 없어 slop."
+ },
+ {
+  "id": "2-03_appa5zzang_224470258075",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "구매가는 사전예약 할인을 적용해 348,750원이었습니다.",
+   "176cm, 80kg대 초반 기준 가슴과 어깨에는 아주 살짝 여유가 있고",
+   "이 제품에서 현재 가장(유일하게) 마음에 걸리는 부분은 총장입니다."
+  ],
+  "notes": "링크는 자기 이전 글뿐, 고지 없음. 구매가·체형별 사이즈 판단·소재 촉감·커프·총장 단점까지 구체적인 내돈내산 첫인상 후기."
+ },
+ {
+  "id": "2-04_appa5zzang_224426987819",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "작년에 XXL을 직접 입어본 입장에서 보면 제 체형에는 확실히 XL이 더 자연스럽습니다.",
+   "정가는 275,000원이고, 상품 할인 27,500원에 보유 적립금 2,181원, 구매 적립금 선할인 1,220원을 적용해서 실제 결제가는 244,099원이었습니다.",
+   "원래 이런 엄지홀을 잘 사용하지 않는 편이라"
+  ],
+  "notes": "링크·고지 없음. 29CM 구매 내역, XXL 반품 후 재구매 경위, 색감·사이즈·디테일 평가가 구체적인 실구매 후기."
+ },
+ {
+  "id": "2-05_ggamzangsum_224472248200",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "온앤온 벨티드 하프 구스다운 499,000 → 265,392 (w컨셉 할인가)",
+   "가격대는 다소 있는 편이지만 후기를 살펴보니 퀄리티가 굉장히 좋다고 해요",
+   "퀄리티는 보장됐을테니 ~! 던스트 제품 살펴보세요"
+  ],
+  "notes": "링크·고지가 없어 대가성 근거는 없음(쇼핑몰 할인가 나열로 기획전 원고 의심만 있음). 착용 없이 상품컷 감상과 할인가만 엮은 BEST5 라운드업이라 slop."
+ },
+ {
+  "id": "2-06_juho524_224474214502",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "medium",
+  "evidence": [
+   "https://www.musinsa.com/curator/goods/sxPw4yIQ",
+   "무신사스탠다드 숏패딩은 2025년 11월 25일 무진장 특가 때 득템..!",
+   "2021년도 뉴욕여행에도 입었던... 5년 지나도 짱짱하네요."
+  ],
+  "notes": "무신사 큐레이터(커미션형) 상품 링크 3개로 affiliate. 보유한 3벌을 기온·상황별로 입어본 경험과 롱패딩 부피 등 단점이 있어 slop 아님(링크 중 네파는 본문 미언급 제품)."
+ },
+ {
+  "id": "2-07_iamno1ej_224470174196",
+  "sponsored": true,
+  "sponsored_type": "campaign",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "절대 그냥 구매하지 마시고 29CM 이구위크 할인 혜택 받아서 구매해주세요!",
+   "✅ 29CM 이구위크 일정 : 11.9(월) ~ 11.19(목)",
+   "https://bit.ly/4eo6Uvd"
+  ],
+  "notes": "명시 고지는 없으나 29CM 이구위크 기획전 홍보 문구·일정, 상품별 바로가기와 bit.ly 기획전 링크가 다른 블로거 글과 같은 구성이라 플랫폼 캠페인 원고로 판단. 상세페이지 소재 설명 위주 BEST4 위시리스트라 slop."
+ },
+ {
+  "id": "2-08_winsome_neul_224469745677",
+  "sponsored": true,
+  "sponsored_type": "campaign",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "11월 9일(월) 19:00부터 11월 19일(목) 23:59까지 진행되는 이번 29CM 이구위크",
+   "총 3,000여 개 브랜드를 최대 86% 혜택으로 만날 수 있는 올해 마지막 이구위크인 데다",
+   "📎기획전 바로가기 이구위크 최애 브랜드와 취향 탐험 bit.ly"
+  ],
+  "notes": "고지는 없으나 29CM 이구위크 일정·혜택 문구와 기획전 bit.ly 링크가 동일 캠페인 원고 정황이라 campaign. 착용 경험 없이 상품컷 감상만 있는 BEST4 위시리스트라 slop."
+ }
+]

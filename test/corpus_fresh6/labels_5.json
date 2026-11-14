@@ -1,0 +1,221 @@
+[
+ {
+  "id": "6-09_parkjifa_224469439982",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "💡 청년도약계좌 3줄 요약",
+   "로봇이 분류하는 기준과 보건복지부/금융위원회 기준은 다음과 같습니다.",
+   "🔻 함께 읽으면 부의 성장 속도가 3배 빨라지는 우량 재테크 시리즈"
+  ],
+  "notes": "링크는 자기 블로그 글뿐이라 대가 근거 없음. 일 5.5건 단일 카테고리의 '총정리' 템플릿(3줄 요약·FAQ·결론)이며 종료된 신규가입을 신청 가능으로 안내하는 LLM 양산글이라 slop."
+ },
+ {
+  "id": "6-10_goldenmap_224474698396",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "이번 글에서는 기존 계좌 유지 여부 판단 기준과 대체 상품의 상세 조건을 C-Rank 관점에서 깊이 있게 분석해 보겠습니다.",
+   "결론부터 말씀드리면, 2026년 현재 청년도약계좌는 신규 가입이 원천적으로 불가능하며",
+   "▶ 첫째, 서민금융진흥원 홈페이지나 앱에 접속하여"
+  ],
+  "notes": "대가 근거 없음. 신규가입 종료 등 최신 정보와 계산 예시는 있으나 'C-Rank 관점' 등 SEO 의식 문구, 체크리스트·면책 boilerplate의 LLM식 정책 총정리글로 실경험이 없어 slop."
+ },
+ {
+  "id": "6-11_sying925_224475240377",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "low",
+  "evidence": [
+   "오늘은 결혼 준비 자금 마련을 위해 청년도약계좌 특별중도해지 신청하는 과정을 정리해 보려고 합니다.",
+   "창구에서 일반 해지부터 진행해 버리면 나중에 특별중도해지로 되돌릴 수 없대요!",
+   "다만 심사를 통과한 분들만 11월 16~27일(주말 제외)에 계좌를 열 수 있어요."
+  ],
+  "notes": "대가 근거 없음. 본인이 실제 해지한 기록은 아니고 '다른 분들 후기' 기반 정리지만, 결혼 준비 맥락에 혼인신고일 기준·해지 순서 주의·환급 기간·갈아타기 일정 등 실무적으로 구체적이어서 유용 정보로 판단(slop 경계)."
+ },
+ {
+  "id": "6-12_saemmul7_224470513498",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "### 💡 청년도약계좌 가입 및 완주 핵심 체크리스트 요약 카드",
+   "### ✨ 따뜻한 소통 이웃 환영 CTA",
+   "지금부터 2026년 최신 기준으로 청년도약계좌의 가입 조건과 정부기여금 구간별 혜택, 그리고 중도해지 방지 꿀팁까지 낱낱이 파헤쳐 보겠습니다."
+  ],
+  "notes": "대가 근거 없음. '###', '**', 'CTA' 등 LLM 출력 마크다운이 그대로 남은 생성형 원고이며 종료된 상품을 가입 권유하는 일반론이라 slop."
+ },
+ {
+  "id": "7-01_yi_pride_224475258906",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "식후 가슴이 화끈거리거나 누우면 신물이 올라오는 구독자라면 음식부터 의심하기 쉽습니다.",
+   "Douglas Note 저녁을 바꾸기 어렵다면 식사와 취침 사이에 실제로 어떤 일이 있는지부터 적어보세요.",
+   "출처 R1 Symptoms & Causes of GER & GERD"
+  ],
+  "notes": "링크는 NIH·NHS 등 공공 자료와 자기 글뿐이라 대가 근거 없음. 내용은 신중하고 정확하나 일 2.6건 블로그의 '구독자' 호칭·Note·R1~R4 출처 템플릿 등 LLM식 건강 해설 양산글이라 slop."
+ },
+ {
+  "id": "7-02_hanbanghd_224475631557",
+  "sponsored": true,
+  "sponsored_type": "self_promo",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "안녕하세요, 현등한의원 박세기 원장입니다.",
+   "357 체질 개선 치료법이란?",
+   "이러한 과정에서는 3일, 5일, 7일 주기로 가슴쓰림과 신물 역류, 명치 답답함과 소화 상태 등 몸의 반응을 확인하면서 그에 맞게 처방을 조정합니다."
+  ],
+  "notes": "한의원 원장이 자기 의원 체질개선 치료로 유도하는 self_promo(근거 high). 일반 증상 설명 체크리스트·FAQ 위주의 SEO형 의료 마케팅 글이라 slop(slop 판단은 중간 확신)."
+ },
+ {
+  "id": "7-03_sskk11_224470702256",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "식약처는 식후 2~3시간 뒤 취침을, 삼성서울병원은 식후 3~4시간은 눕지 말라고 해요.",
+   "질병관리청은 양성자펌프억제제를 아침 식전 30분~1시간에 먹어야 하고",
+   "#중장년건강 #서이추환영"
+  ],
+  "notes": "링크는 자기 블로그 글뿐이라 대가 근거 없음. 기관 자료를 구체적으로 인용해 정보 밀도는 있으나 일 3.4건 다작 블로그의 '저도 몰랐어요' 수준 형식적 1인칭 외 실경험 없는 건강 정보 편집글이라 slop."
+ },
+ {
+  "id": "7-04_gjnvbte4_224472114258",
+  "sponsored": true,
+  "sponsored_type": "self_promo",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "위담한방병원에서 속쓰림과 함께 확인해야 할 변화, 증상에 영향을 주는 생활습관, 진료가 필요한 상황을 안내드립니다.",
+   "위담한방병원에서 전해드리고 싶은 점은 반복되는 속쓰림을 무조건 식도염으로 여기거나"
+  ],
+  "notes": "한방병원 블로그의 자기 병원 홍보성 건강 칼럼으로 self_promo. 번호형 소제목·Q&A의 일반론 SEO 원고로 같은 블로그 7-12와 내용이 겹쳐 slop."
+ },
+ {
+  "id": "7-05_wellnesson368_224466349934",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "“목에 뭐가 걸린 줄 알았는데?” 역류성 식도염 증상 7가지",
+   "🟠 역류성 식도염 증상 7가지 한눈에 보기 🟠",
+   "“좋은 사람인 줄 알았는데 피곤하다?” 김경일 교수의 인간관계 심리"
+  ],
+  "notes": "대가 근거 없음. 낚시형 제목 공식, 증상 N가지 표, 주제 무관한 자기글 연결 등 다주제 양산 블로그의 생성형 건강 정보글이라 slop."
+ },
+ {
+  "id": "7-06_lee700415_224468312415",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "오늘은 현대인들의 80%이상이 경험하고 있는 역류성식도염 원인부터 증상, 그리고 어떤 식습관 개선이 필요한지 하나씩 정리해볼게요.",
+   "구분 주요 증상 및 특징 전형적 증상 (소화기)"
+  ],
+  "notes": "대가 근거 없음. 50대·남편 언급은 도입부뿐이고 본문은 일반 정보 나열과 표(일 9.9건 발행 블로그)라 slop."
+ },
+ {
+  "id": "7-07_dongneassi_224475261978",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "15년 넘게 제약 현장에서 일하다 보니 가슴쓰림이나 신물 때문에 약부터 찾는 분들의 질문을 자주 받았고",
+   "[핵심 요약] 위 내용물이 식도로 반복해서 올라와 식도에 염증이 생기는 질환으로",
+   "위 영양제나 건강기능식품은 특정 제품이 이 질환을 낫게 한다고 단정할 만한 근거가 제한적이에요."
+  ],
+  "notes": "링크는 병원·학술 자료뿐이고 제품 판매 없음. 출처는 성실하나 목차·섹션별 반복 출처·핵심 요약의 LLM식 구조이고 제목의 영양제 키워드는 SEO용이며 실제 경험 서술이 없어 slop(정보 정확성은 양호해 경계)."
+ },
+ {
+  "id": "7-08_dreamyulstory_224470316608",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "low",
+  "evidence": [
+   "참고로 나도 역류성식도염을 갖고 있는데, 자장면을 점심에 먹어도 저녁까지 속에서 자장면 냄새가 날 정도로 소화를 못 시킨다.",
+   "연말 모임 시즌엔 이게 제일 어렵다.. 그래도 야식은 줄여 보자.",
+   "무조건 내시경부터 하는 게 아니라는 점, 알아 두면 덜 긴장된다."
+  ],
+  "notes": "링크·고지 없음. 저빈도 블로그의 반말 칼럼으로 본인 증상 경험과 계절 맥락이 섞인 자연스러운 글. 정보 자체는 일반적이지만 진료 흐름·약 중단 주의 등 정확하고 읽기 쉬워 유용 쪽으로 판단(경계)."
+ },
+ {
+  "id": "7-09_dkadpeogo_224473111136",
+  "sponsored": true,
+  "sponsored_type": "self_promo",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "위담한방병원 진료에서는 단순히 속이 쓰린지 여부만 확인하지 않습니다.",
+   "한방병원 진료 과정에서도 기존 검사 결과와 약물 복용 상태를 확인하고, 필요한 경우 소화기내과 진료를 병행하도록 안내드리고 있습니다."
+  ],
+  "notes": "블로그명은 다르나 위담한방병원 측 화자로 한약·침·뜸 치료를 소개하는 병원 마케팅 원고라 self_promo. 일 3.5건 발행의 균일한 일반론+FAQ 구조라 slop."
+ },
+ {
+  "id": "7-10_egofkhk_224460065804",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "오늘은 역류성 식도염 증상 10가지와 역류성식도염 원인, 도움이 되는 음식과 피해야 할 음식, 재발을 줄이는 생활관리 방법까지 알아보겠습니다.",
+   "역류성식도염에 좋은음식 7가지"
+  ],
+  "notes": "대가 근거 없음. 증상 10가지·원인 6가지·음식 7가지·관리법 6가지 숫자 나열형 키워드 정보글로 실경험이 없어 slop."
+ },
+ {
+  "id": "7-11_hirocy_224470990397",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "핵심만 먼저 역류성식도염은 위산과 위 내용물이 식도로 거꾸로 올라와",
+   "목차 1. 역류성식도염 증상, 어떤 게 있나요",
+   "저는 식사 후에 바로 눕지 않고 잠깐 산책하는 습관을 들이려 해요."
+  ],
+  "notes": "대가 근거 없음. '핵심만 먼저'·목차·FAQ 3가지의 LLM 구조에 형식적 1인칭 한 줄만 붙은 일 3.3건 다작 블로그 건강 정보글이라 slop."
+ },
+ {
+  "id": "7-12_gjnvbte4_224472118446",
+  "sponsored": true,
+  "sponsored_type": "self_promo",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "안녕하세요. 위담한방병원입니다.",
+   "위담한방병원에서는 불편한 부위 하나만으로 상태를 단정하지 않도록 안내드립니다."
+  ],
+  "notes": "한방병원 자체 블로그 홍보 칼럼으로 self_promo. 같은 블로그 7-04와 거의 같은 내용을 음식 키워드로 재가공한 SEO 원고라 slop."
+ }
+]

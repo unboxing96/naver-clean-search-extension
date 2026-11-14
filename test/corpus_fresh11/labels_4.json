@@ -1,0 +1,221 @@
+[
+ {
+  "id": "5-05_ymmd_317_224471517777",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "10월 31일에 본 토익에서 950점을 받았어요",
+   "22년 첫 토익에서 960점을 받고 24년에 성적 만료 후 한번 더 봤을 때는 공부를 안하고 봤더니 945점이 나왔어요",
+   "리스닝 파트 1,2에서 A B C 혹은 A B C D 에서 답이 빨리 나온 경우 리딩 파트 5를 넘기면서 먼저 풀어요"
+  ],
+  "notes": "링크·고지 없음. 본인 점수 이력, 문제 푸는 순서·마킹 방식 등 구체적인 실제 응시 경험을 Q&A로 정리한 글."
+ },
+ {
+  "id": "5-06_dufrhd202020_224471221749",
+  "sponsored": true,
+  "sponsored_type": "self_promo",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "안녕하세요, 독취사 블로그입니다.",
+   "이미지 출처 : 독취사 카페",
+   "상단의 독취사 카페 링크를 통해 확인하시기 바랍니다."
+  ],
+  "notes": "취업 카페 운영 측 공식 블로그가 자사 카페로 유입을 유도하는 글이라 self_promo. 공식 일정표 옮기기와 카페 후기 요약으로 채운 정보성 원고라 slop."
+ },
+ {
+  "id": "5-07_ririnuna_224465021809",
+  "sponsored": true,
+  "sponsored_type": "banner",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "seoulouba.co.kr/traking_code",
+   "강의 결제 시 ‘시원스쿨랩어텀할인’ 쿠폰코드를 적용하면 3만 원 할인을 받을 수 있다고해요!",
+   "저는 기초를 다시 정리하고 싶어서 노베이스 학습 플랜부터 따라가는 중!"
+  ],
+  "notes": "extImgs에 서울오빠 체험단 트래킹 배너가 있어 banner(이벤트 추적 링크·할인코드도 있음). 교재 구성 소개 위주이고 학습 결과·단점 없이 시작 단계라 품질 후기로는 부족, 일부 본인 사용 서술이 있어 slop은 아님."
+ },
+ {
+  "id": "5-08_today_discovery1004_224465283023",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "low",
+  "evidence": [
+   "저도 병원 취업을 준비하면서 토익스피킹 점수가 필요하다는 걸 알고 시험을 봤었는데요.",
+   "제가 블로그에서 보고 참고했던 공부 자료와 공부 방법들을 소개해 보려고 해요.",
+   "저는 토익스피킹 점수가 낮아서 당시 지원하고 싶었던 병원에 졸업예정자 전형으로 지원하지 못했어요."
+  ],
+  "notes": "링크·고지 없음. 병원 취업 실패 등 개인 맥락은 있으나 제목의 IM1→AL 성과는 본문에 없고 유튜브 채널 나열과 일반 팁 위주라 유용성은 낮음."
+ },
+ {
+  "id": "5-09_toeickerss_224465961266",
+  "sponsored": true,
+  "sponsored_type": "self_promo",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "안녕하세요~! 진주 토익학원 토익커스입니다",
+   "📞 상담 문의 ㅣ 055-763-0399 토익커스어학원 경상남도 진주시 진주대로 518 4층"
+  ],
+  "notes": "학원이 자사 홍보용으로 작성한 글이라 self_promo. 연음·문제 미리 읽기 등 일반적 LC 팁 나열로 새로운 정보가 적어 품질 후기는 아님(학원 정보글이라 slop으로 보진 않음)."
+ },
+ {
+  "id": "5-10_fullaylist_224412971148",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "low",
+  "evidence": [
+   "모닝글로리 캠퍼스메이트 연필세트 2B 12자루 BeautyCode naver.me",
+   "[광고X] 토익 990점 만점 후기",
+   "저는 틀리면 문제 옆에 질문을 다시 들으면서 질문과 답 4개를 모두 받아쓰기 하고"
+  ],
+  "notes": "광고X 표기지만 연필 naver.me 상품 카드 1개(쇼핑커넥트 가능성)와 연결글의 추천코드가 있어 affiliate로 약하게 판단. 성적표·파트별 오답 방법 등 구체적 실경험이라 품질 후기."
+ },
+ {
+  "id": "5-11_pangsooni-_224457700842",
+  "sponsored": true,
+  "sponsored_type": "self_promo",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "송학당 CBT 프로그램 개발자가 만든 토익담다는",
+   "카드 등록 없이 3일간 전체 무료 체험을 제공합니다",
+   "https://www.toeicdamda.com/?utm_source=chatgpt.com"
+  ],
+  "notes": "송학당 측이 자사 앱 토익담다를 홍보하는 글이라 self_promo. 일반론 뒤에 서비스 소개를 붙인 구조이고 utm_source=chatgpt.com 잔재로 AI 작성 정황이 있어 slop."
+ },
+ {
+  "id": "5-12_melanie_library_224470731189",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "가상 기록 예시: 틀린 30문항 중 미풀이가 8개이고",
+   "위 내용은 기록 방법을 보여주기 위한 가상 예시입니다.",
+   "공식 자료 안내 확인: 2026.11.09."
+  ],
+  "notes": "고지·제휴 링크 없음. 하루 5건 이상 발행 블로그의 면책 문구·가상 예시·표 템플릿 위주 LLM식 구조로, 본인 공부 경험이 없어 slop."
+ },
+ {
+  "id": "6-01_aksldjaskld2_224474292488",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "넥센 엔프리즈 AH8은 온라인 최저가 검색 결과에서 1개 55,190원으로 확인됩니다.",
+   "단, 이는 서로 다른 가격 자료를 합산한 계산 예시로 실제 결제 확정 금액은 아닙니다.",
+   "9. 마무리 — 타이어 4짝, 가장 저렴하게 교체하려면?"
+  ],
+  "notes": "링크·고지 없음(사이트 URL은 텍스트로만). 실제 교체 경험 없이 가격비교 사이트 최저가와 공임표를 합산한 가격 정리글이라 slop. 마이클 쿠폰 언급이 있으나 대가성 근거는 부족."
+ },
+ {
+  "id": "6-02_hihi0806__224472181984",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "2026년 11월 10일 확인한 온라인 표시가 기준. 장착비와 폐타이어 처리비는 비교를 위한 가정입니다.",
+   "장착비가 개당 1만 5,000원이라고 가정하면 32만 160원이 됩니다."
+  ],
+  "notes": "링크·고지 없음. 제목은 직접 겪은 듯하나 본문은 온라인 표시가와 가정 공임으로 계산만 한 글로 실교체 경험이 없어 slop."
+ },
+ {
+  "id": "6-03_sumsumlife_224473715541",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "상세한 실운전자 후기, 장단점 비교, 그리고 온라인 최저가 교체 꿀팁까지",
+   "출퇴근용 레이에 이만한 타이어가 없어요. 가격 부담 없고 불편함 없이 아주 만족스럽습니다."
+  ],
+  "notes": "고지·링크 없음. 출처 없는 '실운전자 후기' 한 줄씩을 붙인 모델 비교표·가격대 정리로 본인 경험이 없는 SEO형 추천글이라 slop."
+ },
+ {
+  "id": "6-04_daonlog_126_224470752170",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "다음은 계산 방법을 설명하기 위한 가상의 가격입니다.",
+   "Q. 온라인 구매가 무조건 저렴한가요?",
+   "결론 2026년 겨울 타이어 구매비용은 타이어 가격만으로 판단해서는 안 됩니다."
+  ],
+  "notes": "하루 약 24건 발행 블로그. 실제 가격 없이 가상 금액·FAQ·결론 템플릿으로 채운 전형적 AI 정보글이라 slop. 대가성 근거는 없음."
+ },
+ {
+  "id": "6-05_marisol617_224466899568",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "경차 및 소형차: 1개 약 7만~13만 원",
+   "위 금액은 대략적인 참고 가격이며"
+  ],
+  "notes": "고지·링크 없음. 교체 주기·확인법·대략적 가격대를 일반론으로 정리한 글로 본인 차량·교체 경험이 없어 slop."
+ },
+ {
+  "id": "6-06_tipkeeper_224469901998",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "객관적인 정보 기준으로 정밀하게 정리합니다.",
+   "5. 결론 및 요약",
+   "블로그의 유용한 차계부 및 정비 꿀팁을 지속적으로 받아보시려면 이웃 추가 부탁드립니다!"
+  ],
+  "notes": "고지·링크 없음. 실제 교체 경험 없이 공임표·추정 총액표와 결론 요약으로 구성한 LLM식 정보글이라 slop."
+ },
+ {
+  "id": "6-07_kimnk3779_224468086936",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "국산 승용차 타이어 - 타이어 1개: 약 8만~15만 원",
+   "8. 자동차 타이어 교체 시 꼭 기억해야 할 사항 오늘 내용을 간단히 정리해 보겠습니다.",
+   "다음에는 자동차 배터리 교체 주기와 비용"
+  ],
+  "notes": "하루 37건 발행·20개 카테고리 블로그의 시리즈형 일반 정보글. 체크리스트 요약 구조에 경험 없음이라 slop."
+ },
+ {
+  "id": "6-08_goo-sle_224463556975",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "low",
+  "evidence": [
+   "핵심 요약 - 한국타이어 발표에 따르면 2025년 타이어 부문 영업이익률은 16.3%로",
+   "매장이 타이어를 들여오는 매입가는 공개 자료가 없어, 업계 추정으로 매장 매출의 70%를 가정했습니다."
+  ],
+  "notes": "고지·링크 없음. 공시 실적으로 마진 구조를 계산한 나름 독창적인 분석이나 핵심요약·Q&A 구조의 AI형 원고이고 교체 비용 검색자에게 실질 정보는 적어 slop으로 판단(경계)."
+ }
+]

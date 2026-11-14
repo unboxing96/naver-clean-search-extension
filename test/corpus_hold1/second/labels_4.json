@@ -1,0 +1,221 @@
+[
+ {
+  "id": "5-05_blissful_040_224466439058",
+  "sponsored": true,
+  "sponsored_type": "campaign",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "low",
+  "evidence": [
+   "과한 권유 없이 붉은자국를 꼼꼼하게 봐주시고 맞춤 시술만 정직하게 제안해 주는 피부과!",
+   "어플에서 가격만 저렴한 공장형 피부과는 상담실장님만 간단히 보고 들어가기도하는데",
+   "마포 피부과 클라리티2 내돈내산 여드름 붉은자국 레이저"
+  ],
+  "notes": "내돈내산 표기는 있으나 병원명 없이 '마포 피부과' 키워드를 반복하고 원장 1:1 상담·정직함 등 병원 홍보 카피 비중이 커 바이럴 원고 정황으로 campaign(근거 약함). 관자놀이 자국 등 일부 경과 서술은 있으나 가격·단점 없이 홍보 위주라 품질 후기로는 부족."
+ },
+ {
+  "id": "5-06_sockay70_224475281420",
+  "sponsored": true,
+  "sponsored_type": "campaign",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "low",
+  "evidence": [
+   "그 과정을 거쳐 저는 오름테라피로 진행하기로 했습니다",
+   "병원은 일반 진료를 두루 보는 곳보다 흉터를 전문으로 하는 곳으로 골랐습니다",
+   "남자여드름흉터는 한 번에 끝나는 일이 아니라 시간을 두고 다듬어 가는 일이라는 걸 배웠어요"
+  ],
+  "notes": "고지·링크는 없으나 특정 병원 고유 시술명(오름테라피)만 노출하고 병원·비용·회차·사진 설명 없이 감성 서사로 채운 페르소나형 병원 원고로 보임. 구체 디테일이 거의 없는 매끈한 문장 리듬이라 slop."
+ },
+ {
+  "id": "5-07_heejoo9623_224407338911",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "low",
+  "evidence": [
+   "너무 일찍 도착해서 1층 메가커피에서 커피 마시다가 올라왔어요",
+   "IPL레이저 + 클라리티 여드름 모드 라고 하시더라구요",
+   "나비존을 따라 우르르 올라왔던 뾰루지가 많이 가라앉은 모습"
+  ],
+  "notes": "원장 학력 언급·병원 해시태그 다수로 병원 체험단 의심은 있으나 고지·배너·링크 근거 없음. 압출→LDM→레이저→팩 과정과 1주 경과 사진 등 실방문 디테일이 있어 유용 후기로 판단(비용은 제목과 달리 없음)."
+ },
+ {
+  "id": "5-08_jeffm79_224453836493",
+  "sponsored": true,
+  "sponsored_type": "self_promo",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "울산 디렉터의원 대표원장 김경표입니다.",
+   "[디렉터의원의 진료 철학 보러 가기] ▼▼▼",
+   "울산여드름피부과 결론부터 말씀드리면, 후기 사진은 참고 자료일 뿐"
+  ],
+  "notes": "병원 대표원장이 직접 쓴 자기 병원 홍보글(vo.la 단축링크·지도 첨부)로 self_promo. '울산여드름피부과' 키워드를 문단마다 삽입한 1·2·3 목차형 일반 설명글이라 slop."
+ },
+ {
+  "id": "5-09_ekfhd7321_224467786683",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "피부관리에 200만원과 시간 쏟아부은 사람 저 맞습니다만",
+   "그냥 호전되는건 없고 도루마무 같다는 생각에 화가났어요",
+   "미용위주 피부과를 가신다면 절대 저처럼 무턱대고 회원권 결제하지 마시고"
+  ],
+  "notes": "병원정보 비공개, 링크 없음. 10회권 회차별 기록·이소티논 복용/중단·리쥬란 결과와 불만까지 담은 비판적 실경험 후기."
+ },
+ {
+  "id": "5-10_2hauni_224459303671",
+  "sponsored": true,
+  "sponsored_type": "campaign",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "low",
+  "evidence": [
+   "※ 시술 과정은 제가 방문한 병원에서 실제로 받은 순서이며, 피부 상태와 의료기관에 따라 달라질 수 있습니다.",
+   "보니까 각종 프로모션들도 많이 진행하고 계시던데",
+   "프리모PTT 관리 진행한 병원 정보는 댓글 남겨 주시면 공유해드리겠습니다!"
+  ],
+  "notes": "명시 고지는 없으나 의료광고 가이드형 면책 문구·시술 설명표·시설 홍보 컷·대량 해시태그 등 병원 체험 원고 정황으로 campaign(근거 약함). 1~7일차 경과와 명현 트러블까지 기록해 실경험 정보는 충분."
+ },
+ {
+  "id": "5-11_0101628_224434862816",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "이소티논도 먹어봤는데 저는 3일 정도 만에 울렁거림, 현기증, 손떨림, 구역감이 생겨서 중단했습니다.",
+   "당시에 10회 기준 부가세 제외 약 80만 원 정도였고 압출은 별도 결제했어요!!",
+   "저는 개인적으로 1회 받은 골드 PTT는 큰 효과를 모르겠더라고요."
+  ],
+  "notes": "링크는 본인 2편 글뿐, 고지·배너 없음. 2년간 여러 병원·치료 이력, 비용, 부작용, 효과 없던 것까지 정리한 실경험 후기."
+ },
+ {
+  "id": "5-12_kjh5962-_224424217521",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "medium",
+  "evidence": [
+   "처방받은 약은 항생제와 소염진통제, 항히스타민, 위장운동조절제입니다.",
+   "내성 문제 때문에 너무 오랜 기간 사용하면 안 된다 했고 저는 3일만 사용했어요.",
+   "트러블 패치를 붙여도 되는지 물어봤습니다."
+  ],
+  "notes": "링크는 자기 블로그 글뿐. 결절성 여드름 vs 모낭염 등 설명 패딩이 있으나 염증주사·처방약·경과·재방문까지 실제 진료 경험이 구체적이라 slop 아님."
+ },
+ {
+  "id": "6-01_hot_dragon5_224472696120",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "오늘은 객관적인 발급량과 인기 순위를 바탕으로 가장 많은 사랑을 받고 있는 우리카드 신용카드 추천 대표 3종을",
+   "◆연회비 국내전용 / 해외겸용 30,000원 ◆전월실적 조건 없음"
+  ],
+  "notes": "링크는 자기 블로그 카드사별 시리즈 글뿐이라 대가 근거 없음. 사용 경험 없이 공식 혜택을 정형 템플릿으로 나열한 카드사별 TOP3 양산글(일 3건)이라 slop."
+ },
+ {
+  "id": "6-02_piggy-note_224461134531",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "📌 핵심 요약 기준: 월급 300만원, 월 카드값 90만원 (차 없이 혼자 거주)",
+   "자주 묻는 질문 (FAQ)",
+   "본 글은 정보 제공 목적으로 작성됐으며 특정 카드 상품의 가입을 권유하는 것이 아닙니다."
+  ],
+  "notes": "링크·고지 없음. 가상 소비 시나리오 계산표·핵심요약·FAQ·면책 문구로 구성된 LLM식 구조이고 일 8건 발행 블로그라 실사용 없는 양산 정보글로 slop."
+ },
+ {
+  "id": "6-03_jeeinchoi1440_224473348164",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "목차 1. 신용카드, 할인율보다 중요한 것",
+   "※ 2026년 11월 기준 공개된 카드 상품 안내를 참고했으며"
+  ],
+  "notes": "링크·고지 없음. 공개 상품 안내를 참고한 목차형 BEST3 요약으로 본인 사용 경험이 없어 slop. 한도 주의 등 정보는 정확한 편이나 일반 정보 수준."
+ },
+ {
+  "id": "6-04_bmr0915_224467529403",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "카드 고수들이 신용카드를 고를 때 가장 먼저 확인하는 지표가 바로 피킹률",
+   "4. 자주 묻는 질문 (FAQ):",
+   "놓치면 후회하는 글 BEST3"
+  ],
+  "notes": "링크는 자기 블로그 보험·대출 글뿐. 요약표·피킹률 분석·꿀팁·FAQ 템플릿의 SEO 정보글로 실사용 없음(일 2.8건)이라 slop."
+ },
+ {
+  "id": "6-05_060125_224466850328",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "오늘은 2026년 10월 30일 기준, 30대 직장인 신용카드 추천 3가지를 비교해 보려고 해요.",
+   "이런 분들에게 추천해요."
+  ],
+  "notes": "링크는 자기 블로그 지원금·할인행사 글뿐. 카드 혜택 일반 설명과 '이런 분들에게 추천' 반복 구조로 본인 사용 경험 없는 정보성 원고라 slop."
+ },
+ {
+  "id": "6-06_hot_dragon5_224472999128",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "오늘은 객관적인 데이터를 바탕으로 인기 있는 IBK기업은행 신용카드 TOP 3를 살펴보았습니다.",
+   "◆연회비 국내전용 2,000원 / 해외겸용(Mastercard) 4,000원"
+  ],
+  "notes": "같은 블로거의 카드사별 TOP3 시리즈 템플릿(자기 글 링크만). 혜택 나열뿐 실사용 없어 slop, 대가 근거 없음."
+ },
+ {
+  "id": "6-07_hot_dragon5_224474392382",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "오늘은 객관적인 발급 인기 데이터를 바탕으로 가장 많이 선택받는 농협 신용카드 추천 리스트 3가지를",
+   "한눈에 보는 인기 카드 3종 요약 비교표"
+  ],
+  "notes": "동일 블로거 카드사별 TOP3 양산 템플릿, 자기 글 내부링크 도배. 실사용 없는 혜택 나열이라 slop, 대가 근거 없음."
+ },
+ {
+  "id": "6-08_hiphop2j_224473390475",
+  "sponsored": true,
+  "sponsored_type": "self_promo",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "꿀팁러 추천 설계사를 통하면 연회비 대부분이 지원되고 카드 받는 날 캐시백이 바로 들어옵니다",
+   "10년 넘게 카드만 다뤄 온 분이라 어떤 카드가 내 지출에 맞는지 같이 봐 줍니다 신규 컨설팅을 한번 받아 보세요",
+   "저는 그 카드사로 삼성카드를 권합니다"
+  ],
+  "notes": "삼성카드 상품을 소개한 뒤 카드 설계사(모집인)를 통한 발급·컨설팅으로 유도하는 모집 영업글(단일 카테고리 블로그)로 self_promo. 개인 사용 일화가 한두 줄뿐인 영업 카피라 slop."
+ }
+]

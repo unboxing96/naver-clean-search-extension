@@ -1,0 +1,222 @@
+[
+ {
+  "id": "5-05_hee8ii3_224466652223",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "low",
+  "evidence": [
+   "저는... 일주일에 2번씩 4주동안, 80분씩 수업을 받는데 수강료가 22만원이었고",
+   "이 블로그를 보고 가서 상담하고 등록하실때 제 블로그 보여주시면 할인 가격으로 등록가능하니",
+   "#내돈내산"
+  ],
+  "notes": "#내돈내산 표기에 수강료·시간·레벨테스트·Step up 1단계 등 한 달 수강 경험이 구체적. 다만 '블로그 보여주면 할인' 문구는 학원과의 후기 이벤트 연계 정황이라 대가성 의심이 남아 low."
+ },
+ {
+  "id": "5-06_sosoule_224463725563",
+  "sponsored": true,
+  "sponsored_type": "campaign",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "low",
+  "evidence": [
+   "마지막으로 간 곳이 오피아어학원 강남점이었는데 AI 레벨테스트 리포트 보고 맘에 들어서",
+   "필기고사, 교수법 교육, 시범강의를 통과한 강사진이라길래",
+   "오피아어학원 지점이 여러개여서 수도권에만 5갠가 있고, all 화상수업도 된다고 하니까"
+  ],
+  "notes": "명시 고지는 없으나 '타 학원 2곳 비교 후 선택' 구도, Q&A 템플릿, 강사진 선발·지점 수 등 브랜드 셀링포인트가 정돈돼 있어 바이럴 원고 정황(근거 약함). CEFR B1·논리 57점, 교정 문장 예시 등 구체적 서술은 있어 slop은 아님."
+ },
+ {
+  "id": "5-07_hytyuj_224474715771",
+  "sponsored": true,
+  "sponsored_type": "disclosure",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "※ 이 글은 이상한영어로부터 체험 수업을 지원받아 직접 경험한 내용을 솔직하게 적었습니다.",
+   "수강 기간 50% 미만일 때 변심 환불은 총 결제액의 10% 위약금이 붙고",
+   "누적 수강생 2,400명에 달하고 재등록률 94%라는 숫자도"
+  ],
+  "notes": "체험 수업 지원 고지로 disclosure. 일 3.5건 다작 블로그에 키워드 반복·브랜드 수치 삽입 등 원고 색이 짙지만, 가격대·연기/환불 규정과 아쉬운 점까지 구체 정보가 있어 slop은 아닌 것으로 판단."
+ },
+ {
+  "id": "5-08_g2s_academy_224471917013",
+  "sponsored": true,
+  "sponsored_type": "self_promo",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "일산에서 26년, 현지 영어회화 전문학원 지투에스어학원입니다.",
+   "서울 경기지역 유명학원 및 여타 일산 영어회화 학원들에서 ... 공부하다 오신 분들 후기글 일부입니다."
+  ],
+  "notes": "학원 공식 블로그가 자기 블로그 링크 19개로 수강생 후기를 모아 홍보하는 self_promo. AI 양산형은 아니나 수강료·수업 구성 등 실질 정보 없이 추천사 나열이라 유용 후기 아님."
+ },
+ {
+  "id": "5-09_3cube_224463272550",
+  "sponsored": true,
+  "sponsored_type": "self_promo",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "안녕하세요. 랭귀지큐브 입니다.",
+   "상담문의 : 1544 - 1105 무료 레벨테스트 / 온라인 상담 신청",
+   "Q. 영어회화학원에 다니면 영어를 거의 못하는 직장인도 실제로 말하는 연습을 할 수 있나요? A. 가능합니다."
+  ],
+  "notes": "학원 자체 블로그의 상담 유도 홍보글로 self_promo. Q&A 서두·균일한 문단 리듬의 일반론 패딩이 LLM식이며 같은 블로그 5-10과 거의 동일 구조라 slop."
+ },
+ {
+  "id": "5-10_3cube_224465862687",
+  "sponsored": true,
+  "sponsored_type": "self_promo",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "안녕하세요. 랭귀지큐브 입니다.",
+   "저희 랭귀지큐브 압구정센터에서는 이러한 학습 특성을 고려하여 1:1 맞춤형 영어회화 수업을 운영하고 있습니다.",
+   "이번 분기, 영어를 확실히 정리해 보시겠습니까? 상담문의 : 1544 - 1105"
+  ],
+  "notes": "학원 자체 홍보글(self_promo). 5-09와 내용·구성 거의 동일한 재가공 SEO 원고로 실경험 없이 일반론과 시스템 소개 반복이라 slop."
+ },
+ {
+  "id": "5-11_iloveboradori_224463502759",
+  "sponsored": true,
+  "sponsored_type": "self_promo",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "대구 영어회화학원 상담을 하다 보면 이런 이야기를 꼭 듣게 됩니다.",
+   "시간표 확인하기 제인 제일영어 요일 : 월 · 화 · 수 · 목",
+   "문의 : 카카오톡 lccthebox 웹사이트 : https://theboxis.com/academy/jane.html"
+  ],
+  "notes": "학원(더박스) 측이 상담자 시점에서 특정 강사 반을 소개·모집하는 self_promo. 수업 주제·시간표 등 구체 정보는 있으나 플레이스 후기 인용 위주 홍보라 독자용 후기로는 부족; LLM 양산형은 아님."
+ },
+ {
+  "id": "5-12_fieldefacez3444_224471780635",
+  "sponsored": true,
+  "sponsored_type": "campaign",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "회화학원을 알아보던 중 친구가 ELA어학원을 추천해 줬답니다ㅎㅎ",
+   "ELA어학원에는 미국 로스쿨 출신 한국인 강사님도 계시고 스탠퍼드 출신 원어민 선생님 등",
+   "다만 실제 출석 가능 시간이나 반복 수강 조건은 등록할 때 확인해 보시는 게 좋을 것 같습니다..!"
+  ],
+  "notes": "고지는 없으나 '친구 추천' 페르소나에 강사 이력·프리타임제·위치·할인 이벤트 등 학원 셀링포인트를 순서대로 나열한 대행 원고 정황(rss 없음, 공식 홈페이지 링크)으로 campaign. 수업 내용·가격 등 실제 수강 디테일이 없고 균일한 소제목 구조라 slop."
+ },
+ {
+  "id": "6-01_hyepang_pick_224475048088",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "결론부터 말씀드리면 일반 적금만으로는 매우 어렵습니다.",
+   "💡 핵심 포인트 월 최대 70만 원까지 납입할 수 있으며",
+   "자주 묻는 질문 Q. 군필자의 경우 나이 제한이 어떻게 연장되나요?"
+  ],
+  "notes": "링크·고지 없음. 일 3건 다작 블로그의 LLM식 정책 요약(핵심 포인트·FAQ 템플릿)으로, 신규가입 종료 사실도 반영 안 된 일반론이라 slop."
+ },
+ {
+  "id": "6-02_taeyul2873_224475589791",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "low",
+  "evidence": [
+   "결론부터 말씀드리면, 2026년 현재 신규 가입은 종료된 상태입니다.",
+   "소득 구간에 따라 월 최대 기여금이 3만 3,000원, 2만 9,000원, 2만 5,200원, 2만 1,000원 등으로 달라질 수 있으며",
+   "※ 2026년 11월 13일 기준으로 확인한 정보입니다."
+  ],
+  "notes": "대가성 근거 없음. 번호식 정리·마무리 문구 등 LLM 정형성은 있으나 저빈도 블로그에 신규가입 종료·기여금 구간·전환 절차 등 최신 정보를 출처와 함께 정확히 정리해 정보 가치가 있음(slop 판단 경계)."
+ },
+ {
+  "id": "6-03_anfqkaxhf_224475613368",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "📌 목 차 1. 청년도약계좌 vs 2027년 청년미래적금 핵심 구조 차이",
+   "직접 동일한 저축 조건(매월 50만 원 납입, 36개월 경과 시점)을 기준으로 두 상품의 세후 실수령액을 시뮬레이션해 본 결과",
+   "5. 자주 묻는 질문 (FAQ)8가지"
+  ],
+  "notes": "링크·고지 없음. 목차·괄호 용어풀이·FAQ 8개·출처 나열의 전형적 LLM SEO 원고이며 '2027년 청년미래적금' 수치 등 검증 어려운 내용이 많아 slop."
+ },
+ {
+  "id": "6-04_benefitzoom_224473556460",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "2026년 현재 청년도약계좌는 신규가입이 종료된 상품입니다.",
+   "9. 자주 묻는 질문 Q. 2026년에도 청년도약계좌를 신청할 수 있나요?"
+  ],
+  "notes": "링크는 서민금융진흥원 공식 사이트뿐으로 대가 근거 없음. 내용은 비교적 정확하나 일 6건 단일 카테고리 정책 정보 양산 블로그의 표·FAQ 템플릿 총정리글이라 slop."
+ },
+ {
+  "id": "6-05_wjdgkssk486_224467138837",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "청년도약계좌는 매월 초 일정 기간 동안만 신규 가입 신청을 받고 있습니다.",
+   "2. 90%가 헷갈려하는 청년도약계좌 자격 요건과 실수 3가지",
+   "#청년도약계좌11월신청일정및정부기여금지급요건"
+  ],
+  "notes": "대가 근거 없음. 페르소나 인사말에 템플릿 구조·키워드 해시태그 도배, 종료된 신규가입을 11월 신청 일정으로 안내하는 부정확 정보까지 있어 slop."
+ },
+ {
+  "id": "6-06_ruby2847_224462155497",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "매달 초 서민금융진흥원 및 각 은행 앱에서 가입 신청을 받으며, 약 2주간의 소득 및 가구원 심사를 거쳐요.",
+   "Q질문: 무직자나 주부도 청년도약계좌에 가입할 수 있나요?"
+  ],
+  "notes": "대가 근거 없음. 일 6건 다작 블로그의 균일한 문장 리듬 정책 요약+Q/A 템플릿으로, 구 기여금 기준·신규신청 가능 서술 등 실경험 없는 SEO 글이라 slop."
+ },
+ {
+  "id": "6-07_wg5474_224469430717",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "■ 1. 2026 청년도약계좌 가입 대상 및 소득 요건",
+   "다음 7호 글에서는 일하는 청년과 차상위 계층을 위한",
+   "매월 초 신청 기간에 맞춰 꼭 신청해 보시길 추천드립니다."
+  ],
+  "notes": "대가 근거 없음. 번호 시리즈형 정책 총정리 양산글(■ 섹션·FAQ·다음 글 예고)로 실경험 없고 신청 가능하다는 오래된 정보라 slop."
+ },
+ {
+  "id": "6-08_pois85_224468915916",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "청년도약계좌 만기 수령액의 정확한 계산법과 신청 조건, 그리고 중도 해지 없이 완주하며 자산을 굴리는 실전 포트폴리오 노하우를 명쾌하게 정리해 드립니다.",
+   "아낀 20만 원, 30만 원의 월급을 ISA 계좌나 연금저축펀드로 돌려 미국 S&P500 지수 ETF와 비트코인을 기계적으로 사 모읍니다."
+  ],
+  "notes": "대가 근거 없음. 본인 가입·납입 경험 없이 조건과 대략적 수령액을 나열하고 투자 훈화로 마무리한 일반 정보글(해시태그 도배)이라 slop."
+ }
+]

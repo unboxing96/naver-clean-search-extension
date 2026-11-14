@@ -1,0 +1,226 @@
+[
+ {
+  "id": "4-01_zzzgggg91_224467698792",
+  "sponsored": true,
+  "sponsored_type": "banner",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "cloudreview.co.kr/app/popup/blogWidget/252640/83704",
+   "불필요한 성분은 단1%도 허락하지않는 펫하루 수제 멸균간식",
+   "펫푸드스타일리스트1급, 반려동물관리사1급 등 다양한 자격증 보유자가 직접 연구하며 만드는 수제 간식으로"
+  ],
+  "notes": "클라우드리뷰 체험단 위젯과 svz.kr 단축링크로 banner. 본문 대부분이 브랜드 제공 카피(멸균·HACCP·자격증)이고 급여 반응은 한 줄뿐이라 slop."
+ },
+ {
+  "id": "4-02_yonimiao_224471608681",
+  "sponsored": true,
+  "sponsored_type": "banner",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "99das.com/amz/widget/gugudasLink.do",
+   "강아지선물세트로 좋은 속편한 황태밸런스를 처음 받아보고",
+   "저희 도리는 하루 4~8개 챙겨주고 있습니다."
+  ],
+  "notes": "extImgs에 구구다스 체험단 위젯이 있어 banner. 소포장·제형 크기·노즈워크 급여 등 실제 개봉 서술은 있으나 '강아지선물세트로 좋은' 키워드 반복과 성분 홍보 위주, 단점 없음으로 품질 후기로는 부족."
+ },
+ {
+  "id": "4-03_jjyan79b_224458645894",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "low",
+  "evidence": [
+   "저희 집 강아지는 매일매일 하루도 빠짐없이 산책을 다녀오면 우유를 먹는 게 루틴이에요",
+   "환원유 제품은 잘 먹지 않는 편이라",
+   "가격은 제가 방문했을 때 촬영한 기준이라"
+  ],
+  "notes": "링크·배너 없음. 체크리스트형 구성으로 정보글 성격이 강하지만 이마트 매장 직접 촬영 가격, 자기 강아지 습관, 치즈과자 팁 등 1차 정보가 있어 slop은 아닌 것으로 판단(경계)."
+ },
+ {
+  "id": "4-04_hij94_224473706651",
+  "sponsored": true,
+  "sponsored_type": "banner",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "cloudreview.co.kr/app/popup/blogWidget/252640/106382",
+   "펫푸드 스타일리스트 1급, 반려동물관리사 1급, 한식, 양식, 중식 조리사 및 제빵 기능사, SCA 국제 바리스타 자격증까지 보유한 전문가가",
+   "구매 좌표는 요기 남겨둠!"
+  ],
+  "notes": "'구매하게 되었음'이라 썼지만 클라우드리뷰 체험단 위젯(4-01과 같은 캠페인·같은 svz.kr 링크)으로 banner. 브랜드 카피를 불릿으로 재구성한 원고라 실사용 디테일이 거의 없어 slop."
+ },
+ {
+  "id": "4-05_smh9411_224442193294",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "low",
+  "evidence": [
+   "내돈내산 후기 바로 소개할게요~",
+   "100% 식물성 단백질 기반의 미쉐린급 댕댕이 건강 간식!",
+   "이가 약한 치와와도 잘먹었어요!"
+  ],
+  "notes": "내돈내산 표기, 링크는 검색광고 유입 스마트스토어(구매 흔적)로 대가 근거 없음. 다만 본문 대부분이 홍보 카피형 장점 나열이고 실사용은 몇 줄뿐이라 유용 후기로는 부족(브랜드 원고 의심)."
+ },
+ {
+  "id": "4-06_sunnyzzang68_224470145170",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "2026.10.구매확정",
+   "90g 12,000원 배송비 3,000원 내돈내산",
+   "반려견 콩떡이는 하루에 1대 먹고 있어요"
+  ],
+  "notes": "구매확정 인증 내돈내산. 알러지 강아지의 재구매 이유, 가격, 급여량·뼈간식 주의사항 등 실사용 정보가 있음."
+ },
+ {
+  "id": "4-07_oppue91_224471337007",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "저희 집 예쁜 강아지 말티푸 공주는 2024년에 처음으로 췌장염 판정을 받았어요.",
+   "그때 토사물에 젤리 덩어리가 거의 원래 모양 그대로 남아 있더라고요.",
+   "동물병원: 10,000원 - 쿠팡 및 온라인 쇼핑몰: 17,000원 이상"
+  ],
+  "notes": "링크 없음, 내돈내산. 수의사 추천 경위, 성분·칼로리 계산, 토한 경험 후 으깨 급여하는 팁, 타견 기호성 차이, 구입처별 가격까지 구체적인 장기 사용 후기."
+ },
+ {
+  "id": "4-08_choyu-_-jin_224462281201",
+  "sponsored": true,
+  "sponsored_type": "banner",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "reviewplace.co.kr/blog_traffic.php",
+   "백화점 1위 화식이라고 함!!",
+   "덩어리로 바로 주면 한번에 꿀꺽할까봐 한입크기로 잘랐음!"
+  ],
+  "notes": "리뷰플레이스 체험단 트래픽 배너로 banner. 2살 누룽지 급여 장면은 있으나 브랜드 효능 문구(눈물자국·포스트바이오틱스) 전달 비중이 크고 단점이 없어 품질 후기로는 부족."
+ },
+ {
+  "id": "4-09_ngswbest0707_224467026415",
+  "sponsored": true,
+  "sponsored_type": "banner",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "stylec.co.kr/blogFooter/157666/5859719",
+   "이번에 댕댕이연구소에서 나온 신제품 오로지칩을 만나보게 되었어요.",
+   "다행히 쿠키와 초롱이 모두 맛있게 잘 먹어줘서 뿌듯했어요."
+  ],
+  "notes": "스타일씨 체험단 푸터 배너로 banner. 제형·크기·성분 등 제품 구체 정보 없이 '잘 먹었다'와 분리불안 일반론을 반복하는 키워드 원고라 slop."
+ },
+ {
+  "id": "4-10_sunnypuppy__224459453186",
+  "sponsored": true,
+  "sponsored_type": "banner",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "reviewplace.co.kr/blog_traffic.php",
+   "그래서 사랑이에게 간식을 보여주고, 냄새를 맡는 모습부터 먹는 과정까지 살펴보려고 해요.",
+   "사랑이가 실제로 먹는 모습을 촬영해 두면 제품의 크기와 급여하는 상황도 함께 보여줄 수 있어 더욱 생생한 후기가 될 것 같아요."
+  ],
+  "notes": "리뷰플레이스 체험단 배너와 naver.me 제품 링크로 banner. 실제 급여 결과 없이 '살펴보려고 해요' 식 미래형·패키지 표기 나열로 채운 LLM풍 원고라 slop."
+ },
+ {
+  "id": "4-11_xiaoxuanfei_224474055341",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "low",
+  "evidence": [
+   "가격 12,980원 (저는 3,000원 할인할 때 구매했어요)",
+   "제가 직접 세어보니 한 봉지에 총 35개 정도 들어 있었어요",
+   "노견인데 이러다가 이빨 나가는 건 아닌지 ㅠ"
+  ],
+  "notes": "트레이더스 매장 구매 후기로 개수 직접 세기, 딱딱함 단점 등 실사용이 구체적. '이런 상품 어때요?' naver.me 상품 카드 1개가 있어 쇼핑커넥트 가능성은 있으나 고지가 없어 none으로 판단(affiliate 여지로 low)."
+ },
+ {
+  "id": "4-12_vroom91_224459347853",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "저희는 펫페어에서 150g 대용량을 21,800원에 샀는데요",
+   "다만 냄새가 진하기 때문에 양치에 신경 써야 돼요",
+   "단점으로는 부스러기가 잘 생길 수 있어요"
+  ],
+  "notes": "공식 브랜드스토어 일반 링크만 있고 고지·배너 없음. 몇 년간 급여, 펫페어 구매가, 크기·칼로리·나트륨과 단점까지 담은 실사용 후기."
+ },
+ {
+  "id": "5-01_giodi227_224459469889",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "low",
+  "evidence": [
+   "오른쪽 / 왼쪽 각각 75샷으로 중안부 리프팅 마친 후",
+   "내가 통증보다 뜨거움에 취약한 편이라서 나중엔 좀 힘들어졌다",
+   "13,000원 건강 스무디까지 무료로 마실 수 있었다"
+  ],
+  "notes": "명시 고지는 없으나 가격 미기재, 병원 시설·혜택 칭찬 위주로 병원 체험 원고 의심(근거 부족으로 none). 샷 배분·마취 시간·열감 통증·일자별 경과 등 실제 시술 서술은 구체적."
+ },
+ {
+  "id": "5-02_do_cong_2_224472800564",
+  "sponsored": true,
+  "sponsored_type": "campaign",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "제가 방문한 곳은 100샷을 넘어가더라도 별도의 샷수 추가금 없이 개인 상태에 맞춰 진행한다고 해요.",
+   "에어젯2는 포도당이 아닌 히알루론산과 국소마취제가 포함된 솔루션을 사용한다고 해요.",
+   "분사되는 순간 압력이 느껴질 수 있지만 솔루션에 마취 성분이 포함되어 있어 통증 부담을 줄일 수 있다고 해요."
+  ],
+  "notes": "고지는 없으나 병원 셀링포인트(샷수 추가금 없음·HA 솔루션)를 '안내받았어요'로 반복 전달하고 지역 해시태그를 대량 삽입한 병원 마케팅 원고 정황으로 campaign. 본인 통증·변화 서술 없이 '사진으로 기록했다'만 반복하는 정형 원고라 slop."
+ },
+ {
+  "id": "5-03_kkkimsj618_224473071113",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "low",
+  "evidence": [
+   "자료 출처 | 엠페이스 공식 블로그",
+   "앰버서더가 배우 박규영 님인데",
+   "내돈내산으로 받은 찐후기라 과장 없이 솔직하게 적어봤어요."
+  ],
+  "notes": "내돈내산 주장이고 링크·배너 없음. 공식 블로그 자료·브랜드북·'표정의 노화' 슬로건 등 브랜드 메시지 비중이 커 캠페인 의심은 있으나 근거 부족. 세안·어플리케이터·열감 등 체험 서술은 있으나 가격·단점이 없어 품질 후기로는 부족."
+ },
+ {
+  "id": "5-04_clf123_224470318360",
+  "sponsored": true,
+  "sponsored_type": "campaign",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "low",
+  "evidence": [
+   "* 올타이트리프팅 400샷을 받는 고객에게 V라인 보톡스 또는 턱보톡스 서비스를 제공하는 이벤트 진행 중",
+   "궁금하신 분들은 비댓으로 문의주세요",
+   "바로 손선풍기를 준비해서 쥐여주셨다는 것"
+  ],
+  "notes": "내돈내산 2회차라 하나 병원 이벤트 홍보 문구, 병원명 숨기고 비댓 문의 유도(소개 마케팅 전형)로 campaign으로 판단(근거 약함). 손선풍기·열감 등 체험은 있으나 일방적 홍보 톤이라 품질 후기로는 부족."
+ }
+]

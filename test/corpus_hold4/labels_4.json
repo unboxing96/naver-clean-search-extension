@@ -1,0 +1,205 @@
+[
+ {
+  "id": "5-05_happypuppy___224473109522",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "low",
+  "evidence": [
+   "2026년 10월 보도된 교육부 제출 자료에 따르면",
+   "여러분이라면 매달 149만원을 내고 영어유치원에 보내실건가요?"
+  ],
+  "notes": "고지·링크 없음. 보도된 평균 비용 수치에 일반론 의견을 덧붙인 짧은 칼럼형 글로 본인 경험·구체 정보가 없어 slop으로 판단(다작 블로그는 아님, 경계)."
+ },
+ {
+  "id": "5-06_homeandgrow82_224470736406",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "low",
+  "evidence": [
+   "외국인을 대하는 낯설음은 줄었지만, 영어 실력에서는 들인 비용만큼의 차이를 느끼지 못했습니다.",
+   "/ AI 생성 이미지"
+  ],
+  "notes": "고지·링크 없음. 초4 딸 영유 경험을 내세우지만 원비·기간·원 특징 등 구체 정보가 전혀 없고 같은 결론을 반복하는 균일한 LLM식 문체에 AI 생성 이미지라 slop으로 판단(실경험일 가능성은 남음)."
+ },
+ {
+  "id": "5-08_almighty0905_224473054148",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "medium",
+  "evidence": [
+   "그래서 공립, 사립, 영어유치원 입학설명회를 다 다녀왔어요.",
+   "🎫 입학금 15만 원 (처음 한 번) 📅 매달 6만 원대 🚌 차량 한 달 2만 원",
+   "제가 다녀온 곳은 한 달 100만 원대였어요."
+  ],
+  "notes": "고지·링크 없음. 다작 블로그(일 4.9건)·이모지 구조이나 설명회 방문으로 들은 실제 원비와 공식 지원금 출처를 구체적으로 정리해 유용한 정보글로 판단."
+ },
+ {
+  "id": "5-09_letterroom_224462735078",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "우리 죠는 아직 유치원 갈 나이는 아니지만,, 주변에서 유치원 얘기가 하도 많이 들리니,, 미리 미리 찾아봤지요",
+   "2026년 11월 2일 기준 공개 자료를 제가 정리한 내용이에요."
+  ],
+  "notes": "고지·링크 없음. 일 5.6건 발행 블로그가 본인 경험 없이 교육부 보도자료·복지로 수치를 옮겨 정리한 일정·비용 정보글이라 slop."
+ },
+ {
+  "id": "5-10_berry_mom16_224475578909",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "첫째가 다닌 영유는 정원이 12명이었고, 원어민 담임선생님 한분과 이중언어 담임선생님 한 분이 함께 케어해 주셨어요.",
+   "첫째 때는 4년 전이었는데, 부대비용까지 합쳐 월 150만원 정도 들었어요.",
+   "같은 곳을 둘째 때문에 다시 알아보니 월 180~190만원 정도 하더라고요."
+  ],
+  "notes": "고지·제휴 링크 없음(자기 블로그 링크만). 첫째 7세 1년 영유 경험과 정원·교사 구성·비용 인상폭, 절충형의 한계 등 구체적 1차 경험이 담긴 시리즈 후기."
+ },
+ {
+  "id": "5-11_hajung2_224466669349",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "아직 두 달째 다니는 중이지만, 비용만으로 설명하기 어려운 만족스러운 부분들이 생겼거든요.",
+   "다만 반별 인원과 교사 구성은 원마다 다르니 상담할 때 직접 확인해 보시는 걸 추천해요."
+  ],
+  "notes": "고지·링크 없음. 일 14건 발행·단일 카테고리 신생 블로그로, 원비 액수·원 특징 없이 장점 6가지를 균일한 문단과 '원마다 다르다' 단서로 채운 페르소나형 글이라 slop. 학원 홍보 원고 의심은 근거 부족."
+ },
+ {
+  "id": "5-12_gkffjd2_224474405444",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "실제 보도된 사례와 교육비 통계를 바탕으로 살펴봤습니다.",
+   "뉴스핌 보도에서는 서울 송파구에 거주하는 36세 학부모의 사례가 소개했는데요."
+  ],
+  "notes": "고지·링크 없음. 제목은 '보낸 결과'지만 본인 경험 없이 뉴스 기사·통계를 재구성한 낚시형 이슈 글이라 slop."
+ },
+ {
+  "id": "6-01_veritasvaluation_224473468418",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "low",
+  "evidence": [
+   "총급여 5,000만원인 직장인이 올해 월 25만원씩 10개월, 모두 250만원을 넣었다고 가정했고요.",
+   "2026년 12월 31일은 목요일이지만 한국거래소 연말 휴장일이라, 주식시장 마지막 거래일은 12월 30일 수요일이에요.",
+   "그래서 12월에 목돈을 넣기 전에 저는 작년 원천징수영수증의 결정세액부터 확인합니다."
+  ],
+  "notes": "고지·링크 없음. 일 3.7건 발행 정보 블로그이나 휴장일 마감, 결정세액 한계, 직접 계산 예시, 세제개편안 등 구체적이고 시의성 있는 정보가 있어 slop 아닌 유용 정보로 판단(문체는 정형적, 경계)."
+ },
+ {
+  "id": "6-02_0612psh_224474494494",
+  "sponsored": true,
+  "sponsored_type": "self_promo",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "low",
+  "evidence": [
+   "금융전문가의 시선으로 핵심만 정리해 드립니다!",
+   "내 월급에서 '보험료'와 '연금·투자 자금'의 황금 비율을 어떻게 세팅해야 할지 고민되시는 분들은 편하게 질문 남겨주세요!",
+   "안녕하세요, 실전으로 증명하는 금융전문가 박성현입니다."
+  ],
+  "notes": "금융전문가 자칭 필자가 보험료·자산배분 상담 문의를 유도해 자기 서비스 홍보로 보아 self_promo(근거 약함). 내용은 공제한도·해지 페널티 등 일반 설명의 템플릿 정리라 slop."
+ },
+ {
+  "id": "6-03_lancelot85_224475678636",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "low",
+  "evidence": [
+   "미래에셋증권 『최소한의 세금상식』을 바탕으로 살펴보자.",
+   "예를 들어 지난해 공제 한도를 초과해 납입했다면, 올해 납입 여력이 부족할 때 미공제 금액의 일부를 올해 납입한 것으로 전환 신청할 수 있다."
+  ],
+  "notes": "고지·제휴 링크 없음. 증권사 발간 책을 요약한 정보글로 실경험은 없으나 한도 초과 납입의 과세이연·건보료·미공제분 전환 등 덜 알려진 실질 정보가 있어 slop 아님으로 판단(경계). 증권사 캠페인 의심은 근거 없음."
+ },
+ {
+  "id": "6-04_kkom_note_224475266117",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "계좌 개설부터 상품 고를 때 체크할 점, 이미 연금저축보험이 있는 경우까지 순서대로 정리했어요.",
+   "연금저축 IRP 증권사 이벤트 비교, 2026 연말 혜택 5곳 정리"
+  ],
+  "notes": "고지·제휴 링크 없음(자기 블로그 이벤트 비교글로 유도). 일 7.7건 발행 신생 블로그의 체크 이모지 템플릿 일반 가입 안내라 slop."
+ },
+ {
+  "id": "6-05_phillaslie_224463387841",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "[핵심요약]",
+   "❙ 자주 묻는 질문 (FAQ)",
+   "실제로 한국은행과 금융감독원의 연금 가입자 실태 분석을 살펴보면, 55세 이전 주택 구입이나 목돈 마련을 위해 연금 계좌를 중도 해지하면서 환급받은 돈 이상의 패널티를 무는 가입자가 매년 상당수 발생합니다."
+  ],
+  "notes": "고지·제휴 링크 없음. 핵심요약·목차·FAQ·법조문 인용의 전형적 LLM SEO 총정리 템플릿(일 4건 발행)으로 실경험 없고 근거 불명 주장도 있어 slop."
+ },
+ {
+  "id": "6-06_hungry114_224472233850",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "low",
+  "evidence": [
+   "📌 핵심 요약",
+   "목 차 ① 연금저축펀드에서 살 수 있는 ETF는?",
+   "퇴직연금(IRP·DC)은 파생상품 위험평가액이 ETF 자산의 40%를 넘는 파생형 ETF를 담을 수 없습니다."
+  ],
+  "notes": "고지·링크 없음. 선물 ETF의 IRP 제한 등 구체 정보는 있으나 핵심요약·목차·섹션별 요약문·FAQ 반복의 LLM식 템플릿 구조라 slop으로 판단(정보 정확도는 양호, 경계)."
+ },
+ {
+  "id": "6-07_tinyfox1_224471213151",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "연금저축 제도의 정확한 뜻과 세액공제가 적용되는 원리를 살펴본다.",
+   "・세액공제는 산출된 세금에서 일정 금액을 직접 차감한다.",
+   "디지털 온누리상품권 신청 및 사용 방법"
+  ],
+  "notes": "고지·제휴 링크 없음. 섹션마다 '~을 살펴본다' 도입·불릿 요약·같은 문장 반복·체크리스트·FAQ로 이뤄진 LLM 생성 템플릿이고 온누리상품권·환전 등 무관 주제 링크를 단 잡블로그라 slop."
+ },
+ {
+  "id": "6-08_sesangsa_uni_224475670599",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "https://korea.nabo.go.kr/board/file/down.do?fid=33319156&utm_source=chatgpt.com",
+   "가입 전 확인하세요. 내 소득에 적용되는 세액공제율은 얼마인가?",
+   "연금저축펀드 가입 전 최종 체크리스트"
+  ],
+  "notes": "고지·제휴 링크 없음. 출처 링크에 utm_source=chatgpt.com 잔재, 'png' 파일명 캡션, 섹션별 체크리스트 반복의 ChatGPT 생성 정리글이라 slop."
+ }
+]

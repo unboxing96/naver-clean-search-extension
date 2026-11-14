@@ -1,0 +1,213 @@
+[
+ {
+  "id": "4-01_mochi_995_224469373870",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "올해 1~8월 2030세대가 해지한 청약통장은 새로 만든 통장보다 8만좌 많았어요.",
+   "함께 보면 좋은 글"
+  ],
+  "notes": "대가 근거 없음. 하루 7건 가까이 올리는 블로그의 뉴스 재가공형 글로 본인 상황 없이 기사 수치·표·Q&A로 정리해 slop(내용 정확도는 괜찮은 편)."
+ },
+ {
+  "id": "4-02_jamyami_224469615779",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "오늘은 돈트리버가 청년주택드림청약통장의 혜택부터 2%대 전용 대출 연계 팁, 기존 통장 전환 방법까지 알짜배기로 정리해 드립니다!",
+   "🐾 돈트리버의 알짜 요약"
+  ],
+  "notes": "링크·고지 없음. 이모지 헤더와 요약 박스로 짠 정책 정리 템플릿(일 5건 발행), 경험 없는 일반 설명이라 slop."
+ },
+ {
+  "id": "4-03_gktnrndlsrks_224470167479",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "전환 대상은 만 19세 이상 34세 이하의 무주택자예요.",
+   "청약 자격과 관련한 기존 가입기간·납입인정회차·납입원금은 연속해서 인정돼요."
+  ],
+  "notes": "대가 근거 없음. 하루 12건 가까이 발행하는 블로그의 공식 안내 재서술형 정책 설명문으로 경험이 없어 slop."
+ },
+ {
+  "id": "4-04_kihsu2010_224464727532",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "■ 목차 최대 4.5% 금리 연말정산 소득공제 가입 대상과 조건",
+   "중요한 사실 확인: 이미지에 표시된 연소득 7,000만원 기준은"
+  ],
+  "notes": "링크·고지 없음. 목차·표·맺음말·참고자료 구조의 LLM식 정책 정리글로 본인 사례가 없어 slop."
+ },
+ {
+  "id": "4-05_lifeinapgujeong_224471287462",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "medium",
+  "evidence": [
+   "현재 제 통장에는 약 1,500만 원, 아내 통장에는 약 500만 원 정도가 들어있는데요.",
+   "저는 월 10만 원, 아내는 월 2만 원씩 자동이체를 걸어두고 있는데요."
+  ],
+  "notes": "대가 근거 없음. 25년 된 구 청약통장 전환 후 1주택자로서 해지 여부를 본인 잔액·납입액으로 따져본 1인칭 글이라 slop 아님. 다작 블로그이고 정리 형식은 다소 정형적."
+ },
+ {
+  "id": "4-06_neoflat1116_224470333771",
+  "sponsored": true,
+  "sponsored_type": "self_promo",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "low",
+  "evidence": [
+   "https://gobang.kr/contents/8403",
+   "더 많은 꿀팁은 고방에서 확인해보세요!"
+  ],
+  "notes": "고방(gobang.kr) 콘텐츠를 그대로 옮기고 해당 플랫폼 유입을 유도해 플랫폼 자체 홍보로 판단(운영 주체 불확실). 퀴즈·표·체크리스트 템플릿의 정책 정리라 slop."
+ },
+ {
+  "id": "4-07_gksrnrtkwp2_224473588438",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "282만명이 청약통장 해지…공공임대·디딤돌 '실탄' 줄어들어 한국경제",
+   "구분 주요 내용/데이터 시장 영향 및 시사점"
+  ],
+  "notes": "기사 링크 외 대가 근거 없음. 기사 수치를 '구분/주요 내용/시사점' 표 템플릿에 반복 정리한 재가공 글로 '제가 직접 분석' 말뿐 경험이 없어 slop."
+ },
+ {
+  "id": "4-08_pigletbb_224465716733",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "※ 2026년 11월 5일 확인 자료 기준입니다.",
+   "기존 청약통장은 해지하지 말고 ‘전환’하세요"
+  ],
+  "notes": "링크·고지 없음. 하루 6건 이상 발행 블로그의 공식 안내 표 정리 정책글로 경험이 없어 slop."
+ },
+ {
+  "id": "4-09_hykdy82_224469885869",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "안녕하세요^^ 바른 보험 바른 보상 김덕용 대표입니다.",
+   "💡한눈에 보는 핵심정리"
+  ],
+  "notes": "보험 설계사 브랜딩 블로그지만 본문에서 자기 서비스 홍보는 없어 none. 목차·표·핵심정리 구조로 공식 자료를 재정리한 정책글이라 slop(출처 표기는 성실)."
+ },
+ {
+  "id": "4-10_kangbj1991_224468170083",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "low",
+  "evidence": [
+   "kangbj91 | 인포크링크 kangbj91님의 링크페이지를 구경해보세요 👀 link.inpock.co.kr",
+   "👉 자세한 내용 바로가기 👈",
+   "※ 본문 이미지는 AI 제작 정보 이미지로"
+  ],
+  "notes": "인포크링크 3회 반복·외부 티스토리 유도 링크가 있어 수익화 퍼널 의심이나 수수료 근거는 확인 안 됨. 하루 8건 발행, AI 이미지의 공식 경로 나열형 정리글이라 slop."
+ },
+ {
+  "id": "4-11_tobegang_224468997022",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "오늘도 투자 판단에 도움이 될 수 있도록 핵심만 쉽고 간단하게 정리해 드릴게요.",
+   "부산에서 청약을 준비한다면 통장 전환 전에 세 가지를 확인합니다"
+  ],
+  "notes": "링크·고지 없음. 기금 안내를 재서술한 정책 설명문에 맥락 없는 '부산' 키워드 삽입까지 있어 SEO형 slop."
+ },
+ {
+  "id": "4-12_dmoon88_224474552021",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "가입 문턱은 7천만원으로 열렸는데, 비과세 기준은 여전히 총급여 3,600만원에 머물러 있습니다.",
+   "[ 사진 출처 : 직접 제작 · 자료: 국토교통부 보도자료(2026.10.12), 주택도시기금 포털 ]"
+  ],
+  "notes": "대가 근거 없음. 보도자료 재정리형 정책글로 문장이 중간에 끊긴 곳이 여럿인 자동 생성 흔적이 있고 경험이 없어 slop."
+ },
+ {
+  "id": "5-01_joytrip8_224469747839",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "https://link.coupang.com/a/iwfR1Ftaiy",
+   "출발확정후쿠오카3일특급힐튼1박고급히젠야료칸1박료칸온천유후인,벳부,다자이후 네이버 티켓·패키지 naver.me",
+   "utm_source=chatgpt.com"
+  ],
+  "notes": "쿠팡 파트너스 링크와 주제와 무관한 naver.me 패키지 상품 카드로 affiliate(고지 문구는 미확인). chatgpt 유입 링크가 남은 표·FAQ 템플릿 체크리스트로 실제 여행 경험이 없어 slop."
+ },
+ {
+  "id": "5-02_nomadtravel79_224469650091",
+  "sponsored": true,
+  "sponsored_type": "self_promo",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "안녕하세요 노마드트래블 에디터입니다!😊",
+   "🌟 노마드트래블 유럽 세미패키지 추천!",
+   "👇🏻노마드트래블 대표 번호👇🏻 1660-0141 또는 02-2055-2383"
+  ],
+  "notes": "여행사가 자사 세미패키지를 홍보하는 글로 self_promo. 준비물 부분은 일반 체크리스트·BEST 5 나열이라 slop."
+ },
+ {
+  "id": "5-03_xolac_224474484978",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "low",
+  "evidence": [
+   "현지 돌바닥에서 바퀴 깨지고 완전 멘붕 온 적이 있거든요 ㅠ.ㅠ",
+   "이틀만 써도 누렇게 변하는 걸 보면 진짜 깜짝 놀란답니다."
+  ],
+  "notes": "링크·고지 없음. 경험담 한두 줄이 있으나 번호 헤더·이모지·결론 선제시의 정형 구조와 일반 팁 나열이 대부분이라 slop으로 판단(경계)."
+ },
+ {
+  "id": "5-04_dayjiha_224473642971",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "이 글에는 쇼핑 커넥트 상품이 포함되어 있으며, 상품 판매 시 크리에이터는 수수료를 받습니다.",
+   "▼ 유럽 여러 나라 한 번에 쓰는 이심"
+  ],
+  "notes": "쇼핑커넥트 고지와 naver.me·brandconnect 상품 카드 6개로 affiliate. 하루 13건 발행 블로그로 실제 여행 기록 없이 항목마다 상품 링크로 유도하는 구성이라 slop."
+ }
+]

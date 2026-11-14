@@ -1,0 +1,221 @@
+[
+ {
+  "id": "6-09_thd0364_224475862192",
+  "sponsored": true,
+  "sponsored_type": "self_promo",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "상담 문의 : 더블유에셋 다산센터 송찬석센터장 ☎️ 010-2315-6598",
+   "설계사가 추천하는 실전 가입 가이드"
+  ],
+  "notes": "1인GA 보험설계사 센터장이 연락처·지도 링크로 상담을 유도하는 자기 영업글이라 self_promo. 내용은 세 상품 장단점 일반 비교 템플릿이라 slop."
+ },
+ {
+  "id": "6-10_best-choi9_224475253103",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "총 매입금액 : 37,893,805원 평가금액 : 43,067,995원",
+   "TIGER 인도 니프티 50 815주 -12.35%",
+   "2022년부터 연금저축을 시작했고 22~26년도 현재까지의 투자 성과입니다"
+  ],
+  "notes": "고지·링크 없음. 본인 연금저축 계좌의 매입액·종목별 수익률·추가 매수 내역과 손실 종목까지 공개한 실투자 기록이라 유용한 1차 정보."
+ },
+ {
+  "id": "6-11_gipgonam_224473536246",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "medium",
+  "evidence": [
+   "저는 약 2년 동안 매달 10만 원씩 납입하던 IRP 자동이체를 중단했습니다.",
+   "일단 월 10만 원씩 소액으로 시작하면서 국내 상장 미국S&P500 ETF를 적립식으로 모아볼 생각이에요."
+  ],
+  "notes": "고지·제휴 링크 없음(자기 블로그 링크만). IRP 운용 경험과 전환 결정, 급전 인출 시뮬레이션 등 본인 판단 근거가 있는 비교글이라 slop 아님(포트폴리오 공개는 얕음)."
+ },
+ {
+  "id": "6-12_weeklypickleplus_224467787430",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "먼저 핵심만 요약하면",
+   "STEP 1. 올해 이미 납입한 금액 확인",
+   "이 글은 2026년 납입분 기준의 일반적인 세제 정보를 정리한 자료이며, 투자 권유나 세무 자문이 아닙니다."
+  ],
+  "notes": "고지·제휴 링크 없음(공공·증권사 안내 출처 링크). 경험 없이 한도·공제율 표와 STEP·주의사항 템플릿으로 공개 정보를 반복 정리한 일반 설명글이라 slop."
+ },
+ {
+  "id": "7-01_shinjuhee___224474785519",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "low",
+  "evidence": [
+   "https://www.coupang.com/vp/products/9808021501?vendorItemId=96284141604&sourceType=MyCoupang_my_orders_list_product_title",
+   "쿠팡에서 주문하고 배송받자마자 궁금한 마음에 바로 택배를 뜯어봤다!",
+   "실제로 노트북을 올려놓고 작업도 해봤는데 흔들리거나 불안정한 느낌 없이"
+  ],
+  "notes": "내돈내산 표기, 링크는 쿠팡 주문내역에서 연 일반 상품 링크로 제휴 아님. 직접 개봉·거치 사진 기반 실사용이나 단점 없이 장점 TOP5 위주라 얕음(경계)."
+ },
+ {
+  "id": "7-02_yoon_4952_224470835667",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "medium",
+  "evidence": [
+   "저는 삼성 노트북을 올리고 블루투스 키보드를 따로 연결해서 써요.",
+   "첫째, 양쪽 높이를 따로 맞춰야 해서 처음엔 칸을 세느라 조금 헷갈려요."
+  ],
+  "notes": "고지·링크 없음. 구성품·높이 조절 방식·거치 모습과 아쉬운 점까지 담은 실사용 후기. 구매처 언급이 없어 제공 의심은 남으나 근거 없음."
+ },
+ {
+  "id": "7-03_calminmauve__224469572821",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "medium",
+  "evidence": [
+   "https://link.coupang.com/a/itRVUVXQf6",
+   "저는 퇴근하고 집에 와서도 노트북을 평균 3~4시간 정도 하는데",
+   "첫째, 각도와 높이가 고정되어 있어서 조절이 불가능한게 아쉽긴해요."
+  ],
+  "notes": "link.coupang.com 파트너스 링크(고지 문구는 없음)로 affiliate. 남편 제품을 써보고 구매한 계기, 손목 사용감, 배송비 포함 가격 비교, 고정형·휴대성 단점까지 있어 실사용 후기."
+ },
+ {
+  "id": "7-04_deskfitnote__224458432190",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "이 글에는 쇼핑 커넥트 상품이 포함되어 있으며, 상품 판매 시 크리에이터는 수수료를 받습니다.",
+   "직접 구매·사용한 후기가 아닌 상품 선택 가이드입니다.",
+   "치수·무게·구성은 해당 판매처 안내 기준이며"
+  ],
+  "notes": "쇼핑커넥트 고지와 brandconnect 링크 5개로 affiliate. 스스로 실사용 아님을 밝힌 판매처 스펙 기반 비교 가이드라 정리는 성실하나 slop."
+ },
+ {
+  "id": "7-05_haemandalman_224470323872",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "\"이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.\"",
+   "시중에 다양한 브랜드들 중에서 평판이 우수한 제품을 골라보았습니다."
+  ],
+  "notes": "쇼핑커넥트 고지와 naver.me 링크 반복으로 affiliate. 상세페이지 기능을 문단마다 이모지로 옮긴 판매 카피뿐 실사용 서술이 없어 slop."
+ },
+ {
+  "id": "7-06_12alsgud13_224464263507",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "내돈내산 인증 쇼핑 지클릭커 콜드마스터 NC10 쿨링패드 노트북 쿨러 거치대 더보기 2026.11.구매확정",
+   "제품 설명에는 10인치~15.6인치라고 표기되어 있지만 16인치까지는 사용이 가능했다.",
+   "냉각 효율은 솔직히 큰 차이는 모르겠지만"
+  ],
+  "notes": "구매확정 인증의 내돈내산, 링크는 일반 스마트스토어. 기존 쿨러와의 비교, 16인치 호환 확인, 냉각 효과 한계 등 구체적 실사용 후기."
+ },
+ {
+  "id": "7-07_seojg3476_224472375493",
+  "sponsored": true,
+  "sponsored_type": "banner",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "https://www.ringble.co.kr/wys2/file_attach/2025/04/21/1745197924_90766.png",
+   "https://mkt.shopping.naver.com/link/69e721e3b0ec2e391025e22e",
+   "퍼플래빗 3in1 멀티 스탠드 핵심 스펙 안내"
+  ],
+  "notes": "extImgs에 체험단 플랫폼 링블 이미지와 쇼핑 마케팅 추적 링크가 있어 banner. 음악 작업 활용 등 일부 실사용은 있으나 제공 스펙 카피와 '~겠더라고요' 추정 서술 비중이 커 품질 후기로는 부족."
+ },
+ {
+  "id": "7-08_reviewdaeun_224463083000",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "low",
+  "evidence": [
+   "노트북 거치대 고민하고 있었다면 지금 가격이 최저가니까 빨리 사세요..",
+   "라라밤 노트북 거치대 최저가로 사기 ▼▼▼",
+   "저는 3년 전에 5만원대에 구매했었는데"
+  ],
+  "notes": "고지는 없으나 naver.me 상품 카드 반복과 세일 구매 유도로 affiliate. 3년 사용·회전 기능 위주 사용감은 있어 slop은 아니나 같은 내용 반복과 키워드 삽입이 많고 단점이 없어 품질 후기로는 부족(경계)."
+ },
+ {
+  "id": "7-09_ksh753159_224474734376",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다",
+   "5kg 바벨 원판 두 개를 올린 사진처럼 최대 10kg까지 지탱하고, 43.1cm 17인치 노트북까지 올릴 수 있다고 안내돼요(LG gram 기준)."
+  ],
+  "notes": "쇼핑커넥트 고지와 naver.me 링크로 affiliate. 상세페이지 사진·스펙을 풀어 쓴 장점 나열로 본인 사용 서술이 없어 slop."
+ },
+ {
+  "id": "7-10_smallview_224442327358",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "지금은 노트북 밑에 두꺼운 책 두 권을 받쳐 두는데 높이가 애매해요.",
+   "크리에이트 T3는 어떤 구조인지 따져 보게 돼요.",
+   "https://naver.me/I5waQFci"
+  ],
+  "notes": "고지는 없으나 naver.me 상품 카드로 affiliate(같은 T3 상품이 다른 쇼핑커넥트 글에도 등장). 제품을 써보지 않고 '원탁·아들 숙제' 페르소나 문장과 스펙을 반복 삽입한 생성형 원고라 slop."
+ },
+ {
+  "id": "7-11_sunnyk0702_224472323529",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "이 글에는 쇼핑 커넥트 상품이 포함되어 있으며, 상품 판매 시 크리에이터는 수수료를 받습니다.",
+   "목차 1. 모락 시뮬러S의 기본 특징",
+   "활용하기 괜찮아 보여요."
+  ],
+  "notes": "쇼핑커넥트 고지와 brandconnect 링크로 affiliate. 일 6건 발행 블로그의 목차형 스펙·사용법 정리로 실사용 없이 '~보여요' 추정뿐이라 slop."
+ },
+ {
+  "id": "7-12_yojeueum_224448748023",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "medium",
+  "evidence": [
+   "\"직접 구매하여 작성한 솔직 후기입니다.\"",
+   "제가 사용하는 무거운 오멘16 노트북(2.39kg)도 거뜬히 버텨내며",
+   "이케아 고덕 쇼룸을 구경하다가 \"한 번 써볼까?\" 하고 가벼운 마음으로 집어온 아이템이에요."
+  ],
+  "notes": "내돈내산 표기, 링크 없음. 두 제품을 실제 노트북(오멘16·그램)으로 쓴 사용감, 구매 경위, 하단 수납 팁 등 구체적 실사용. 문체가 다소 홍보조이고 단점 언급은 적음."
+ }
+]

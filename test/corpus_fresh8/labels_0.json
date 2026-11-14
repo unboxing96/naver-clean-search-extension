@@ -1,0 +1,218 @@
+[
+ {
+  "id": "0-01_malifo_224458383349",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "❓ 자주 묻는 질문 (FAQ)",
+   "먼지가 쌓인 상단을 손으로 쓸어보면 까끌한 느낌이 그대로 느껴질 정도라",
+   "귀지 핀셋 고를 때 놓치기 쉬운 차이"
+  ],
+  "notes": "대가성 근거 없음(자기 블로그 링크만). 하루 15건 발행 블로그의 정형화된 도입-소제목-번호목록-FAQ 템플릿에 감각 묘사형 가짜 일화를 끼운 LLM식 일반 설명글이라 slop."
+ },
+ {
+  "id": "0-02_jojoharu1000_224468807990",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "이 글에는 쇼핑 커넥트 상품이 포함되어 있으며, 상품 판매 시 크리에이터는 수수료를 받습니다.",
+   "해외 홈스타일링 사이트에서 아주 알짜배기만 쏙쏙 골라온 원룸인테리어 꿀팁 9가지"
+  ],
+  "notes": "쇼핑커넥트 고지와 brandconnect 상품 카드 10개로 affiliate. 해외 사이트 팁을 옮겨 적고 상품 카드를 끼운 글로 본인 공간·사용 경험이 없어 slop."
+ },
+ {
+  "id": "0-03_julian1366_224469959811",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "출처 : decomyplace 글:@하얀나무",
+   "오늘 소개하는 집은 단 8평의 작은 원룸이에요."
+  ],
+  "notes": "고지·제휴 링크 없음. 해외 인테리어 매체(decomyplace) 사례를 사진과 함께 재서술한 큐레이션 글로 1차 경험이 없고 키워드(신혼집 인테리어·원룸가구배치) 반복이 있어 slop."
+ },
+ {
+  "id": "0-04_love_jjoono_224467490340",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "이 글에는 쇼핑 커넥트 상품이 포함되어 있으며, 상품 판매 시 크리에이터는 수수료를 받습니다.",
+   "붙박이장까지 있는 방에 슈퍼싱글 침대와 혼자 앉을 소파를 놓는 모습을 그려봤어요.",
+   "내 마음속템! 갖고 싶지만 못산템!"
+  ],
+  "notes": "쇼핑커넥트 고지와 크리에이터샵·상품 카드로 affiliate. 실제 집이 아닌 상상 배치('그려봤어요')를 서술하고 제품을 붙인 일 10건 발행 블로그 글이라 slop."
+ },
+ {
+  "id": "0-05_cherry_hill___224464829815",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "이분 계정을 염탐하며 너무너무 부럽단 생각을 자주 했었고",
+   "재미로 알아보는 원룸 투룸 쓰리룸 인테리어 아카이빙..."
+  ],
+  "notes": "링크·고지 없음. 오타와 구어체가 섞인 개인 취향 스크랩(무드보드)이라 양산형은 아니나, 남의 집 사진 모음이라 검색자에게 실질 정보는 적음."
+ },
+ {
+  "id": "0-06_tka8550_224467802129",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "원룸 블랙 인테리어는 채광 확인 → 한곳에 포인트 → 큰 면은 밝게 → 조명과 소재 보완 순서로 잡아야 부담이 적어요.",
+   "✅ 원룸에서는 이 순서만 기억하세요"
+  ],
+  "notes": "링크·고지 없음. 본인 공간이나 경험 없이 조건표·7단계 번호 목록·체크 요약으로 구성된 LLM식 일반 설명글이라 slop(발행 빈도는 낮음)."
+ },
+ {
+  "id": "0-07_byulshome_224443105511",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "오늘 3줄 요약 ✔️ 비슷한 밝기의 컬러를 반복해 가구와 패브릭의 시선 분산 줄이기",
+   "Q. 원룸 가구 배치는 어디부터 바꾸는 게 좋나요?"
+  ],
+  "notes": "링크·고지 없음. 출처 불명 사진을 해설하며 3줄요약·번호 팁·Q&A 템플릿으로 엮은 일반론이라 slop. 본인 공간 경험은 없음."
+ },
+ {
+  "id": "0-08_curatorpicks_224469741162",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "수평적 visual weight(시각적 무게감)가 감소하게 됩니다.",
+   "5. 원룸 미니멀리즘 완성 체크포인트",
+   "오늘 내용이 도움 되셨다면 이웃추가와 공감 부탁드리며"
+  ],
+  "notes": "고지·제휴 링크 없음. 표·체크리스트·영문 병기 용어 등 전형적 LLM 설명문 구조로 경험이 전혀 없는 SEO용 정보글이라 slop."
+ },
+ {
+  "id": "0-09_irenahs_224464769805",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "medium",
+  "evidence": [
+   "https://ozip.me/FJeq4xP?af",
+   "빈 공간의 가로 길이가 186cm여서 딱 맞는 사이즈의 제품이 없었고",
+   "두 제품의 깊이와 높이가 아주 조금의 차이가 있지만 더는 구매를 미룰 수 없어서"
+  ],
+  "notes": "말미의 오늘의집 ozip.me ?af 공유 링크를 제휴 링크로 보아 affiliate(고지 문구는 없음). 186cm 공간 실측, 120+60cm 조합 구매·설치 사진, 높이 차이 등 실제 구매·사용 서술이 구체적이라 유용 후기."
+ },
+ {
+  "id": "0-10_lydia2_224468601956",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "저는 700~1200까지 다양한 사이즈의 원형식탁을 모두 사용해 보니",
+   "원형식탁 지름 권장 인원 주요 활용 60~70cm 1인용",
+   "photo credit : pinterest"
+  ],
+  "notes": "링크·고지 없음. 사용 경험을 한 줄 주장하지만 사진은 핀터레스트이고 내용은 사이즈표·일반 선택 팁 위주의 키워드 반복 정보글이라 slop. 가구 업체 원고 가능성도 있으나 근거 없음."
+ },
+ {
+  "id": "0-11_julian1366_224462044693",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "출처 : decomyplace 글:@하얀나무",
+   "오늘 소개하는 집은 인테리어 디자이너가 자신의 취향과 생활 방식을 담아 복층아파트를 리모델링한 10평 원룸인테리어예요."
+  ],
+  "notes": "고지·제휴 링크 없음. 해외 매체 사례를 재서술한 큐레이션 연재글로 본인 경험이 없고 키워드 반복이 있어 slop."
+ },
+ {
+  "id": "0-12_serenity087_224474339385",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "사진 출처 goodroom journal",
+   "이번 공간은 책장을 가운데 두고 침실과 생활 공간을 나눴어요."
+  ],
+  "notes": "링크·고지 없음. 일본 매체 사진을 보며 배치를 해설한 큐레이션 글로 1차 경험이 없고 일반 팁만 덧붙여 slop."
+ },
+ {
+  "id": "1-01_goheeeee_224465797854",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "저는 비수기 + 휴무일 + 오후 예식 조합으로 상당히 합리적인 조건에 계약했답니다.",
+   "연회장 테이블은 길게 일자형으로 배치되어 있어서 음식 이동 시 살짝 불편하게 느껴질 수도 있겠더라고요.",
+   "최소 보증 인원 : 250명 예식 간격 : 90분"
+  ],
+  "notes": "링크·고지 없음. 직접 본식을 올린 신부의 계약 조건·보증인원·뷔페 메뉴·연회장 동선 단점까지 담은 실경험 후기."
+ },
+ {
+  "id": "1-02_fndmlek_224470154837",
+  "sponsored": true,
+  "sponsored_type": "disclosure",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "서비스제공",
+   "한식·양식·중식·일식 분야에서 20년 이상 경력을 쌓은 전문 셰프들이 조리를 해주신다는데 너무 믿음이 가더라고요!",
+   "처음부터 끝까지 마음에 안 드는 곳이 없고 다 만족스러워서"
+  ],
+  "notes": "본문 첫머리 '서비스제공' 표기로 disclosure. 실제 투어 사진·동선은 있어 slop은 아니나 주차·셰프 경력 등 업체 안내 문구 비중이 크고 단점 없이 일방적 찬사라 품질 후기로는 부족."
+ },
+ {
+  "id": "1-03_shuuugi9_224471190264",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "그런제 버진로드가 눈으로만봐도 짧은편이라고 느껴지고 홀 내의 가로폭이 좀 좁아 아담하다고 느껴졌고",
+   "저는 가성비로 결혼식 준비중이라서 더 견적을 낮게 받은 웨딩홀로 계약하게 되었습니다"
+  ],
+  "notes": "링크·고지 없음. 직접 상담·투어하고 장단점표(신부대기실 색, 짧은 버진로드, 기둥)와 다른 곳 계약 사실까지 밝힌 실경험 투어 후기."
+ },
+ {
+  "id": "1-04_mokokoi_224468762870",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "저는 솔직히 이 점이 조금 공장식으로 느껴져서 아쉬운 부분이었습니다.ㅠ",
+   "이게 설마 다 생화인가 싶어서 꽃을 몇 개 만져봤는데",
+   "예식과 사진 촬영을 포함한 홀 사용 시간은 60분으로 설명해주셨습니다."
+  ],
+  "notes": "자기 블로그 링크만 있고 고지 없음. 세 홀 직접 투어, 축의대 교대 운영 단점, 홀 사용시간·연회장 배정 등 구체 정보가 있는 실경험 후기."
+ }
+]

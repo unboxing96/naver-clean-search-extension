@@ -1,0 +1,221 @@
+[
+ {
+  "id": "0-01_kairos_it_224445737856",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "미국 매체 Electrek가 10월 17일 현지 발표한 후보를 가격대별로 살피고",
+   "출처: 국가법령정보센터, Electrek, sbiz.wooribank.com, lectricebikes.com, ride1up.com"
+  ],
+  "notes": "링크·고지 없음. 하루 7건 발행 블로그가 해외 매체 추천 목록과 제조사 스펙·환율을 표로 옮기고 FAQ를 붙인 기사형 편집물로, 직접 경험이 없고 국내 구매자에게 맞지 않는 해외 모델 위주라 slop."
+ },
+ {
+  "id": "0-02_bicyclestorage_224468196828",
+  "sponsored": true,
+  "sponsored_type": "self_promo",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "medium",
+  "evidence": [
+   "파주 최대 규모 70평 창고형 오직 전기자전거 및 전기스쿠터 전문 매장 바이시클스토리지입니다.",
+   "최소 주행 거리 : 배터리 용량 x 2 km 일반 주행 거리 : 배터리 용량 x 4 km",
+   "기온이 영하 10도 가량이 되면 배터리의 50% 정도만 사용 가능하므로"
+  ],
+  "notes": "전기자전거 매장이 자기 매장 방문을 유도하는 홍보글이라 self_promo. 특정 모델 추천은 없지만 배터리 용량 환산법·등하원 탑승 시뮬레이션 등 판매 현장 경험의 실무 정보가 있어 slop은 아니고 유용성은 있음."
+ },
+ {
+  "id": "0-03_dailytreasures_224458370068",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.",
+   "사양은 상품명에 적힌 내용만 넣었어요.",
+   "오후에는 캠핑 테이블을 정리할게요."
+  ],
+  "notes": "쇼핑커넥트 고지와 naver.me 상품 카드 5개로 affiliate. 상품명·평점·리뷰 수만으로 만든 비교표와 일반 체크리스트·FAQ로 채운 다작 블로그의 시리즈형 원고라 slop."
+ },
+ {
+  "id": "0-04_juni7312_224464729784",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "low",
+  "evidence": [
+   "제원표에 적힌 주행 거리만 믿고 나갔다가 2시간 만에 계기판 배터리 칸이 바닥나서 무거운 자전거를 페달 힘으로만 끌고 귀가했던 기억이 납니다.",
+   "배달 가방은 생각보다 크고 무겁습니다.(70L를 추천 합니다)",
+   "음식을 싣고 하루에 4~5시간씩 도로를 달려보니 체력 소모가 상당했습니다."
+  ],
+  "notes": "링크·고지 없음, 발행 빈도 낮음. 목차·비교표·마무리 질문 등 정형화된 구조이고 제목과 달리 구체 모델명이 없어 AI 작성 의심이 있으나, 배달 실주행 일화와 70L 가방·유압 브레이크 등 실전 기준이 있어 경험글로 판단(경계 사례)."
+ },
+ {
+  "id": "0-05_dear_syun95_224409404200",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "https://link.coupang.com/a/gYPlOmqace",
+   "1.모토벨로 TX8 프로3 - \"괴물 용량 배터리로 장거리 배달도 끄떡없는 국밥템\"",
+   "제 지갑을 지켜준 가성비 TOP 5 꼼꼼히 비교해 드릴게요."
+  ],
+  "notes": "link.coupang.com 링크 5개로 affiliate(고지 문구는 미확인). 제목은 내돈내산이지만 5종 모두 사용 서술 없이 특징·장점 카피만 나열한 TOP5 라운드업이라 slop."
+ },
+ {
+  "id": "0-06_100vs100328_224453575773",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "오늘은 제가 직접 조사하고 분석한 국내 인기 전기자전거 5종의 성능",
+   "실제 라이더들의 카페 후기부터 배터리 효율까지 직접 파고들며 비교해 보았습니다."
+  ],
+  "notes": "링크·고지 없어 대가성 근거 없음. 실사용 없이 5종 스펙표·장단점·상황별 추천·보조금 팁을 균일한 구조로 엮은 정보성 정리글이라 slop."
+ },
+ {
+  "id": "0-07_bicyclo_224462463742",
+  "sponsored": true,
+  "sponsored_type": "self_promo",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "수도권 서남부 최대 규모! 바이시클로 광명점 에서 체험해 보세요!",
+   "모토벨로 G8 PRO 프로 듀얼 서스펜션 500W 10Ah 출퇴근 PAS 전기자전거 바이시클로 네이버페이 898,000",
+   "바이시클로 드림"
+  ],
+  "notes": "판매 매장이 자사 스마트스토어 상품과 매장 방문을 홍보하는 글이라 self_promo. 실사용이나 단점 없이 판매 카피 위주라 품질 후기는 아님."
+ },
+ {
+  "id": "0-08_sjs0829_224381921396",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "직장인 가성비 전기자전거 선택 기준 4가지와 구매 전 필수 체크리스트를 알기 쉽게 정리해 드립니다!",
+   "📋 출퇴근용 전기자전거 구매 전 최종 체크리스트",
+   "[PGA 플레이오프] 스코티 셰플러 압도적 우승!"
+  ],
+  "notes": "링크는 자기 블로그 글뿐이라 대가성 근거 없음. 골프 뉴스 등 잡다한 주제를 하루 3건 올리는 블로그의 경험 없는 일반 선택 기준·체크리스트 템플릿 글이라 slop."
+ },
+ {
+  "id": "0-09_allkeeps_224447204173",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "이 글에는 쇼핑 커넥트 상품이 포함되어 있으며, 상품 판매 시 크리에이터는 수수료를 받습니다.",
+   "이번에는 60만 원짜리 전기자전거를 구매한다는 가정으로 실제 경제성을 계산해 보겠습니다."
+  ],
+  "notes": "쇼핑커넥트 고지와 brandconnect 제휴 링크 2개로 affiliate. 가정 수치로 교통비 회수기간을 계산한 일반 정보글에 상품 카드를 끼운 구조로 사용 경험이 없어 slop."
+ },
+ {
+  "id": "0-10_ppugagang_224386538940",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "판매처 기준 최대 850W급 출력과 약 60km 주행거리로 안내되고 있습니다",
+   "공식 판매가 기준 PAS 모델은 15Ah 약 149만원, 20Ah 약 157만원대 확인됩니다"
+  ],
+  "notes": "링크·고지 없음. 오타가 많아 사람이 쓴 글로 보이나 3개 모델 모두 판매처·공식 스펙과 가격을 옮긴 비교 정리일 뿐 직접 타본 서술이 없어 slop으로 판단. 정리 자체는 비교적 정확한 편."
+ },
+ {
+  "id": "0-11_jiium__224407875930",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "이 글에는 쇼핑 커넥트 상품이 포함되어 있으며, 상품 판매 시 크리에이터는 수수료를 받습니다.",
+   "실제 라이더들의 평가와 스펙을 다각도로 분석해서 뽑은 가장 만족도 높은 BEST 3 모델",
+   "지금 가격 확인하기 ▼▼▼"
+  ],
+  "notes": "쇼핑커넥트 고지와 제휴 링크(1위 제품)로 affiliate. 사용 경험 없는 BEST3 순위·체크리스트·FAQ 템플릿이며 결론에서 타이탄 750/700을 혼동하는 등 조립형 원고라 slop."
+ },
+ {
+  "id": "0-12_wellnesslife101_224430388923",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "이 글에는 쇼핑 커넥트 상품이 포함되어 있으며, 상품 판매 시 크리에이터는 수수료를 받습니다.",
+   "실제 구매자들의 후기를 바탕으로 비교한 레이윙 디스커버리 F20E",
+   "저도 여러 곳을 비교해봤는데 가격이 계속 바뀌더라고요. 제가 확인했던 곳은 아래입니다."
+  ],
+  "notes": "쇼핑커넥트 고지와 brandconnect 링크로 affiliate. 본인 사용 없이 타인 리뷰를 요약한 장단점·추천대상·FAQ 템플릿의 단일 상품 원고라 slop."
+ },
+ {
+  "id": "1-01_sudden4082_224464255439",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "이번 썬크림추천 4가지는 자료 3가지로 골랐어요.",
+   "참고 | 컨슈머리포트, 화해, 한국소비자원, 식품의약품안전처, 이니스프리 사진 | 기사 사진"
+  ],
+  "notes": "링크는 자기 블로그 연예·시술 글뿐으로 대가성 근거 없음. 하루 12건 발행 블로그가 컨슈머리포트·화해 순위·소비자원 자료를 엮은 기사형 편집물로 직접 사용이 없어 slop(자료 인용은 비교적 구체적)."
+ },
+ {
+  "id": "1-02_makeup_moto_224460132617",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "low",
+  "evidence": [
+   "https://oy.run/NQGT7bIJ3IFTfN",
+   "제품 인체적용시험에서는 자외선으로 어두워진 피부 밝기 139.70% 개선과 적외선 열에 의한 붉은 흔적 146.53% 진정 효과를 확인했습니다.",
+   "[양현종 PICK] 메디힐 마데카소사이드 수분 선세럼 흔적 리페어 50+50g 기획"
+  ],
+  "notes": "올리브영 oy.run 단축(큐레이터 제휴) 링크로 affiliate. 인체적용시험 수치 등 브랜드 제공 카피 비중이 커 원고 의심도 있음. 바르는 순서·백탁·파데 밀착 등 짧은 사용감은 있으나 단점 없이 홍보조라 품질 후기로는 부족."
+ },
+ {
+  "id": "1-03_dpwls200_224469751566",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "땡큐파머 선 프로젝트 스킨 릴리프 선 크림 구매 링크 https://oy.run/xotLHi98bdw3wB",
+   "논코메도제닉 테스트를 완료했으며, 피부 자극도 시험 결과는 0.00으로 확인되었다고 한다.",
+   "그래서 이번에 땡큐파머 선 프로젝트 스킨 릴리프 선 크림을 사용해보게 되었다."
+  ],
+  "notes": "올리브영 oy.run 구매 링크로 affiliate. 수상·시험 수치 등 브랜드 소구점이 반복돼 제공 원고 의심이 크나 고지는 없음. 건성 피부 사용감 서술은 있어 slop은 아니지만 같은 칭찬 반복에 단점이 없어 품질 후기로는 부족."
+ },
+ {
+  "id": "1-04_alljoy_nofun_224463952199",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "3줄 요약 ✅ 코스노리 화이트닝 드레스 톤업크림과 밈즈 브이로그 에어 블러 톤업 크림은 선크림 다음에 바르는 순서라",
+   "저라면 출근하는 평일엔 선크림 위에 코스노리를 얹고",
+   "참고자료 대한민국 정책브리핑"
+  ],
+  "notes": "링크·고지 없음. 하루 7건 가까이 발행하는 블로그가 4개 제품의 공식 정보(용량·출시·시험)를 3줄 요약·FAQ·참고자료 구조로 정리했고 실사용 없이 '저라면' 가정만 있어 slop."
+ }
+]

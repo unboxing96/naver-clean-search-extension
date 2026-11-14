@@ -1,0 +1,221 @@
+[
+ {
+  "id": "6-09_yoyo1707_224474795072",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "최종 납입 보험료 276,630원 총 할인혜택 63,320원",
+   "아쉽게도 사고 이력이 있어 무사고 혜택은 대상이 되지 않았어요.",
+   "대중교통 이용이 거의 없어 깔끔하게 포기했습니다."
+  ],
+  "notes": "본인 스파크 갱신 과정에서 적용/포기한 특약과 최종 보험료를 실제 수치로 기록한 실경험 글. 링크는 본인 블로그뿐이라 대가성 근거 없음."
+ },
+ {
+  "id": "6-10_gd6581_224469088843",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "이번 글에서는 자동차보험 갱신 전에 확인하면 좋은 보험료 절약 방법을 정리했습니다.",
+   "자동차보험 갱신 전 최종 체크리스트"
+  ],
+  "notes": "공공기관·기사 출처를 붙인 장문 정보 정리이나 본인 경험 없이 번호 목차·표·체크리스트·마무리로 구성된 SEO형 설명글. 경력인정 사례 등 정보량은 있으나 일반 정리글로 판단. 대가성 근거 없음."
+ },
+ {
+  "id": "6-11_today_zipnote_224462521580",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "3줄 요약 ✔ 2026년 실손보험료는 평균 7.8% 올랐고",
+   "❓ 자주 묻는 질문",
+   "👉 경제와 투자 콘텐츠 모아보기 https://litt.ly/dew2sea_eco"
+  ],
+  "notes": "3줄 요약·가정 계산표·타임라인·FAQ의 LLM식 경제 정보 템플릿, 경험 없음. 말미 litt.ly는 본인 유튜브·전자책 안내로 주제 관련 대가 근거로는 약해 none."
+ },
+ {
+  "id": "6-12_pkh3083_224471242966",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "아래 다섯 가지를 순서대로 보면 어디에서 차이가 났는지 확인하기 쉽습니다.",
+   "5. 마지막에는 이 세 줄만 나란히 적어보세요"
+  ],
+  "notes": "본인 견적·경험 없이 5단계 일반 안내만 있는 짧은 정보글, 자기 블로그 링크만 있음. 대가성 근거 없음."
+ },
+ {
+  "id": "7-01_vin2roo_224469258390",
+  "sponsored": true,
+  "sponsored_type": "banner",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "revu.net/campaign/img.php",
+   "좀비베리어는 국내 자체 생산 보호필름 전문 브랜드예요",
+   "🔻 제품 정보 확인하기 🔻"
+  ],
+  "notes": "extImgs에 레뷰 캠페인 배너, buly.kr 단축 스토어 링크. 본인 기기 부착 과정은 있으나 브랜드 소개 문구 반복·단점 없음이라 품질 후기로는 부족."
+ },
+ {
+  "id": "7-02_roof-top_224465780292",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "2026.10.구매확정",
+   "쿠팡은 스그 색상 15만 원 더 비쌈",
+   "펜슬포환 Apple Pencil Pro·Apple Pencil USB-C 이렇게 되는데.. 가장 중요한 부분이 마지막 펜슬 호환 부분 난 정말 몰랐다"
+  ],
+  "notes": "구매확정 인증의 내돈내산 글로 8세대 대신 7세대를 고른 이유, 펜슬 호환 실수, 필름 가격(2장 13,900원) 등 구체적 실사용. 쿠팡 링크는 본인 주문내역 공유 URL로 제휴 링크 아님."
+ },
+ {
+  "id": "7-03_2030223_224469970927",
+  "sponsored": true,
+  "sponsored_type": "banner",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "revu.net/campaign/img.php",
+   "좀비베리어는 국내 자체 생산 보호필름 전문 브랜드로써고품질의 프리미엄 필름과 1:1 맞춤 제작인데",
+   "#서이추 #답방"
+  ],
+  "notes": "레뷰 캠페인 배너와 buly.kr 링크. 기존 외국산 필름 대비 소음·밝기 비교 등 일부 체감은 있으나 제공 카피 비중이 크고 소통 해시태그 도배."
+ },
+ {
+  "id": "7-04_baek__su_224470570027",
+  "sponsored": true,
+  "sponsored_type": "banner",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "revu.net/campaign/img.php",
+   "· 조용한 환경을 고려한 낮은 필기 소음 · 터치 오류 없는 최적의 두께"
+  ],
+  "notes": "레뷰 캠페인 배너와 buly.kr 링크. 장기 사용·교체 과정 서술은 있으나 특징 나열이 브랜드 제공 카피 그대로라 품질 후기로는 부족."
+ },
+ {
+  "id": "7-05_sujeong_with_224470772655",
+  "sponsored": true,
+  "sponsored_type": "banner",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "revu.net/campaign/img.php",
+   "제품 상세페이지를 보니 기존 AR 필름에서 아쉬웠던 코팅 내구성을 강화해"
+  ],
+  "notes": "레뷰 캠페인 배너. 본인 기기·사용 용도 서술은 있으나 상세페이지 인용과 장점 일변도로 품질 후기로는 부족."
+ },
+ {
+  "id": "7-06_thelyn_mood_224467670352",
+  "sponsored": true,
+  "sponsored_type": "banner",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "revu.net/campaign/img.php",
+   "이번에 다시 한번 인연이 닿아 같은 브랜드인 '좀비베리어' 필름으로 깔끔하게 교체하게 되었답니다.",
+   "10개월 동안 제 손때와 열정이 고스란히 묻어난 기존 필름의 모습이에요."
+  ],
+  "notes": "레뷰 캠페인 배너(재협찬 정황). 10개월 사용 필름 상태 사진 등 실사용은 있으나 서비스 홍보 카피와 칭찬 일변도라 품질 후기로는 부족."
+ },
+ {
+  "id": "7-07_im_reviewer_224395171057",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "low",
+  "evidence": [
+   "제가 라이노핏을 선택한 이유는 크게 세 가지였습니다.",
+   "이런 분들에게 추천하고 싶습니다",
+   "물론 의학적으로 눈의 피로를 줄여준다고 단정할 수는 없습니다."
+  ],
+  "notes": "링크·고지 없음. 1인칭이지만 가격·모델명 외 구체 수치나 사진 맥락이 없고 세 가지 이유·추천 대상·균일한 문단 리듬의 LLM식 구성이라 slop으로 판단(실사용일 가능성도 있어 low)."
+ },
+ {
+  "id": "7-08_2gwoo_224402015984",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "medium",
+  "evidence": [
+   "다이소 매장에서 2,000원에 구매 가능.",
+   "기존에 사용하던 제품은 온라인에서 무려 15,000원을 주고 구매한 제품이었습니다.",
+   "빛 반사에서도 고가의 제품이 더 우수하고 지문도 잘 묻는 편이라"
+  ],
+  "notes": "다이소 2천원 필름 직접 부착, 기존 고가 필름과 비교한 단점(선명도·지문)과 부착 팁이 있는 실사용 글. 요약 블록 등 정형성은 있으나 대가 근거 없음."
+ },
+ {
+  "id": "7-09_dusdn0411__224475040273",
+  "sponsored": true,
+  "sponsored_type": "banner",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "revu.net/campaign/img.php",
+   "참고로, 스마트스토어 베스트 리뷰어 추천이벤트도 진행중이라고해요!",
+   "🛒 제품 구매 링크 https://buly.kr/ESzUhwg"
+  ],
+  "notes": "레뷰 캠페인 배너와 구매 단축링크. 내용 대부분이 부착 STEP과 브랜드 특징·서비스 카피로 본인 체감이 거의 없어 품질 후기 아님(slop 경계)."
+ },
+ {
+  "id": "7-10_camping_2021_224467796910",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "이 글에는 쇼핑 커넥트 상품이 포함되어 있으며, 상품 판매 시 크리에이터는 수수료를 받습니다.",
+   "2년간 얼마나 게임을 열심히 했는지 여실히 보여주는 케이스 상태",
+   "집 조명이 노란빛이 도는 주백색과 전구색이라서 색상이 차이가 나 보이는데"
+  ],
+  "notes": "쇼핑커넥트 고지와 brandconnect·naver.me 상품 링크로 affiliate. 아이들 2년 사용 패드, 생패드 대비 반사 비교, 이전 필름 업체 대응 경험 등 실사용이 구체적이라 slop 아님."
+ },
+ {
+  "id": "7-11_hwahyoni_224467443900",
+  "sponsored": true,
+  "sponsored_type": "banner",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "revu.net/campaign/img.php",
+   "좀비베리어는 2013년 대한민국 보호필름 1세대에 입문한 소비자가 선택한 대한민국 1등 보호필름 기업이라고 해요."
+  ],
+  "notes": "레뷰 캠페인 배너와 buly.kr 링크. 기존 자석형 필름 불편 등 실체험은 있으나 브랜드 홍보 카피 비중이 커 품질 후기로는 부족."
+ },
+ {
+  "id": "7-12_702hours_224438472753",
+  "sponsored": true,
+  "sponsored_type": "banner",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "revu.net/campaign/img.php",
+   "기존 종이질감 필름과 좀비베리어 고투명 종이질감 필름 차이 (휴대폰이 비치는 정도를 확인해주세요!)",
+   "❺ 좀비베리어만의 특별한 서비스 2 고품질 필름 1:1 맞춤제작 서비스"
+  ],
+  "notes": "레뷰 캠페인 배너와 buly.kr 링크. 기존 필름과 반사 비교 등 실사용 디테일은 있으나 브랜드 서비스 홍보 섹션이 길고 단점이 없어 품질 후기로는 부족."
+ }
+]

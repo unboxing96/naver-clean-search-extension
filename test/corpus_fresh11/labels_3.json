@@ -1,0 +1,226 @@
+[
+ {
+  "id": "4-01_careplanner79_224463229057",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "※ BEST 10은 공식 판매순위가 아닌 향 종류와 취향을 고려한 추천 목록입니다.",
+   "제품 패키지에는 코코넛과 캐러멜, 앰버, 캐시미어의 조합이 소개되어 있어요.",
+   "• 향 계열: 플로럴 앰버 • 주요 향: 사프란, 자스민, 프랄린, 앰버"
+  ],
+  "notes": "제휴 링크·고지 없음(자기 블로그 링크만). 매장 사진은 찍었다지만 시향·사용 소감 없이 패키지 표기와 향 계열 정형 항목으로 채운 BEST10 라운드업이라 slop."
+ },
+ {
+  "id": "4-02_blackholecd_224468030308",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "올영 직원에게 30대·40대 향수를 추천해 달라고 했어요.",
+   "⊹ 추천 대상 출근 · 데일리",
+   "사진 출처: 오브제, 더바디샵"
+  ],
+  "notes": "링크·고지 없음. 올리브영 시향 계기만 있고 사진은 브랜드 제공, 각 향 설명이 일반론·추천 대상 템플릿과 비교표로 구성돼 실사용 근거가 약한 정보형 원고로 판단(slop)."
+ },
+ {
+  "id": "4-03_seohan0216_224465021460",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "한줄요약 같은 머스크 향수라도",
+   "오늘 후기 3줄 요약 ✔️ 겨울에 어울리는 머스크 향수 5가지",
+   "Q. 머스크향과 비누향은 같은 향인가요?"
+  ],
+  "notes": "대가 근거 없음. 한줄요약·3줄요약·Q&A 등 LLM식 구조에 향 노트 나열만 있고 시향·사용 경험이 없는 BEST5 라운드업이라 slop."
+ },
+ {
+  "id": "4-04_danwoo47jh_224468728891",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "medium",
+  "evidence": [
+   "제가 봄이 오고, 겨울이 오면 항상 꺼내는 산타마리아노벨라 프리지아랍니다",
+   "제가 구매한 것만 그런건진 모르겠지만 분사력은 개인적으로는 좀 아쉬웠어요",
+   "옷 안쪽 안감에도 뿌려서 지속력을 더 좋게 만들어준답니다"
+  ],
+  "notes": "링크·고지 없음. 계절마다 쓰는 본인 향수로 향 변화, 오 드 코롱 지속력, 분사력 단점, 안감 분사 팁 등 실사용 서술이 있는 단일 제품 후기."
+ },
+ {
+  "id": "4-05_love_myself_log_224469479953",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "오늘은 카카오톡 선물하기에서 후기와 만족도가 높은 향수 5가지를 가격대별로 골라봤어요",
+   "카카오톡 선물하기에만 무려 후기가 1,351개, 만족도 98%로",
+   "(사진 출처: Pinterest)"
+  ],
+  "notes": "제휴 링크 없음. 카카오톡 선물하기 가격·후기 수·향 노트와 Pinterest 무드컷으로 엮은 선물 추천 Top5로 실사용 없음이라 slop."
+ },
+ {
+  "id": "4-06_dltmdrmsl_224464147161",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "그래서 오늘은 여자가 생각하는 남자향수추천 BEST5를 정리해봤어요!",
+   "주요 향조 : 암브레트 시드, 씨 솔트, 세이지",
+   "이런 분들에게 잘 어울릴 것 같아요."
+  ],
+  "notes": "링크·고지 없음. 유명 남자향수 5종의 향조와 '이런 분께 추천' 템플릿만 반복한 BEST5 정리글로 시향·사용 근거가 없어 slop."
+ },
+ {
+  "id": "4-07_asa5774_224471826960",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "low",
+  "evidence": [
+   "입생로랑 리브르 오 드 퍼퓸 30ml, 1개 홍콩픽샵 naver.me",
+   "물론 내돈내산이여요 ✨",
+   "✔️ 이런 분들께 추천! ✔️ 세련되고 도회적인 추구미를 갖고 계신 분"
+  ],
+  "notes": "고지 문구는 없으나 naver.me 상품 카드(홍콩픽샵)가 2회 삽입돼 쇼핑커넥트형 제휴로 판단(근거 중간). 내돈내산이라지만 노트·가격·보틀 설명과 추천 체크리스트 위주로 착용 상황·지속력 등 구체 경험이 없어 slop으로 봄(경계)."
+ },
+ {
+  "id": "4-08_rndnsqkd_224475791721",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "이 글에는 쇼핑 커넥트 상품이 포함되어 있으며, 상품 판매 시 크리에이터는 수수료를 받습니다.",
+   "딥티크 향수 도손 오드뚜왈렛 남녀공용 화이트플로럴향 50ml, 1개 홍콩픽샵 naver.me",
+   "향수는 향료가 얼마나 들어갔는지에 따라 오 드 뚜왈렛, 오 드 퍼퓸, 엑스트레로 나뉘어요"
+  ],
+  "notes": "쇼핑커넥트 고지와 brandconnect 제휴 링크로 affiliate. 하루 4.5건 블로그의 부향률·계열 일반론과 요약으로 구성된 고르는 법 글로 실사용이 없어 slop."
+ },
+ {
+  "id": "4-09_free_beauty__224464298796",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "클래식 오 트리쁠 향수 75ml - 리켄 데코스 오피신 유니버셀 불리 naver.me",
+   "📌 한줄 요약 ✔️ 불리 오 트리쁠 워터 베이스 향수 4종",
+   "가을 오후와도 잘 어울릴 것 같죠?"
+  ],
+  "notes": "고지 문구는 없으나 naver.me 상품 카드 2개로 제휴 판단. 한줄요약·추천 대상 템플릿에 향 노트와 '~같죠?'식 상상 묘사뿐이고 시향·사용 경험이 없는 BEST4 원고라 slop."
+ },
+ {
+  "id": "4-10_coolio24_224463850108",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "직접 맡아보고 매력적이라고 느꼈던 바이레도 향수 7가지를 소개해 볼게요.",
+   "주요 노트: 시클라멘, 프리지아, 루바브, 튤립, 블론드 우드, 베티버",
+   "글이 도움이 되셨다면 공감과 이웃 추가도 부탁드려요."
+  ],
+  "notes": "제휴 링크 없음(자기 블로그 내부 링크만). 직접 시향했다고 하나 본문은 계열·주요 노트·일반 묘사의 반복이고 자기 글 링크로 엮은 시리즈형 BEST7이라 slop."
+ },
+ {
+  "id": "4-11_korean550_224460607680",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "「 머스크라고 모두 비누 향은 아닙니다 」",
+   "📍 블랑쉬 오 드 퍼퓸과 블랑쉬 앱솔뤼는 같은 제품인가요?",
+   "이 작품에는 에로스와 프시케의 사랑이라는 그리스 신화가 담겨 있어요"
+  ],
+  "notes": "대가 근거 없음. 브랜드 설명·향료 해설·FAQ로 구성된 LLM식 정보글로 본인 시향·착용 경험이 사실상 없어 slop."
+ },
+ {
+  "id": "4-12_h_ngb_224463565239",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "low",
+  "evidence": [
+   "https://www.musinsa.com/curator/goods/h3CO81ss",
+   "원래 회사에 절대 향수 안뿌리고 가는데 이건 제가 맡고싶어서 뿌리고 갔다가 좋은 향 난다고 들었던 향수에요",
+   "핵건성에게 지속력은 너무 쓰레기고"
+  ],
+  "notes": "무신사 큐레이터(수수료형) 링크 2개가 있어 affiliate로 보나 나머지는 공식몰 일반 링크라 근거 약함. 3년 인생향수 변화, 스무살부터 쓴 향수, 지속력 혹평 등 개인 실사용이 뚜렷해 slop 아님."
+ },
+ {
+  "id": "5-01_giveapeck_224463181199",
+  "sponsored": true,
+  "sponsored_type": "campaign",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "* 김**님의 리뷰를 재정리했으며, 이해를 돕기 위한 이미지가 포함되어 있습니다.",
+   "⬇️ 토익 공부법 추천! 수강한 인강 바로가기 ⬇️",
+   "* 미션달성시 환급, 교재비 환급대상 제외, 제세공과금 본인부담"
+  ],
+  "notes": "타인 수강 후기를 재정리한 해커스 인강 홍보 원고로 환급 조건 광고 문구까지 있어 campaign(업체 자체 블로그일 가능성도 있음). 작성자 본인 경험이 아니고 강사·강의 홍보 위주라 slop."
+ },
+ {
+  "id": "5-02_blogzip__224461554557",
+  "sponsored": true,
+  "sponsored_type": "disclosure",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "\"본 게시글은 체험단으로 토익 강의를 무료 지급받아 작성된 솔직한 후기입니다.\"",
+   "each와 every는 단수명사와 함께 쓰이고, many와 several은 복수명사와 함께 쓰인다는 점을",
+   "여러분도 해커스 0원패스와 함께라면 충분히 할 수 있어요!"
+  ],
+  "notes": "체험단 강의 무료 지급 명시로 disclosure. 본인 노트·정리표 등 공부 흔적은 있어 slop은 아니나 팁이 교과서적 일반론이고 해커스 홍보 문구·해시태그 도배로 품질 후기로는 부족."
+ },
+ {
+  "id": "5-03_kategirl0000_224463252048",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "medium",
+  "evidence": [
+   "LC 475 / RC 485",
+   "공부기간 10일(*하루 3~4시간)",
+   "교재: YBM 기출 10회분 RC/LC 각 1권씩 (광고 아임니다)"
+  ],
+  "notes": "롯데ON 단축 링크 1개가 있으나 작성자가 광고 아님을 밝혔고 제휴 고지·반복 링크 없음. 점수·기간·회차별 오답 추이·전날 모고 실패 등 구체적 1차 경험 후기."
+ },
+ {
+  "id": "5-04_jayouink2_224473551004",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "매일 새 무료 영어 자료(PDF·MP3)가 올라옵니다.",
+   "▶ 이웃 추가하기 ▶ 이웃 전용 보너스 안내 ▶ 유튜브 구독하기",
+   "3~6쪽에는 600·700·800·900점 목표별 공부 순서와 4주 점검표가 각각 한 쪽씩 있습니다."
+  ],
+  "notes": "하루 37건 발행 블로그의 무료 PDF 소개글로 이웃추가·유튜브 구독 유도(원장 채널 자기홍보 성격) 외 금전 대가 근거는 없어 none. 공부법 자체보다 PDF 목차 설명을 늘어놓은 대량생산형 글이라 slop."
+ }
+]

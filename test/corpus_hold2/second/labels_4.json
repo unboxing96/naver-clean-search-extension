@@ -1,0 +1,223 @@
+[
+ {
+  "id": "5-05_danby_zip_224469863534",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.",
+   "상품 사진을 보면 가운데 세로 정렬선과 손발 위치 가이드가 새겨져 있고",
+   "후기는 3,218건, 평점은 4.79예요."
+  ],
+  "notes": "쇼핑커넥트 고지와 naver.me 상품 카드로 affiliate. 하루 15건 발행 블로그가 상품 사진·후기 수·적립금만으로 엮은 단일 상품 소개 원고로 실사용이 없어 slop."
+ },
+ {
+  "id": "5-06_purerming_224464390087",
+  "sponsored": true,
+  "sponsored_type": "banner",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "https://www.seoulouba.co.kr/traking_code/?key=NDMyMjA1fG5hdmVyXzgxOTQwODI3",
+   "예전부터 멜킨제품 사용중이여떠여 ㅎㅎ",
+   "멜킨스포츠 공식 인스타그램(@melkinsports)"
+  ],
+  "notes": "extImgs에 서울오빠 체험단 트래킹 배너가 있어 banner. 냄새·6mm 두께 사용감 등 1인칭 서술은 있으나 소재 장점 위주 브랜드 카피 비중이 크고 단점이 없어 유용 후기로는 부족."
+ },
+ {
+  "id": "5-07_sansu1112_224463229772",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "건강정보 매체 healthinfo5의 요가매트 비교 가이드에 따르면",
+   "고를 때 체크리스트 + 자주 묻는 질문",
+   "체크리스트 4가지만 확인하면 실패할 확률이 크게 줄어든다."
+  ],
+  "notes": "링크·고지 없음. 재질·두께 일반론에 출처 불명 매체 인용, 체크리스트·FAQ·문단 끝 요약 문장 반복의 LLM식 정보성 원고로 실경험이 없어 slop."
+ },
+ {
+  "id": "5-08_x2jjpflc_224465910181",
+  "sponsored": true,
+  "sponsored_type": "disclosure",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "본 포스팅은 멜킨스포트 상품을 무상으로 제공받아 작성되었습니다.",
+   "멜킨은 이미 누적 리뷰 수 150만 개가 넘고, 네이버 스토어찜 110만 명을 돌파했으며",
+   "3중 원단으로 만들었는데 통기성이 뛰어나서"
+  ],
+  "notes": "상품 무상 제공 명시로 disclosure. '직접 써보니'라고 하나 내용 대부분이 브랜드 수치·소재 특징 카피의 반복이고 구체 일화·단점이 없어 제공 원고형 slop으로 판단."
+ },
+ {
+  "id": "5-09_00dkfmal_224466948983",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "medium",
+  "evidence": [
+   "이 글에는 쇼핑 커넥트 상품이 포함되어 있으며, 상품 판매 시 크리에이터는 수수료를 받습니다.",
+   "저는 91cm 길이를 선택했는데요.",
+   "이번에는 매트를 펼쳐놓고 네발기기 자세부터 시작했어요."
+  ],
+  "notes": "쇼핑커넥트 고지와 brandconnect 제휴 링크로 affiliate. 제조사 설명 비중이 크지만 색상 선택·직접 촬영한 버드독·브릿지·폼롤러 동작 사용법 등 실사용 서술이 있어 slop 아님(단점은 없음)."
+ },
+ {
+  "id": "5-10_bunyang_nara_224470190312",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "상품 페이지에서 확인한 내용 위주로 하나씩 정리해 볼게요.",
+   "https://naver.me/G4dMms1G",
+   "컬러별 구성과 지금 구매할 수 있는 옵션은 아래 링크에서 확인해 보세요."
+  ],
+  "notes": "고지문은 없으나 같은 naver.me 상품 링크를 반복 노출하며 구매 유도해 affiliate로 판단. 하루 8건 발행, 상세페이지·스펙표만 정리한 실사용 없는 소개글이라 slop."
+ },
+ {
+  "id": "5-11_ms_916_224435044376",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "이 글에는 쇼핑 커넥트 상품이 포함되어 있으며, 상품 판매 시 크리에이터는 수수료를 받습니다.",
+   "5년 쓴 거 멀쩡한데 색만 바꾸려고 또 샀어요",
+   "저렴하게 샀던 어떤 매트는 바닥에 보일러 켜놨더니 끈적한 게 남더라구요"
+  ],
+  "notes": "쇼핑커넥트 고지와 brandconnect 링크로 affiliate. TPE·NBR·PVC 직접 비교, 5년 사용 내구성, 기존 매트 재활용 등 장기 실사용 디테일이 구체적인 품질 후기."
+ },
+ {
+  "id": "5-12_littlecart_224468748517",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+   "직접 사용한 후기가 아니라 상품 상세정보와 구매 옵션이 확인되는 후기를 바탕으로 정리한 글입니다."
+  ],
+  "notes": "쿠팡 파트너스 고지와 link.coupang.com 3개로 affiliate. 본인이 직접 사용하지 않았다고 밝힌 상세페이지·타인 후기 기반 3종 비교 라운드업이라 slop."
+ },
+ {
+  "id": "6-01_horangstar_224464533238",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "주식 사는 법은 크게 다섯 단계예요. 계좌 개설, 입금, 종목 선택, 매수 주문, 체결 확인 순서입니다.",
+   "실제 종목이 아닌 설명을 위한 예시입니다."
+  ],
+  "notes": "링크·고지 없음. 특정 증권사나 본인 경험 없이 계좌 개설·지정가·T+2 등 교과서식 일반 설명을 균일한 문단으로 나열한 정보성 원고라 slop."
+ },
+ {
+  "id": "6-02_socialeconomic_224466432235",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "low",
+  "evidence": [
+   "오늘은 증권계좌의 역할부터 주식을 처음 구매하는 과정까지 알아보겠습니다.",
+   "50,000원에 3주를 구매하는 지정가 주문을 넣으면 최대 체결금액은 150,000원입니다."
+  ],
+  "notes": "대가성 근거 없음. 발행 빈도는 낮지만 경험·구체 정보 없이 주문·체결·지정가 개념을 번호 목록으로 정리한 일반 해설이라 slop으로 봄(교육용 글로 볼 여지 있어 low)."
+ },
+ {
+  "id": "6-03_ajkh624_224458115471",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": true,
+  "confidence": "low",
+  "evidence": [
+   "이 글은 AI 도구를 활용하여 작성되었으며, 안박사가 직접 검토·수정하였습니다.",
+   "키움증권은 1원 입금 확인 방식으로 24시간 개설이 가능하지만 23:30~00:30은 점검 시간으로 제외됩니다",
+   "8. 결론: 헛걸음하지 않는 안전한 계좌 개설 요약"
+  ],
+  "notes": "고지·링크 없음. AI 작성 자인, 하루 5건 발행, FAQ·결론 템플릿이라 slop으로 표시했으나 증권사별 점검시간·20영업일 제한·한도제한계좌 등 출처 기반 구체 정보는 실질적으로 유용해 quality는 true(경계 사례)."
+ },
+ {
+  "id": "6-04_hyunydady_224469118302",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "■ 마무리 핵심 3줄 요약",
+   "💡 발급 꿀팁: 모든 공문서는 발급일로부터 3개월 이내 문서여야 하며",
+   "도움이 되셨다면 공감(❤❤️)과 이웃 추가 부탁드립니다."
+  ],
+  "notes": "대가성 근거 없음. 본인 자녀 개설 경험 없이 서류 체크리스트·홈택스 순서·ETF 추천을 이모지 소제목과 3줄 요약으로 엮은 LLM식 정리글이라 slop."
+ },
+ {
+  "id": "6-05_nibs6226_224474928978",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "low",
+  "evidence": [
+   "미래에셋증권(M-STOCK) 상세 기본증명서·가족관계증명서 업로드 시 5영업일 이상",
+   "공모주 청약 기간에는 신규 계좌 개설이 진행되지 않으니 여유 있게 신청하는 게 좋아요.",
+   "12월 10일에 넣었다면 다음 해 3월 31일까지예요."
+  ],
+  "notes": "링크는 공공기관(전자가족관계·정부24·홈택스)뿐. 1인칭 경험은 없지만 증권사별 서류 방식·소요시간, 출생신고 과태료, 증여세 신고기한 예시 등 구체적이고 정확한 절차 정보라 유용 글로 판단(정리형 원고일 가능성은 있음)."
+ },
+ {
+  "id": "6-06_wlaksans-337_224463946318",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "https://stockinvesting.kr/brokers/events/?utm_source=chatgpt.com",
+   "핵심 정리 증권사 수수료 무료 이벤트는 주식 투자 비용을 줄이는 좋은 방법입니다.",
+   "다음은 이해를 돕기 위한 가상 계산입니다."
+  ],
+  "notes": "링크에 utm_source=chatgpt.com 잔재, 하루 11.9건 발행, 표·체크리스트·핵심 정리 템플릿의 AI 생성 정보글이라 slop. 증권사 제휴·고지 근거는 없음."
+ },
+ {
+  "id": "6-07_hn0327_224467252111",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "8. 미성년자 주식 계좌 개설 전 체크리스트",
+   "[ ] 비대면으로 자녀 계좌를 개설할 수 있는 증권사인지 확인하기",
+   "다만 실제 이용 가능 여부는 증권사별로 확인해야 해요."
+  ],
+  "notes": "대가성 근거 없음. 하루 5건 발행, 표·단계·체크리스트·마무리 구조에 '증권사별로 확인' 식 일반론만 반복되고 본인 개설 경험이 없어 slop(증권사 앱 캡처 이미지는 있음)."
+ },
+ {
+  "id": "6-08_alswl09100_224461971722",
+  "sponsored": true,
+  "sponsored_type": "campaign",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "한국투자증권 준법감시인 심사필 제2026-2226호(2026-10-29~2027-10-28)",
+   "현재 한국투자증권에서는 신규 계좌개설 고객을 위한 든든한 프로모션을 진행하고 있으니 마감 전에 꼭 확인해 보세요!",
+   "저 역시 한국투자증권 앱을 켜고 챗봇 채팅창에 물어봤더니"
+  ],
+  "notes": "원고료 문구는 없으나 증권사 준법감시인 심사필 번호와 앱 딥링크, 이벤트 상세 홍보로 증권사가 검수한 브랜드 원고(campaign). 챗봇 사용 등 1인칭 서술이 있어 slop은 아니나 홍보 목적이 커 유용 후기로는 부족."
+ }
+]

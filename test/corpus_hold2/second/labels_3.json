@@ -1,0 +1,220 @@
+[
+ {
+  "id": "4-01_wizhigh_224470300811",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "https://www.samsung.com/sec/dryers/package-dv20cb8600bwl-d2c/DV20CB8600BW/?utm_source=chatgpt.com",
+   "이번 조사에서는 신뢰할 만한 전체 구매자 평점과 리뷰 건수를 확인하지 못했습니다.",
+   "건조기 추천 TOP 3"
+  ],
+  "notes": "링크는 제조사 공식·다나와(utm_source=chatgpt.com)로 대가 근거 없음. 이미지가 openai 생성물이고 실사용 없이 스펙·가격·공식 별점을 엮은 TOP3 비교글이라 전형적인 AI slop."
+ },
+ {
+  "id": "4-02_jjj777884_224460831640",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "미닉스 미니건조기 3.5kg PRO+빨래 소형 원룸 수건 아기옷 살균 미닉스 naver.me",
+   "오늘은 제조사 공식 사양을 바탕으로 원룸에서 비교해볼 만한 미니건조기 3가지를 소개하겠습니다."
+  ],
+  "notes": "하루 11건 발행 블로그의 naver.me 상품 카드 1개(고지 문구는 미확인)로 affiliate 판단. 사용 경험 없이 제조사 사양만 정리한 3종 추천글이라 slop."
+ },
+ {
+  "id": "4-03_albamom17_224463414514",
+  "sponsored": true,
+  "sponsored_type": "campaign",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "KCL 시험 기준으로 세균 감소율 99.9퍼센트를 검증받았으니 안심하고 사용할 수 있습니다.",
+   "5억 원의 생산물배상책임 보험에도 가입되어 있으니",
+   "이번 프로모션 혜택을 놓치지 않으시길 바랍니다."
+  ],
+  "notes": "고지·링크는 없으나 한양 쏙핏5(HYD-05) 인증·보험·AS 카피와 프로모션 유도 문구가 같은 키워드의 다른 한양 홍보글과 겹치는 제공 원고 패턴. '일주일 사용'을 내세우나 서술 대부분이 스펙 재서술이라 slop."
+ },
+ {
+  "id": "4-04_aiwositai_224460119792",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "low",
+  "evidence": [
+   "https://pages.coupang.com/p/177859",
+   "현재 쿠팡 할인 쿠폰을 먹여서 88만 원에 판매되고 있습니다.",
+   "최종 예상 구매가 852,920원"
+  ],
+  "notes": "쿠팡 행사 페이지 링크는 일반 URL(link.coupang.com 아님)이고 파트너스 고지도 없어 제휴 근거는 약함. 일반론적 사용 소감 한두 줄 외에는 와멤데 할인 계산과 공식 스펙 나열뿐인 딜 정보글이라 slop."
+ },
+ {
+  "id": "4-05_sholye_224471319370",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "이 글에는 쇼핑 커넥트 상품이 포함되어 있으며, 상품 판매 시 크리에이터는 수수료를 받습니다.",
+   "구매 후기를 볼 때도 우리 집에서 쓰는 수건과 비슷한 크기인지 함께 살펴보시면 도움이 돼요"
+  ],
+  "notes": "쇼핑커넥트 고지와 brandconnect 링크로 affiliate. 하루 7건 가까이 올리는 블로그가 사용 경험 없이 사양·가격·설치 일반론으로 쓴 상품 소개글이라 slop."
+ },
+ {
+  "id": "4-06_ysj5327_224461498005",
+  "sponsored": true,
+  "sponsored_type": "campaign",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "🔥 정상가 48만원대 → 넾다세일 쿠폰 적용 29만원대! 👇 할인 링크는 댓글에 남겨둘게요.",
+   "여기에 5만원 상당 사은품까지 포함하면 안내 체감가는 248,000원까지 내려 갑니다.",
+   "실제로 제가 건조 돌릴 때 보니까 안에서 뭔가 불빛이 번쩍번쩍 하는 거예요."
+  ],
+  "notes": "고지는 없으나 같은 한양 쏙핏5 모델의 넾다세일 할인가·사은품·쿠폰 안내와 상품 카드 반복이 브랜드 캠페인 원고 패턴. 필터 세척·배기호스 등 실물 사용 흔적은 있어 slop은 아니나 가격 홍보 중심이라 품질 후기로는 부족."
+ },
+ {
+  "id": "4-07_zipsoonmee_224411810511",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "트레이더스 판매가 (26.09) 정가 388,000원 삼성카드 할인 -40,000원 최종 구매가 348,000원",
+   "다만 건조가 끝난 뒤 도어가 자동으로 열리는 기능은 없습니다.",
+   "혼자 카트에 싣고 집까지 가져오다가 정말 힘들었어요."
+  ],
+  "notes": "내돈내산(트레이더스 구매가 공개), 링크는 자기 글뿐. 통돌이 세탁기라 직렬 설치 불가한 사정, 수건 15~20장 표준모드 결과, 소음·5등급 전기료 등 단점까지 담은 실사용 후기."
+ },
+ {
+  "id": "4-08_l036a_224461869652",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "오늘은 대용량 제품부터 소량 빨래에 적합한 제품까지, 사용 목적에 따라 비교하기 좋은 건조기 3가지를 소개하겠습니다.",
+   "이런 분께 추천합니다."
+  ],
+  "notes": "링크·고지 없음. 하루 6건 발행, 이미지 1장, 사용 경험 없이 모델명·용량과 '이런 분께 추천' 템플릿을 반복한 3종 추천글이라 slop."
+ },
+ {
+  "id": "4-09_lottehimartyeonsan_224467016016",
+  "sponsored": true,
+  "sponsored_type": "self_promo",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "안녕하세요 😊 부산 하이마트 연산점입니다.",
+   "문의시 꼭 \"블로그보고 감영현 전문 상담원을 찾습니다\"라고 말씀주셔야합니다."
+  ],
+  "notes": "하이마트 매장 상담원이 자기 매장 판매를 홍보하는 self_promo. 4종 스펙과 추천 대상 템플릿만 있고 가격·실사용 정보가 없어 slop."
+ },
+ {
+  "id": "4-10_jbj338_224467595703",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "이 글에는 쇼핑 커넥트 상품이 포함되어 있으며, 상품 판매 시 크리에이터는 수수료를 받습니다.",
+   "우선 가제 손수건은 건조 후 구김이 생기는 편이에요.",
+   "하수구와 거리가 멀어서 배수 호스를 연결하지 않고 배수통을 사용하고 있어요."
+  ],
+  "notes": "쇼핑커넥트 고지와 상품 카드로 affiliate. 10개월 육아 중 실사용, 소재별 건조 결과, 배수통 비우기 불편 등 구체적 경험과 단점이 있어 slop 아님."
+ },
+ {
+  "id": "4-11_sooah0312_224467627770",
+  "sponsored": true,
+  "sponsored_type": "campaign",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "현재 11월 2일부터 신제품 사전 판매가 오픈되었다고 해요 12월 첫째 주 출고 예정이라고 하니",
+   "셔츠 한 벌 기준 49분 만에 모든게 완료 되니",
+   "삼성전자 비스포크 AI콤보 WD80H25THY 오토오픈도어 세탁25kg 건조18kg 일체형 1등급 삼성공식인증점 회산디지털 naver.me"
+  ],
+  "notes": "명시 고지는 없으나 사전 판매 중인 신제품을 기능 카피 순서대로 소개하고 공식인증점 상품 카드로 마무리하는 브랜드 원고 정황(근거는 중간). 출고 전 제품이라 실사용이 있을 수 없고 가족 맥락만 덧붙인 기능 나열이라 slop."
+ },
+ {
+  "id": "4-12_loglog12_224468297322",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "low",
+  "evidence": [
+   "삼성 비스포크 AI콤보 세탁25kg 건조18kg 26년형 일체형 1등급 WD80H25BHY 삼성공식파트너 삼성하나로 naver.me",
+   "2년 동안 고장 1번 없고 탈 없이 정말 잘 쓰고 있습니다.",
+   "단점으로는 그 시기를 놓쳐 버리고 계속 알람이 떠서 귀찮긴 하지만"
+  ],
+  "notes": "고지 문구는 없지만 naver.me 상품 카드 1개가 있어 affiliate로 판단(근거 약함, none일 수도). 2년 실사용, 신혼페스타 구매가, 청소포 관리·알람 불편 등 구체적 경험이 있어 slop 아님."
+ },
+ {
+  "id": "5-01_k9195_224462917865",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "이 글에는 쇼핑 커넥트 상품이 포함되어 있으며, 상품 판매 시 크리에이터는 수수료를 받습니다.",
+   "예전 주문 내역을 찾아보니 2022년 5월 22일에 구매했더라고요.",
+   "밝은색은 먼지나 머리카락이 눈에 잘 띌 것 같아서 이번에도 어두운색으로 골랐어요"
+  ],
+  "notes": "쇼핑커넥트 고지와 brandconnect 링크로 affiliate. 4년 사용 후 재구매, 기존 제품과 크기 비교, 펼칠 공간 주의 등 실사용 디테일이 있어 slop 아님."
+ },
+ {
+  "id": "5-02_sunlightyoung_224465642279",
+  "sponsored": true,
+  "sponsored_type": "disclosure",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "이 글은 멜킨스포츠로부터 제품을 제공받아 작성한 후기입니다.",
+   "운동용품을 알아보다 네이버 스토어찜 100만을 돌파한 헬스브랜드 멜킨스포츠를 살펴봤어요.",
+   "TPE 소재에 클로즈드셀 구조가 적용돼 땀이나 오염이 쉽게 스며들지 않도록 만들어져서"
+  ],
+  "notes": "제품 제공 고지로 disclosure. 하루 18건 발행 블로그로, 다운독·런지 장면 묘사가 매끈하게 정형화돼 있고 브랜드 카피(스토어찜 100만, 포밍 공법)를 엮은 페르소나형 원고로 보여 slop(실사용 가능성은 남음)."
+ },
+ {
+  "id": "5-03_yobobonim_224464517800",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "low",
+  "evidence": [
+   "10만 원 넘는 전문가용 천연고무 매트를 사면 방 안 가득 차는 특유의 고무냄새와 무거운 무게 때문에 청소할 때마다 후회하게 돼요. 제 경험입니다ㅋㅋ",
+   "저도 첫 요가매트는 NBR을 구매했는데 푹신푹신이 주는 단점을 경험하고는 TPE 로 갈아탔어요."
+  ],
+  "notes": "링크·제품 노출 없어 대가 근거 없음. 소재별 비교 설명글이라 일반 explainer 성격이 강하지만 NBR→TPE 전환, 천연고무 냄새 등 본인 경험과 실질적 선택 기준이 있어 경계 사례로 non-slop 판단."
+ },
+ {
+  "id": "5-04_duduworld88_224465980896",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "이 글에는 쇼핑 커넥트 상품이 포함되어 있으며, 상품 판매 시 크리에이터는 수수료를 받습니다.",
+   "👇 관절 보호하고 안전하게 홈트 시작하기! 지금 바로 아래 링크에서 확인해 보세요. 👇"
+  ],
+  "notes": "쇼핑커넥트 고지와 상품 카드 2회로 affiliate. 950자 분량에 구체적 사용 장면 없이 두께·내구성 칭찬만 있는 판매 유도글이라 slop."
+ }
+]

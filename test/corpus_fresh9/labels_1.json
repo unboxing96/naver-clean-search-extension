@@ -1,0 +1,225 @@
+[
+ {
+  "id": "1-05_kjune7856_224435191775",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "📌 구매 전 꼭 알아야 할 3가지 체크 포인트",
+   "📊 한눈에 보는 추천 모델 비교",
+   "\"필기가 제일 중요하다\" → 갤럭시탭 S10 FE."
+  ],
+  "notes": "링크·고지 없음. 사진 1장에 가격대별 스펙 정리, 체크포인트·비교표·최종 가이드로 짜인 LLM식 구매가이드로 사용 경험이 전혀 없어 slop."
+ },
+ {
+  "id": "1-06_xez77_224458981886",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "인강용·영상용 가성비 태블릿 추천 BEST 4! 호구 안 당하는 스펙 비교 총정리",
+   "이 글만 끝까지 읽으셔도 최소 30만 원은 아끼면서 나에게 딱 맞는 태블릿을 고르실 수 있을 거예요.",
+   "사기 전에 딱 4가지만 확인하세요!"
+  ],
+  "notes": "이미지 0장, 링크 없음. 체크리스트·비교표·한 줄 요약으로 구성한 BEST 4 라운드업이며 '중저가를 선택했다'는 서술도 모델 없이 막연해 slop."
+ },
+ {
+  "id": "1-07_kingstargirl_224466548862",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "이 글에는 쇼핑 커넥트 상품이 포함되어 있으며, 상품 판매 시 크리에이터는 수수료를 받습니다.",
+   "플러스, 울트라 둘다 사용을 해본 입장에서 각각의 장, 단점이 있는데",
+   "배터리 용량은 10600mAh로 넉넉한편에 속합니다."
+  ],
+  "notes": "쇼핑커넥트 고지와 brandconnect 링크로 affiliate. '사용해봤다'고 하나 구체적 사용 장면 없이 스펙과 기본 UI 기능을 나열한 하루 8건 블로그의 원고라 slop."
+ },
+ {
+  "id": "1-08_yahoyaho08_224470603549",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "쇼핑커넥트 활동으로 작성한 글입니다",
+   "▼ 갤럭시탭S10FE플러스 쿠폰할인중",
+   "갤럭시탭S10 FE는 이런분들에게 추천!"
+  ],
+  "notes": "쇼핑커넥트 명시와 naver.me 상품 카드로 affiliate. 사용 경험 없이 스펙표·용량별 가격·추천 대상으로 구매를 유도하는 판매 원고라 slop."
+ },
+ {
+  "id": "1-09_mhoo999_224467658524",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "실제 사용 후기는 아니고, 구매를 고민하면서 정리한 제품 비교 글이다.",
+   "다만 이 추천은 공식 사양과 제품 구성에 근거한 것이다."
+  ],
+  "notes": "링크 없음. 하루 12.5건, 카테고리 19개 블로그에서 공식 사양만으로 엮은 장문 비교글이며 스스로 사용 후기가 아님을 밝혀 slop."
+ },
+ {
+  "id": "1-10_forbetteritlife22_224425260487",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "이 글에는 쇼핑 커넥트 상품이 포함되어 있으며, 상품 판매 시 크리에이터는 수수료를 받습니다.",
+   "2026년 제조사 공식 스펙을 기준으로 실사용 만족도가 높은 가성비 태블릿 5종을 꼼꼼하게 비교해 드립니다.",
+   "📌 태블릿PC 구매 전 반드시 확인해야 할 4가지 체크리스트"
+  ],
+  "notes": "쇼핑커넥트 고지와 brandconnect 링크 5개로 affiliate. 공식 스펙 기준 5종 비교표·체크리스트 템플릿으로 실사용이 없어 slop."
+ },
+ {
+  "id": "1-11_ghettokorean_224462233462",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "3초 핵심 요약",
+   "자주 묻는 질문 (FAQ)",
+   "해외 보도 기준 칩 사양 면에서 CPU 약 19%, GPU 약 17%, NPU 약 61% 향상되었다고 알려졌습니다."
+  ],
+  "notes": "자기 블로그 링크만 있고 고지 없음. 핵심 요약·스펙표·대상별 활용법·FAQ로 이뤄진 LLM식 정보글로 사용 경험이 없어 slop."
+ },
+ {
+  "id": "1-12_nce0623_224461973450",
+  "sponsored": true,
+  "sponsored_type": "campaign",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "low",
+  "evidence": [
+   "아트란 12인치 태블릿 PC V12 업무용 학생용 인강용 게이밍 2K 큰화면 : 아트란 공식스토어 bit.ly",
+   "비싼 브랜드 네임밸류 때문에 화면 크기를 10인치대로 타협하지 마세요!",
+   "메탈 질감의 매끄러운 후면 마감과 라운딩 모서리 덕분에"
+  ],
+  "notes": "고지는 없으나 공식스토어 단축링크 1개와 광고 카피형 문구, 하루 6건 블로그라 브랜드 제공 원고로 추정(근거 약함). '실사용기'라면서 스펙표와 홍보 문장 위주에 단점·구체 사용 기록이 없어 slop."
+ },
+ {
+  "id": "2-01_ms0001110_224475456713",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "솔직한 내돈내산 후기를 소개해 볼게요",
+   "다만 음료와 디저트 맛은 전체적으로 무난한 편이었어요!",
+   "주차 : 도모헌 주차장 이용 후 도보 이동"
+  ],
+  "notes": "링크·배너 없는 내돈내산 방문기. 주차·도보 동선·웨이팅, 주문 메뉴와 '맛은 무난' 평가까지 있어 유용. 이모지 요약 템플릿은 있으나 실방문 서술."
+ },
+ {
+  "id": "2-02_did_you__224472753713",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "근데 하수구 냄새와 매연 냄새가 많이 남.",
+   "사람이 이렇게 많은데 화장실이 작았어요. 칸도 두개뿐ㅠㅠ",
+   "하지만 얼죽아인 디듀에게는 살짝 텁텁하기는 했어요."
+  ],
+  "notes": "자기 블로그 링크만 있는 내돈내산 방문기. 메뉴 가격, QR 주문 대기, 냄새·화장실 등 단점까지 구체적."
+ },
+ {
+  "id": "2-03_selina0918_224473978826",
+  "sponsored": true,
+  "sponsored_type": "campaign",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "low",
+  "evidence": [
+   "애월빵공장의 모든 빵은 당일 생산 원칙으로, 방부제 및 화학보존제를 일체 사용하지 않고 30년 경력의 제과장이 엄선한 청정 재료로 직접 생산해요.",
+   "LOW SUGAR로 설탕을 줄이고 단맛의 품격은 높인 저당, 저지방 건강 빵과 디저트를 선보이고 있답니다.",
+   "영수증 리뷰 이벤트 참여하면 애월빵공장 마스코트인 애월이, 하루빵 키링 1개를 증정한다고 하니 챙겨보세요!"
+  ],
+  "notes": "고지·배너는 없으나 신규 오픈 매장의 브랜드 소개 문구를 그대로 옮긴 듯한 카피와 매장 인스타·플레이스 링크로 제공 원고 정황(근거 약함). 메뉴·가격·주차 등 실방문 정보는 있어 slop은 아니나 홍보 일변이라 품질 후기로는 부족."
+ },
+ {
+  "id": "2-04_pet_205_224465572089",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "매장 이용 고객은 20분 정도 줄을 서면 자리 안내를 받을 수 있었어요",
+   "저희는 앞에 20팀이 넘게 있다보니 커피 나오는 시간이 너무 오래 걸려서 주문 후 30분이 지나 커피가 나왔어요",
+   "기대가 너무 컸는지 눈이 번쩍 뜨일만큼 특색이 있거나 감탄이 나올 정도는 아니었어요"
+  ],
+  "notes": "링크·고지 없는 실방문 후기. 토요일 오후 대기시간, 스마트오더 팁, 메뉴 맛 평가와 아쉬운 점까지 구체적."
+ },
+ {
+  "id": "2-05_dmsgnp1004_224475155209",
+  "sponsored": true,
+  "sponsored_type": "disclosure",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "low",
+  "evidence": [
+   "사장님께서 제공해주신 엄마손 오트밀 초코칩 쿠키 맛있게 잘먹었습니다🥹🙏♥️ 다시한번더 감사합니다><",
+   "가오픈시작한다는 글보고 다녀왔어요.",
+   "18:00 ~ 21:00 예약제"
+  ],
+  "notes": "가오픈 기간 방문에서 사장님이 디저트를 제공했다고 밝혀 부분 제공으로 disclosure 처리(서비스 수준일 수 있어 경계 사례). 교회 건물 내 찾아가는 법, 이용 방식, 전체 메뉴·가격, 음료 소감이 구체적이라 유용."
+ },
+ {
+  "id": "2-06_jionlyou_224470614270",
+  "sponsored": true,
+  "sponsored_type": "banner",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "https://image.reviewnote.kr/ft/Gqhou2cYQB.webp",
+   "핸드드립 - 페루 라스 플로레스 게이샤 워시드 아이스 (9,000원)",
+   "디카페인 특유의 밋밋함 없이 고소함이 제대로 살아있는 인생 라떼였어요."
+  ],
+  "notes": "리뷰노트 체험단 이미지로 banner. 메뉴·가격·맛 묘사 등 실방문 서술은 있어 slop은 아니나 매장 경력·인증 소개와 극찬 일변의 홍보라 품질 후기로는 부족."
+ },
+ {
+  "id": "2-07_ungeeon_224467993484",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "low",
+  "evidence": [
+   "저희는 점심을 든든하게 먹고 방문한 터라 이번에는 커피만 주문했는데요. 다음에 방문하면 소금빵도 꼭 먹어보고 싶었어요!",
+   "와흘 Waheul은 제주 조천읍의 작은 마을 이름에서 시작된 공간이라고 해요.",
+   "#다대포해수욕장카페 #다대포카페 #다대포맛집 #부산소금빵 #부산소금빵맛집"
+  ],
+  "notes": "대가 근거는 없음. 제목은 '소금빵 맛집'이지만 빵은 먹지 않았고 커피 맛 묘사도 없이 메뉴판 전사와 키워드 반복으로 채운 저가치 방문글이라 slop으로 판단(방문 자체는 있어 경계)."
+ },
+ {
+  "id": "2-08_sunsun_i_224473113157",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "medium",
+  "evidence": [
+   "주차 :주차 X 인근 공영주차장 이용",
+   "2층 작은다락? 에는 고양이도 살고있어요",
+   "주문하고 10분? 정도뒤에 진동벨이 울려서 메뉴 픽업해왔는데"
+  ],
+  "notes": "링크·배너·고지 없음. 여행 중 방문한 개인 후기로 메뉴 선택 이유, 맛 묘사, 좌석·고양이 등 현장 디테일이 있어 유용. 칭찬 일변이라 협찬 가능성은 배제 못함."
+ }
+]

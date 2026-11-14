@@ -1,0 +1,219 @@
+[
+ {
+  "id": "0-01_archery2000_224466453090",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "제품 기능은 공식 상품 설명을 바탕으로 했고, 실제 착화감은 발 모양에 따라 다를 수 있으니",
+   "이런 분께 추천해요"
+  ],
+  "notes": "링크는 모두 브랜드 공식몰로 대가 근거 없음. 착용 경험 없이 공식 설명을 '이런 분께 추천해요/살펴볼 점' 템플릿으로 반복한 5종 라운드업이라 slop."
+ },
+ {
+  "id": "0-02_dailyinfonote9900_224462404589",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "공식 제품 설명을 바탕으로 작성했으며, 직접 착용한 후기는 아닙니다.",
+   "초보자 등산화 추천 BEST 7"
+  ],
+  "notes": "링크·고지 없음. 직접 착용하지 않았다고 밝힌 공식 스펙 기반 BEST 7 정리와 고르는 법 체크리스트라 slop."
+ },
+ {
+  "id": "0-03_cooolca_224465170386",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "medium",
+  "evidence": [
+   "https://tinyurl.com/4anpyz9u",
+   "상세페이지에 사이즈는 정사이즈로 하라고 권장되어 있는데 저는 반사이즈 업했어요.",
+   "제가 간곳이 돌산이라 좀 미끄러웠는데 일단 접지력이 좋아서 확실히 이전 신발에 비해 덜미끄러웠어요."
+  ],
+  "notes": "tinyurl 단축 링크와 본문과 무관한 네파 naver.me 상품 카드 2개로 제휴 링크 정황(affiliate). 반사이즈 업, 기존 로우컷과 비교, 첫 산행 후기 추가 등 실구매 서술이 있어 slop 아님."
+ },
+ {
+  "id": "0-04_jinigo365_224470797530",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "low",
+  "evidence": [
+   "https://naver.me/FHOP79ys",
+   "애니스톰 오메가 245mm를 직접 구매해 실제 산행에서 착용해 봤어요.",
+   "제가 직접 착용한 캠프라인 애니스톰 오메가의 가격과 사이즈는 아래에서 확인할 수 있어요."
+  ],
+  "notes": "naver.me 상품 카드로 구매 유도해 affiliate. 번호 목차·스펙표·'다만~' 반복 등 SEO형 구조가 강하지만 직접 산행 사진과 245mm 사이즈 착용 정보가 있어 slop은 아닌 것으로 판단(경계)."
+ },
+ {
+  "id": "0-05_daily_revie_w_224463091913",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "low",
+  "evidence": [
+   "블랙스톰 오메가 내부에는 상단의 부드러운 메모리폼 쿠션층과 하단의 고밀도 EVA 지지층이 결합된 인솔이 적용되어 있어",
+   "데일리뷰's 최종 방문 및 실착 총평!",
+   "착화감 & 발 편함: ★★★★★"
+  ],
+  "notes": "링크·고지 없음(선물 받은 제품이라 서술). 사이즈 선택 등 일부 개인 정보는 있으나 실제 산행 없이 기능 설명과 별점 총평 템플릿 위주라 slop으로 판단. 원고 의심은 근거 부족."
+ },
+ {
+  "id": "0-06_archery2000_224472217885",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "이번 글은 실제 착화 후기가 아니라 브랜드가 공개한 제품 사양과 2026년 11월 10일 확인 가격을 바탕으로 정리한 추천입니다.",
+   "성능 한줄평:"
+  ],
+  "notes": "링크는 공식몰·백화점몰 일반 링크로 대가 근거 없음. 착화 없이 공식 사양·가격으로 장단점 템플릿을 채운 5종 비교글이라 slop."
+ },
+ {
+  "id": "0-07_editmagazine_224423265765",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "https://www.musinsa.com/curator/goods/YcbK7KWZ",
+   "https://www.lfmall.co.kr/app/search/result/K2%EB%93%B1%EC%82%B0%ED%99%94?utm_source=chatgpt.com",
+   "현재 가격비교 기준 약 17만3천~18만3천원대부터 판매가 확인된다."
+  ],
+  "notes": "무신사 큐레이터(커미션) 링크 4개로 affiliate. 실사용 없이 가격비교 수치로 브랜드별 모델을 나열한 라운드업이고 utm_source=chatgpt.com 잔재가 있어 slop."
+ },
+ {
+  "id": "0-08_li_ilxlo_ol_224465222799",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "https://www.musinsa.com/curator/goods/ZHbKEVVA",
+   "평점도 좋고 발도 편하다고 하여 꾸준한 인기탬으로 오른 제품이다.",
+   "쓸림 걱정도 없을 듯."
+  ],
+  "notes": "무신사 큐레이터 링크 카드 2회 반복으로 affiliate. 착용·사용 경험 없이 '~듯' 추측과 일반적 추천 대상 나열뿐인 상품 소개라 slop."
+ },
+ {
+  "id": "0-09_mmmsplace_224464477694",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "아디다스 공식 네이버 스토어에서 104,300원 이길래 싸다! 하고 샀는데.. 며칠 지나고 보니 아디다스 공홈에서 73,010원에 팔고 있었어요",
+   "깔창을 빼봤더니 이렇게 구겨져있었어요.",
+   "3.51Km 정도였고 저질 체력 덕분에 1시간 20분 정도 걸렸어요."
+  ],
+  "notes": "공식몰 일반 링크만 있고 대가 근거 없음. 구매가 비교, 깔창 불량, 용마산~아차산 실제 산행 거리·시간과 한계까지 적은 실사용 후기."
+ },
+ {
+  "id": "0-10_hus3829_224461590320",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "※ 공식 제품 정보 기준으로 소개한 내용이며, 세부 사양은 색상과 모델에 따라 다를 수 있습니다.",
+   "다만 발목을 감싸는 등산화라고 해서 발목 부상을 완전히 예방할 수 있는 것은 아니므로"
+  ],
+  "notes": "링크·고지 없음. 제목은 착용후기지만 본문은 공식 정보 기반 특징 ①~⑤와 구매 체크리스트뿐이고 실제 착용 서술이 없어 slop."
+ },
+ {
+  "id": "0-11_nanana-sn_224468876335",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "2026년 11월 6일 기준 국내 아크테릭스 공식몰에 표시된 금액은 다음과 같습니다.",
+   "이만 정보 끗 -!"
+  ],
+  "notes": "링크·고지 없음. 하루 8건 넘게 올리는 블로그의 공식 스펙·가격 정리글로 착용 경험이 전혀 없어 slop."
+ },
+ {
+  "id": "0-12_gansb9136_224457369800",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "2026년 10월 기준, 다양한 아웃도어 환경에서 실패 없는 선택을 돕는 구체적인 기준과 요령을 정리해 드립니다.",
+   "· 발볼과 발등의 높이를 실측하여 여유 공간을 확보하기"
+  ],
+  "notes": "링크·제품 언급 없음. 섹션별 설명+불릿 요약을 반복하는 LLM식 일반 고르는 법 설명문이라 slop."
+ },
+ {
+  "id": "1-01_dongmin8601_224472878045",
+  "sponsored": true,
+  "sponsored_type": "banner",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "https://www.revu.net/campaign/img.php?p=185fdbf8aa491ad7b9430099a02e0d8aed4b322ac509644f2e49b9d3271b0d4e&v=5",
+   "제가 유일하게 먹을수 있는 유청단백질이 WPI거든요.",
+   "일단 제공된 쉐이크에 물 250ml를 담습니다."
+  ],
+  "notes": "extImgs에 레뷰 캠페인 배너, vo.la 구매 링크로 banner. 20년 운동 경력·유당 민감 등 개인 맥락과 직접 타먹는 사진은 있어 slop은 아니나 단점 없는 홍보 위주라 품질 후기로는 부족."
+ },
+ {
+  "id": "1-02_mtuezr58991_224474412557",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "단백질 보충제 추천 제품들을 가로지르는 가장 큰 기준은 바로 단백질을 추출한 원료와 가공 방식이에요.",
+   "자주 묻는 질문 Q. 운동 안 하는 날에도 꼭 마셔야 하나요?"
+  ],
+  "notes": "링크·제품 없음. 키워드 반복, WPC/WPI 일반론, FAQ·마무리 템플릿으로 구성된 SEO 설명문이라 slop."
+ },
+ {
+  "id": "1-03_suhui40_224475154480",
+  "sponsored": true,
+  "sponsored_type": "banner",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "https://www.revu.net/campaign/img.php?p=48646e879a1a7dd180265dfa158f9911471e04bf947fa9cca51af0d311ffa5b8&v=5",
+   "운동을 잘하는 사람만 프로가 아니라 매일 조금씩이라도 자신을 위해 노력하는 사람도 충분히 자신만의 프로가 될 수 있다는 브랜드 메시지가 마음에 들어요",
+   "고순도 WPI 100% 제품으로 단백질 원료를 중요하게 생각하는 분들이 관심을 가질 만한 제품이에요"
+  ],
+  "notes": "레뷰 캠페인 배너와 1-01과 동일한 vo.la 링크로 banner. 언박싱 사진은 있으나 맛·용해 서술이 일반적이고 브랜드 메시지 소개와 긴 제목 키워드 반복 위주의 체험단 원고라 slop으로 판단."
+ },
+ {
+  "id": "1-04_summer_tv_224457832877",
+  "sponsored": true,
+  "sponsored_type": "banner",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "https://cloudreview.co.kr/app/popup/blogWidget/252778/138412",
+   "통이 하도 커서 스푼이 깊숙하게 파묻혀 있을 수 있으니 젓가락으로 살살 찾아 꺼내주는 센스가 필요하다.",
+   "WPC와 ISP의 절묘한 조합과 확실한 스펙"
+  ],
+  "notes": "extImgs에 클라우드리뷰 체험단 위젯(svz.kr 쿠팡 링크도 있음)으로 banner. 스푼 파묻힘·쿠키 입자 등 실제 개봉 디테일은 있어 slop은 아니나 원료 홍보 문구 비중이 커 품질 후기로는 부족."
+ }
+]

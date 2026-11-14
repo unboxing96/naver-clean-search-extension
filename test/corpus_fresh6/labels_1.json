@@ -1,0 +1,225 @@
+[
+ {
+  "id": "1-05_furizia3_224469405545",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "이 글에는 쇼핑 커넥트 상품이 포함되어 있으며, 상품 판매 시 크리에이터는 수수료를 받습니다.",
+   "셋 다 제가 써 본 제품은 아니고, 가격은 11월 8일 판매처 표기 기준이에요.",
+   "그래서 이번엔 식약처와 기상청 안내를 기준으로 정리해 봤어요."
+  ],
+  "notes": "쇼핑커넥트 고지와 brandconnect 링크 3개로 affiliate. 식약처·기상청 안내를 옮긴 일반 정보에 써보지 않은 상품 3종을 붙인 Q&A형 정리글이라 slop."
+ },
+ {
+  "id": "1-06_aimei96_224458683676",
+  "sponsored": true,
+  "sponsored_type": "campaign",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "평소 야외 화동이 잦은 양현종 야구 선수가 픽한 찐 사용템이라고 해서",
+   "올영 선케어 랭킹 1위*를 차지할 정도로",
+   "블프기간, 특히 11월 3일에는 40% OFF 가격으로 만나볼 수 있으니"
+  ],
+  "notes": "링크·고지는 없으나 브랜드 모델 언급, 각주 표시(*·**)가 남은 효능 카피, 특정일 할인 안내 등 메디힐 공급 원고 정황이 뚜렷해 campaign. 제형·화장 밀착 사용감은 있어 slop은 아니나 단점 없는 홍보문이라 품질 후기 아님."
+ },
+ {
+  "id": "1-07_dusdhr87_224475202867",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "바쁜 분들을 위해 주요 스펙과 실사용 포인트를 먼저 한눈에 표로 정리해 드릴게요.",
+   "💡 아침 화장 밀림 방지 2단계 흡수 꿀팁",
+   "군마트 PX 매대에서 발견하시면 2개씩 넉넉히 챙겨두시는 걸 추천드려요!"
+  ],
+  "notes": "자기 블로그 링크뿐으로 대가성 근거 없음. 'PX 화장품' 시리즈를 하루 3~4건 올리는 블로그의 요약표·꿀팁·아쉬운 점 템플릿 글로, '직접 발라보면서'라지만 묘사가 일반적이고 단점도 경험이 아닌 일반론이라 slop으로 판단."
+ },
+ {
+  "id": "1-08_wonwinwon__224462755815",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "아침마다 화장 패스하는 대신 파데프리 선크림 사용한지 어언 6년차.",
+   "미샤는 너무 건조해서 여름에도 손이 안가더라구요.",
+   "(XXX광고 절대XXX) 달바가 보고 광고 주면 좋겠ㄷr..🥹"
+  ],
+  "notes": "링크·배너 없고 광고 아님을 밝힘. 3종을 발림성·커버력·끼임·다크닝으로 직접 비교하고 미샤 건조함 등 단점까지 적은 실사용 비교 후기."
+ },
+ {
+  "id": "1-09_shushua__224469044629",
+  "sponsored": true,
+  "sponsored_type": "banner",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "medium",
+  "evidence": [
+   "https://www.revu.net/campaign/img.php?p=9388bea26038334abab4b437af581de113905c2ceb32fb412110443ba2e09ba9&v=5",
+   "상세페이지에는 로즈 베이라고 소개되어 있는데, 제가 보기에는 맑은 상아핑크 컬러에 가까웠어요.",
+   "이날 베이스 메이크업은 코이 선에센스를 얼굴 전체에 바르고, 다크서클만 컨실러로 살짝 커버했어요."
+  ],
+  "notes": "extImgs에 레뷰 캠페인 배너가 있어 banner(본문 고지 없음). 칭찬 위주이나 실제 색감·톤업 정도·당일 베이스 구성·저녁까지 유지 등 사용 디테일이 있어 slop 아니고 참고할 만함."
+ },
+ {
+  "id": "1-10_jenny6559_224465204254",
+  "sponsored": true,
+  "sponsored_type": "campaign",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "low",
+  "evidence": [
+   "https://cluii.co.kr/product/detail.html?product_no=20",
+   "그래서 요즘 선크림추천 제품을 찾는 분들 중에서도 저처럼 환절기에 피부가 쉽게 건조해지는 분들이라면",
+   "그런데 끌루이 안티폴로 바꿔 사용하면서는 저에게 조금 더 잘 맞는다는 생각이 들었어요."
+  ],
+  "notes": "고지·배너는 없으나 신생 브랜드 자사몰 링크, 키워드 '선크림추천' 반복 삽입, 번호 매긴 원고 구조로 브랜드 원고 정황이 있어 campaign(근거 약함). 코 주변 건조 등 개인 맥락은 있어 slop은 아니나 사용감이 모호해 정보가치 낮음."
+ },
+ {
+  "id": "1-11_beauty_best_item_224462554586",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "이 글에는 쇼핑 커넥트 상품이 포함되어 있으며, 상품 판매 시 크리에이터는 수수료를 받습니다.",
+   "톤업선크림 추천 BEST 3",
+   "평점 4.83에 리뷰도 11,514개로 세 제품 중 가장 많아"
+  ],
+  "notes": "쇼핑커넥트 고지와 brandconnect 링크 3개로 affiliate. 개별 제품 사용 서술 없이 성분·가격·평점과 비교표로 구성한 BEST3 라운드업이라 slop."
+ },
+ {
+  "id": "1-12_yunparadise_224466581836",
+  "sponsored": true,
+  "sponsored_type": "banner",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "https://www.revu.net/campaign/img.php?p=2f51628ac28dd90b59df82c85ce058692abfe21031f32f3168e053c8a2c55887&v=5",
+   "인체적용시험 결과, 1회 사용 직후 피부 유분량이 39.65% 감소!",
+   "처음엔 하얗게 펴 발리던 제형이 점점 베이지빛으로 바뀌면서"
+  ],
+  "notes": "extImgs에 레뷰 캠페인 배너가 있어 banner. 컬러 캡슐 변화·비포애프터 등 실제 사용 사진은 있어 slop은 아니나 시험 수치·성분 카피와 추천 대상 체크리스트 위주의 일방적 홍보라 품질 후기로는 부족."
+ },
+ {
+  "id": "2-01_danme47_224474984227",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "내돈내산 인증 방문 카페 드 래빗 서울특별시 마포구 연남동 259-3 더보기 2026.10.결제",
+   "그렇다고 특별히 맛이 없었던 것도 아니고, 그렇다고 유독 맛있어서 기억에 남는 것도 아닌 무난한 맛이었어요.",
+   "바로 테이블마다 QR코드가 부착되어 있다는 점이에요."
+  ],
+  "notes": "영수증 인증 내돈내산, 배너·제휴 링크 없음(지도 링크만). 음료 맛을 무난하다고 솔직히 평하고 QR 주문·층 구조 등 실방문 디테일이 있는 후기."
+ },
+ {
+  "id": "2-02_jjjjong1279_224475724314",
+  "sponsored": true,
+  "sponsored_type": "banner",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "https://reviewnote.cloud/gongjeong/v1/image.webp?applyId=d1950f66-ecfe-4886-85f6-baf4c194656e",
+   "•새로운 상상 7,500원 다음은 렉터스라운지의 시그니처 음료인 새로운 상상이에요",
+   "통밀 식빵 위에 엑설런트 아이스크림을 올리고 초콜릿 소스를 곁들인 디저트인데요"
+  ],
+  "notes": "extImgs에 리뷰노트 체험단 배너가 있어 banner. 칭찬 위주지만 메뉴별 가격·구성·맛, 좌석 유형 등 실방문 정보가 구체적이라 slop 아님."
+ },
+ {
+  "id": "2-03_whffu_02_224471975913",
+  "sponsored": true,
+  "sponsored_type": "banner",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "https://xn--939au0g4vj8sq.net/_sp/wgs.php?ctf=NDgwMDEzfDIzMjczNDh8YWRtXzI2OTEyOHwzNjY1MHwyMDI2MTExMQ==",
+   "저는 한 4시쯤 방문했는데요 손님이 많아 벌써부터 없는 빵이 있더라구요!",
+   "개인적으로는 크림만 먹는 것보다 커피랑 살짝 섞어서 먹는 게 더 맛있었습니다ㅎㅎ"
+  ],
+  "notes": "extImgs에 강남맛집(xn--939au0g4vj8sq.net) 체험단 배너가 있어 banner. 방문 시간대 품절, 메뉴별 가격·먹는 법 등 실방문 디테일이 있어 slop 아님."
+ },
+ {
+  "id": "2-04_7891jh8_224475870605",
+  "sponsored": true,
+  "sponsored_type": "banner",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "medium",
+  "evidence": [
+   "https://popomon.com/bottomImgView/336694/193353",
+   "1층에서 엘리베이터 타시고 바로 8층으로 올라와 메뉴 주문하신 후 원하시는 층 이용하실 수 있습니다!",
+   "고급 원두인 파나마게이샤를 사용하시는 만큼 커피를 마셔볼 걸 하는 생각이 뒤늦게 듭니다 ㅠㅠ"
+  ],
+  "notes": "extImgs에 포포몬 체험단 하단 배너가 있어 banner. 원두·공연 안내 등 업체 소개 문구가 섞였지만 층별 공간, 주문 동선, 주차 요금, 메뉴 맛 등 실방문 정보가 많아 slop 아님."
+ },
+ {
+  "id": "2-05_thdalswn1023_224471928466",
+  "sponsored": true,
+  "sponsored_type": "disclosure",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "* 내돈내산 X 서비스를 제공받고, 직접 경험후 작성한 후기입니다:)",
+   "한 모금 마시면 우유의 부드러움과 에스프레소의 쌉싸름함이 먼저 느껴지고, 음료 밑에 깔린 비정제설탕의 은은하고 깊은 단맛이 뒤따라와요."
+  ],
+  "notes": "서비스 제공 사실을 본문 첫 줄에 밝혀 disclosure. 메뉴·가격·이용 규칙(노키즈존, 1인 1메뉴)과 메뉴별 맛 서술이 구체적인 실방문 후기."
+ },
+ {
+  "id": "2-06_eunnnn351_224473433235",
+  "sponsored": true,
+  "sponsored_type": "banner",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "https://xn--939au0g4vj8sq.net/_sp/wgs.php?ctf=NDkxNzMxfDIzMjczNDh8YWRtXzI2OTEyOHwzNjY1MHwyMDI2MTExMQ==",
+   "저희는 평일 늦은 시간에 방문했는데 이미 빵이 거의 다 품절이라 조금 아쉽더라구영",
+   "저희는 오퍼라떼랑 키슈를 주문했어영!"
+  ],
+  "notes": "extImgs에 강남맛집 체험단 배너(2-03과 같은 캠페인)로 banner. 해시태그 도배는 있으나 늦은 시간 품절, 오퍼라떼·키슈 맛 등 실방문 서술이 있어 slop 아님."
+ },
+ {
+  "id": "2-07_taeotevil_224469164952",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "medium",
+  "evidence": [
+   "블렌드 티는 이런식으로 거름망에 거른 후에, 시원하게 드시고 싶으신 경우 얼음이 담긴 컵에 따라 드시면 돼요",
+   "120분 간 이용 가능하고 개인 계정으로 OTT 로그인 시 로그아웃까지 해주시면 되고",
+   "제가 방문했을 때에는 피스타치오 치즈 케이크만 먹음직스러운 비주얼로 진열되어 있었어요"
+  ],
+  "notes": "고지·배너·링크 없음. 전 메뉴 가격과 블렌딩 티 효능까지 나열해 업체 협조 가능성은 있으나 근거 없음. 좌석 유형, 시네마존 예약·이용 규칙, 주문 메뉴 서술 등 실방문 정보가 풍부."
+ },
+ {
+  "id": "2-08_soo_jung1201_224472198019",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "low",
+  "evidence": [
+   "연남동에서 모임이 있어 약속 장소로 향하던 중, 시간이 조금 남아 우연히 들르게 된 카페가 있어요",
+   "안내된 소개를 보니 누적 판매량이 무려 40만 개라고 하더라고요",
+   "이번에는 커피만 마시고 왔지만 다음 방문에는 꼭 케이크를 주문해 보고 싶더라고요"
+  ],
+  "notes": "고지·배너·링크 없음. '우연히 들른' 서사에 업체 홍보 문구(40만 개 판매)를 제목에 넣고 홍대케이크·연남동카페 키워드를 반복해 원고 의심은 있으나 근거 부족. 카페라떼 한 잔 외 경험이 얇아 유용성은 낮음."
+ }
+]

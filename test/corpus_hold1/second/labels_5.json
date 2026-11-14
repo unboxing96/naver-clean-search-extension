@@ -1,0 +1,224 @@
+[
+ {
+  "id": "6-09_ekdud0706_224459072799",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "출처: 카드고릴라, 2026년 9월 월간 인기 신용카드 TOP10 (9.1~9.30 집계).",
+   "대표적으로 2026년 10월 신한 Mr.Life 이벤트는 대상카드로 23만원 이상 사용하면 19만원을 카드 결제대금에서 차감해 주는 구조다."
+  ],
+  "notes": "링크는 자기 블로그 적금 글뿐으로 대가 근거 없음. '나는 캐시백을 활용한다'는 서술만 있고 실제 발급·사용 기록 없이 카드고릴라 순위·약관을 출처 달아 재정리한 정보 원고라 slop(내용 정확도는 높은 편)."
+ },
+ {
+  "id": "6-10_milimoney_224469414268",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "📌 신용카드 피킹률 공식 계산법",
+   "✔ 5% 이상: 극강의 가성비를 자랑하는 이른바 혜자 카드",
+   "내 지갑 다이어트: 오늘 당장 실천하는 3단계 행동 요령"
+  ],
+  "notes": "링크·고지 없음. 피킹률 일반 설명·등급표·3대 함정·3단계 행동요령의 LLM식 구조 정보글로 실사용 없음(일 3건)이라 slop."
+ },
+ {
+  "id": "6-11_kmansoor_224475526647",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "https://www.google.com/goto?url=",
+   "검증된 카드만 엄선했습니다.",
+   "댓글로 공유해 주시면 고정 지출을 줄이는 추가 재테크 노하우도 함께 나누겠습니다."
+  ],
+  "notes": "이미지 0장, 하루 16건 발행, 구글 리다이렉트 링크 잔재가 있는 AI 생성 비교글. 실사용 없는 표·유형별 가이드·꿀팁 템플릿이라 slop, 대가 근거는 없음."
+ },
+ {
+  "id": "6-12_kby461009_224473250586",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "다만 읽은 자료 세 편은 모두 본문이 중간에 끊겨 있었다.",
+   "한 블로그 자료에 따르면 10월에는 Mr.Life로 23만원 이상 쓰면 19만원을 결제대금에서 차감하는 신규 발급 이벤트가 있었다.",
+   "※ 이 글은 카드 비교 블로그 자료와 카드고릴라 인기 순위 신한카드 이벤트 관련 보도 내용을 읽고 정리한 정보 글이에요."
+  ],
+  "notes": "다른 블로그 글을 읽고 재요약한 것임을 스스로 밝히는 자동 생성형 정리글(일 3건, 아파트 글과 혼재). 실경험 전무라 slop, 대가 근거 없음."
+ },
+ {
+  "id": "7-01_cocounni__224472115857",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "https://isabang.co.kr/land/mland3/?ad=i33",
+   "아래는 업체별 차이를 설명하기 위한 견적 예시예요.",
+   "▶ 우리 집 포장이사 비용 무료 견적비교 알아보기"
+  ],
+  "notes": "이사방 견적비교 사이트로 파트너 코드(ad=i33)가 붙은 리드 유입 링크를 반복 배치해 affiliate. '5곳 견적비교 후기'라면서 견적표를 예시라고 밝히는 등 실경험 없는 양산글(일 7.5건, 단일 카테고리)이라 slop."
+ },
+ {
+  "id": "7-02_cartvnews_224472512969",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "https://24st.co.kr/go24/b_6321.php",
+   "▼ 포장이사 견적비교 사이트 바로가기!",
+   "32평, 5톤 차량 한 대, 작업자 네 명을 기준으로 상담해 보니 업체별로 130만 원, 145만 원, 160만 원처럼 차이가 나더라고요."
+  ],
+  "notes": "24번가이사 파트너 코드(b_6321) 링크를 2회 배치한 리드 유입 원고로 affiliate. 같은 코드가 다른 블로그(leadwave)에도 쓰여 대행 원고로 보이며, 숫자 외 구체 체험이 없는 일반론이라 slop."
+ },
+ {
+  "id": "7-03_eunjoo0627_224473926954",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "https://replyalba.com/pt/HPWrAYbA8M",
+   "🐰 소수래빗의 핵심 요약 노트",
+   "저는 견적 비교 플랫폼 '다이사'에서 이용자 후기와 별점을 보고 믿을 만한 업체를 걸러냈습니다."
+  ],
+  "notes": "리플알바(/pt/ 파트너 추적) 경유 다이사 링크로 유입 수익형 홍보라 affiliate(브랜드 원고일 가능성도). 25평·140만원 등 일부 개인 수치가 있으나 소비자원 통계·요약노트·Q&A 템플릿 중심의 일 3.6건 양산글이라 slop."
+ },
+ {
+  "id": "7-04_leadwave_224468205090",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "https://24st.co.kr/go24/b_6321.php",
+   "4개 업체의 견적을 비교한 예시는 다음과 같아요.",
+   "▼ 우수 업체 포장이사 견적 비교 해보기!"
+  ],
+  "notes": "24번가이사 파트너 코드 링크 3회 반복으로 affiliate. 제목은 '40만원 절약한 후기'지만 본문은 '예시'·평형별 평균가 일반론으로 실경험이 없어 slop."
+ },
+ {
+  "id": "7-05_the_hye_jin_224473116436",
+  "sponsored": true,
+  "sponsored_type": "campaign",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "https://get.miso.kr/elwvghs",
+   "A/S 100% 보장부터 평점 4.5점 이상을 유지하는 업체만 매칭하는 시스템",
+   "출처 : 미소"
+  ],
+  "notes": "미소 단축 추적링크 2회와 브랜드 제공 소구점(전담 플래너·인증파트너·영상 기록)을 다른 블로그와 거의 동일하게 서술한 브랜드 원고로 campaign. 견적 3곳 언급 외 구체 경험 없는 체크리스트형 홍보글이라 slop."
+ },
+ {
+  "id": "7-06_cocounni__224470512344",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "https://isabang.co.kr/land/landing17/",
+   "▶우수 이삿짐센터 견적비교 신청",
+   "제가 참고한 공개 견적과 상담 사례를 보면 대략 60만~100만 원 안팎에서 확인되는 경우가 있었고요."
+  ],
+  "notes": "같은 블로그가 반복 게시하는 이사방 랜딩 유입 링크로 affiliate(이 글엔 파트너 코드 미표시라 다소 약함). 평수별 '공개 견적 참고' 범위와 일반적 작업 묘사뿐이라 slop."
+ },
+ {
+  "id": "7-07_f1snake1_224474845303",
+  "sponsored": true,
+  "sponsored_type": "campaign",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "https://get.miso.kr/mfjukms",
+   "미소 인증파트너 제도도 살펴볼 만해요. 평점 4.5점 이상을 유지한 업체를 매칭하는 기준을 안내하고 있고",
+   "방문견적은 서울과 일부 수도권 지역에서 이용할 수 있으니"
+  ],
+  "notes": "미소 추적 단축링크와 다른 블로그와 동일한 브랜드 소구점·이용 조건 안내로 제공 원고(campaign). 이사 파손 경험 한 줄 외 서비스 실사용이 없어 slop."
+ },
+ {
+  "id": "7-08_leadwave_224465535002",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "https://24st.co.kr/go24/b_6321.php",
+   "A 사 : 170만 원 (5명) B 사 : 165만 원 (5명) C 사 : 140만 원 (4명)",
+   "▼ 우리 지역 내 검증 된 포장이사업체 견적 비교 해보기!"
+  ],
+  "notes": "24번가이사 파트너 코드 링크 반복으로 affiliate. 33평·5곳 견적·당일 작업 묘사가 있으나 같은 블로그의 다른 글과 수치·구조가 바뀌는 템플릿 원고라 실경험으로 보기 어려워 slop."
+ },
+ {
+  "id": "7-09_cocounni__224461637787",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "https://albarich.com/pt/ZW9DhM7ZCQ",
+   "👉이사견적비교사이트 이사업체 비용 알아보기",
+   "[무료 이사짐센터 견적비교 신청 ▼]"
+  ],
+  "notes": "알바리치 파트너 추적링크(/pt/) 경유 24번가 견적 유입으로 affiliate. 구체 금액·업체·날짜 없이 '견적 볼 때 기준' 일반론만 반복한 양산 후기형 글이라 slop."
+ },
+ {
+  "id": "7-10_dyepf190_224470023209",
+  "sponsored": true,
+  "sponsored_type": "self_promo",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "저희 폐기물처리업체는 서울 경기 인천 전 지역에 방문드리고 폐기물 수거부터 집정리까지 도움을 드리고 있습니다.",
+   "#이사폐기물처리#이사폐기물수거업체#가정폐기물처리"
+  ],
+  "notes": "폐기물처리 업체가 직접 쓴 자사 홍보글로 self_promo. 제목은 비용 정리지만 금액이 전혀 없고 키워드 반복형 일반 설명이라 slop."
+ },
+ {
+  "id": "7-11_cocounni__224469485920",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "https://isabang.co.kr/land/mland3/?ad=i33",
+   "최근 공개 자료를 보면 5톤 기준 1개월 보관이사는 대략 180만~250만 원대",
+   "[이사견적비교사이트 보관이사 알아보기 ▽]"
+  ],
+  "notes": "이사방 파트너 코드(ad=i33) 리드 링크로 affiliate. 공개 자료 인용과 컨테이너/전용창고 일반 비교뿐 실제 보관이사 경험이 없는 양산글이라 slop."
+ },
+ {
+  "id": "7-12_nana8272_224474275311",
+  "sponsored": true,
+  "sponsored_type": "campaign",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "그러다 알게 된 곳이 바로 스테이박스다.",
+   "스테이박스는 견적을 받은 뒤 현장에서 별도의 추가 견적을 요청하지 않는다는 점을 안내하고 있다.",
+   "👉🏻스테이박스 홈페이지"
+  ],
+  "notes": "고지는 없으나 단일 업체(스테이박스)의 요금·서비스를 '안내하고 있다' 식으로 옮긴 브랜드 원고에 공식 링크를 단 campaign. 하루 15건 발행 블로그로 이용 경험 없이 업체 정보만 정리해 slop(요금 정보 자체는 구체적)."
+ }
+]

@@ -1,0 +1,197 @@
+[
+ {
+  "id": "2-09_lemon8363_224458653299",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "medium",
+  "evidence": [
+   "저희는 오징어무침회 중 사이즈 21,000원 포장했고요.",
+   "보냉백 + 아이스팩: 1,000원 아이스박스 + 아이스팩: 1,500원",
+   "양이 많아서 처음부터 아에 2/3는 통에 담아두고 다음날 제가 점심에 계란후라이 해서 비빔밥으로 마무리 했답니다."
+  ],
+  "notes": "고지·배너·제휴 링크 없음(자기 블로그 링크만). 단골집 포장 가격·보냉 옵션 요금·주차·다음날 활용까지 구체적인 실경험이라 유용 후기. 키워드 반복은 다소 있음."
+ },
+ {
+  "id": "2-10_shinee_min87_224470198691",
+  "sponsored": true,
+  "sponsored_type": "banner",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "reviewnote.cloud/gongjeong/v1/image.webp",
+   "대인 15,000원 소아(초등이후) 9,000원 미취학 6,000원 36개월 미만은 무료였어요~",
+   "10장이상 10%할인, 20장이상은 20%라고하니"
+  ],
+  "notes": "extImgs에 리뷰노트 체험단 배너가 있어 banner. 가격·주차·쿠폰 할인·메뉴 구성·아이 동반 반응 등 실방문 디테일이 풍부해 slop 아니며 검색자에게 유용."
+ },
+ {
+  "id": "2-11_do_cong_2_224472885599",
+  "sponsored": true,
+  "sponsored_type": "banner",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "reviewnote.cloud/gongjeong/v1/image.webp",
+   "여기 피자도 이재모피자 저리 가라 할 정도로 맛있었어요.",
+   "총평 뭉티기 쫀득하고 고소해서 맛있었음."
+  ],
+  "notes": "리뷰노트 체험단 배너로 banner. 김치피자·콘치즈 서비스 등 실방문 흔적은 있으나 '~한다고 해요' 식 업체 소개, 단점 없는 일방적 칭찬, 정형화된 총평과 해시태그 도배로 품질 후기로는 부족(LLM 다듬은 원고 의심)."
+ },
+ {
+  "id": "2-12_iasdfgi_224468005582",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "내돈내산 인증 방문",
+   "2026.10.영수증",
+   "막창 13,000원 소주 5,500원 버섯된장찌개 3,000원 공기밥 1,000원"
+  ],
+  "notes": "영수증 인증 내돈내산, 링크는 플레이스 공유뿐. 첫 대구 방문 동선, 메뉴 가격, 옆 테이블 보고 추가 주문 등 구체적 실경험."
+ },
+ {
+  "id": "3-01_hannapride_224472540660",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "https://yeogi.onelink.me/SECZ/e1vt7uj7",
+   "교토 버스투어 고민이라면 지금 여기어때에서 예약하는 거 추천해요.",
+   "예약링크 필요한 분은 아래 링크 클릭!"
+  ],
+  "notes": "여기어때 onelink 예약 링크·쿠폰 유도로 OTA affiliate. 본인 투어 경험 서술 없이 명소 일반 설명만 나열한 예약 유도글이라 slop."
+ },
+ {
+  "id": "3-02_jhggyu21_224469273337",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "다른 곳에서 받을 수 없는 또리와토리 블로그 방문자 전용 시크릿 할인쿠폰이니 미리 받아두셔요.",
+   "▽ 마이리얼트립 쿠폰팩 받기",
+   "[여행 한 그릇] 사진 촬영 포함, 아라시야마, 금각사, 여우신사, 청수사 교토 버스 투어 마이리얼트립에서 진짜 나다운 여행을 떠나보세요."
+  ],
+  "notes": "마이리얼트립 전용 쿠폰·상품 m.site.naver.com 단축링크 반복으로 affiliate. '직접 다녀온'이라 하나 서술이 관광 안내문식 일반론이고 하루 5건 발행 블로그의 템플릿형 예약 유도글이라 slop."
+ },
+ {
+  "id": "3-03_younipie_224470850103",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "medium",
+  "evidence": [
+   "교토만 4번다녀와서 알려드리는 3박 4일 자유여행 코스를 소개해 드리려고 합니다.",
+   "8시 쯤 방문했는데도 붐볐어요...",
+   "호젠인은 입장료에 다과와 음료가 포함이라는 점~"
+  ],
+  "notes": "링크는 모두 자기 블로그 글이고 제휴·고지 없음. 일정표·꿀팁 정리 형식이지만 실제 동선, 붐빈 시간, 하루카 이동 등 반복 방문 경험이 담긴 실용적 일정 공유."
+ },
+ {
+  "id": "3-04_g0heaven_224469816169",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "low",
+  "evidence": [
+   "📌 3분 요약 2026 아라시야마 단풍 절정 예상",
+   "* 요금 표시는 2025년 7월자 여행 기사 기준이며",
+   "15~20분 (제 추정)"
+  ],
+  "notes": "대가 근거 없음(공식 사이트 링크만). 예보·요금·운영시간을 기사·공식자료에서 모은 표 중심 총정리로 3분 요약·번호 목차 등 LLM식 구조이며 본인 방문 서술은 거의 없어 slop으로 판단. 정보량 자체는 많아 경계 사례."
+ },
+ {
+  "id": "3-06_jhggyu21_224470379618",
+  "sponsored": true,
+  "sponsored_type": "campaign",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "▽ 노마드트래블 오사카 2박 3일 단독 패키지 자세히 보기",
+   "반강제 쇼핑이나 불필요한 옵션을 뺀 No 시리즈로 운영되어 현지 추가 지출 부담 없이 여행에만 집중할 수 있답니다.",
+   "▽ 간편하게 카카오톡으로 상담하기"
+  ],
+  "notes": "명시 고지는 없으나 특정 여행사 상품 장점 카피, 상세보기·카카오 상담·전화 문의 유도로 업체 제공 원고 정황이 뚜렷해 campaign. '예시 일정'을 체험처럼 서술한 홍보문으로 구체적 실경험이 없어 slop."
+ },
+ {
+  "id": "3-07_boo_mjh_224469406102",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "이 글에는 쇼핑 커넥트 상품이 포함되어 있으며, 상품 판매 시 크리에이터는 수수료를 받습니다.",
+   "저희는 브레이크 타임이 끝나는 오후 5시에 맞춰 바로 입장했답니다.",
+   "엄마와 함께하는 여행이라 오래 머무르지는 못했지만"
+  ],
+  "notes": "쇼핑커넥트 고지와 brandconnect 스카이버스 티켓 링크로 affiliate. 다만 엄마와의 여름 여행 동선, 스키야키 식당 입장 시간 등 실제 여행 서술이라 slop 아님."
+ },
+ {
+  "id": "3-09_ara_riyo_28_224466511854",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "#교토버스투어내돈내산",
+   "줄 서더라도 맛있다는 곳 가세요... 제발 줄 없는 곳은 다 이유가 있음",
+   "1인 기준 49,000원 네이버, 마이리얼트립 통해서 예약했습니다."
+  ],
+  "notes": "내돈내산 명시, 링크 없음. 집결지·체류시간·입장료·라이트업 시각·실패한 식사 등 시간대별 실경험과 단점이 구체적인 투어 후기."
+ },
+ {
+  "id": "3-10_gurimusae_224464008216",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "빙수 맛은 그럭저럭 쏘쏘! 간 얼음에 레몬청, 말차 원액을 부어준 맛이었음!",
+   "토롯코 열차 예약을 4시 5분으로 해놔서 이 시간까지 버티느라 참으로 고생을 많이 했다."
+  ],
+  "notes": "링크·고지 없음. 아기 동반 여행의 체력 문제, 일정 공백, 날씨 등 솔직한 실경험 기록으로 아기랑 여행 계획자에게 유용."
+ },
+ {
+  "id": "3-11_flowe_310_224462663278",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "오전 7:30 - 청수사 도착",
+   "로손 들러서 왕슈도 샀어요 근데 맛없었어요",
+   "솔직하게 음료는 비싸고 맛 없었어요 ㅜㅜ"
+  ],
+  "notes": "링크는 자기 블로그·구글맵뿐. 시간대별 도보 동선, 가격, 맛없었던 곳까지 담은 실여행 기록."
+ },
+ {
+  "id": "3-12_daisukitokyo_224467311567",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "medium",
+  "evidence": [
+   "https://yeogi.onelink.me/SECZ/xypsqdic",
+   "내가 갔을 때는 리프트가 수리 중이라 모노레일을 탔다.",
+   "갑자기 매가 날아와 낚아채는 바람에 진짜 깜짝 놀랐다."
+  ],
+  "notes": "여기어때 onelink 상품·프로모션 링크 2개로 OTA affiliate(체험 원고 의심도 있음). 엄마와 다녀온 과거 투어의 리프트 수리·매 습격·가격 비교 등 실경험이 있어 slop 아님."
+ }
+]

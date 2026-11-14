@@ -1,0 +1,219 @@
+[
+ {
+  "id": "2-09_seo416judy_224462337721",
+  "sponsored": true,
+  "sponsored_type": "campaign",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "low",
+  "evidence": [
+   "군더더기 없는 심플하고 모던한 외형을 채택하여 시각적 자극을 최소화 했다고 해요!",
+   "buly.kr",
+   "가성비로 주문했어요 !"
+  ],
+  "notes": "고지 없음. buly.kr 단축링크로 에이투스토어 연결, '채택하여 ~했다고 해요'식 제조사 카피가 섞여 제공 원고 정황(근거 약함). 복사 버튼 재설정 등 실사용 한두 가지는 있어 slop은 아니나 단점 없는 홍보 위주라 유용 후기로는 부족."
+ },
+ {
+  "id": "2-10_damchan__224466479942",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "※ 이 글은 공식 제품 사양을 바탕으로 작성한 제품 소개 콘텐츠이며, 직접 사용한 후기는 아닙니다.",
+   "※ 이 포스팅은 네이버 쇼핑커넥트 활동의 일환으로, 구매가 발생하면 이에 따른 일정액의 수수료를 제공받습니다."
+  ],
+  "notes": "쇼핑커넥트 고지와 brandconnect 링크로 affiliate. 직접 사용하지 않았다고 밝힌 공식 스펙 정리·장단점·추천대상 템플릿 글이라 slop."
+ },
+ {
+  "id": "2-11_chupoo__224475683072",
+  "sponsored": true,
+  "sponsored_type": "affiliate",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "high",
+  "evidence": [
+   "https://link.coupang.com/a/iDCuGzUq4q",
+   "롤 70%, 아이작 15%, 나머지는 이것저것 하는 편이다.",
+   "첫 사용 때부터 휠에서 약간 거슬리지 않는 수준의 덜컥거림은 있었다고 했다."
+  ],
+  "notes": "link.coupang.com 링크 3개(고지 문구는 미확인)로 affiliate. 기존 마우스 고장 경위, 일주일 사용, 휠 덜컥거림 단점 등 실사용 맥락이 있어 slop 아님."
+ },
+ {
+  "id": "2-12_tkdgnsl0610_224425432926",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "medium",
+  "evidence": [
+   "실측무게 48g, 리버시, 케이블 포함 약93g",
+   "저는 손 크기 F10 정도에 손가락 굵기는 보통 수준인 평범한 성인 남성 손 크기이며, 평소 클로 그립을 선호합니다.",
+   "리뷰나 구매를 통해서 20개이상의 게이밍마우스를 사용하면서"
+  ],
+  "notes": "소니 공식스토어 링크 1개, 고지·배너 없음. 리뷰어 성향이라 제품 제공 의심은 있으나 근거 없음. 실측 무게, 그립별·게임별 사용감 등 구체적 실사용이 있어 품질 후기."
+ },
+ {
+  "id": "3-01_now-review_224471448398",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "utm_source=chatgpt.com",
+   "탈모 초기증상 7가지, 어떤 변화가 나타날까?",
+   "자주 묻는 질문 Q&A"
+  ],
+  "notes": "대가 근거 없음. 일 3건 발행 건강정보 블로그의 '7가지·총정리·Q&A' 구조 일반 설명문으로 chatgpt 유입 링크까지 남아 있어 slop."
+ },
+ {
+  "id": "3-02_jinminzhu97_224466961668",
+  "sponsored": true,
+  "sponsored_type": "campaign",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "헤어로의원 부산 부산광역시 부산진구 서면로 32 MMM메디컬센터 11층",
+   "부산탈모병원추천 받은 곳의 원장님마다 오랜 시간 연구해 오고"
+  ],
+  "notes": "일반 블로거 글인데 특정 의원 지도를 붙인 병원 바이럴 원고(같은 블로그가 같은 의원 청주점 글도 작성). 경험 없이 '부산탈모병원추천' 키워드를 반복한 체크리스트형 글이라 slop."
+ },
+ {
+  "id": "3-03_1enaymvmrbez_224465774261",
+  "sponsored": true,
+  "sponsored_type": "self_promo",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "안녕하세요. 글로웰의원 조성민 대표 원장입니다.",
+   "<예약 및 상담 문의>"
+  ],
+  "notes": "의원 대표원장이 쓴 자기 병원 홍보글로 self_promo. 실제 비용 수치 없이 '정수리탈모병원' 키워드를 반복하는 일반 설명·FAQ 구성이라 slop으로 판단."
+ },
+ {
+  "id": "3-04_hanguru2733_224474422019",
+  "sponsored": true,
+  "sponsored_type": "campaign",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "헤어로의원 청주 충청북도 청주시 흥덕구 송화로246번길 11 트윈타워II 2층",
+   "청주 탈모병원 진단 절차 중에서도 문진은"
+  ],
+  "notes": "개인 블로그에 특정 의원 지도를 첨부한 병원 바이럴 원고. 경험 없이 키워드 반복·표·요약으로 채운 정형 원고라 slop."
+ },
+ {
+  "id": "3-05_zn0014_224470297400",
+  "sponsored": true,
+  "sponsored_type": "campaign",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "[강남 피부과 입점] 모리젠 탈모앰플 펩카놀 땜빵앰플",
+   "12주 후에는 63.91% 감소했다는 자료가 있더라고요",
+   "#종로탈모병원 #종로탈모약"
+  ],
+  "notes": "'남자친구 병원 방문' 서사로 시작해 특정 탈모앰플 효능 수치와 구매 링크로 이어지는 전형적 제품 바이럴 원고(일 3.6건 발행). 병원 키워드를 미끼로 한 페르소나형 글이라 slop."
+ },
+ {
+  "id": "3-06_jinminzhu97_224474316158",
+  "sponsored": true,
+  "sponsored_type": "campaign",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "헤어로의원 청주 충청북도 청주시 흥덕구 송화로246번길 11 트윈타워II 2층",
+   "만약 본격적인 청주 탈모병원 치료를 계획하고 계신다면"
+  ],
+  "notes": "3-02와 같은 블로그가 같은 의원 다른 지점 지도를 붙인 병원 바이럴 원고. 경험 없는 일반 가이드·키워드 반복이라 slop."
+ },
+ {
+  "id": "3-07_myndori_224471666087",
+  "sponsored": true,
+  "sponsored_type": "self_promo",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "안녕하세요. 종로탈모병원 여민석 대표원장입니다.",
+   "노원 탈모병원을 찾으시다 저희 연세모벨르의원에 내원을 많이 하시는데요.",
+   "#노원탈모병원 #종로탈모병원 #탈모약저렴한곳"
+  ],
+  "notes": "의원 대표원장의 자기 병원 홍보글. 종로 소재인데 '노원 탈모병원' 키워드를 끼워 넣고 자체 시술(MTS·PRP) 홍보로 이어지는 SEO 원고라 slop으로 판단(설명 자체는 일부 전문성 있음)."
+ },
+ {
+  "id": "3-08_wonderscl_224470510405",
+  "sponsored": true,
+  "sponsored_type": "self_promo",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "※ 본 포스팅은 본원에서 직접 작성한 글로, 의료법 제 56조를 준수하였으며",
+   "원주 원더스의원에서는 두피와 모발 상태를 살펴보고"
+  ],
+  "notes": "의원이 직접 작성했다고 밝힌 홍보글로 self_promo. 지역 키워드를 반복한 일반 탈모 설명·표 구성이라 slop."
+ },
+ {
+  "id": "3-09_morak_2026_224475714386",
+  "sponsored": true,
+  "sponsored_type": "self_promo",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "안녕하세요. 모락한의원 대표원장 장민기입니다.",
+   "※ 본 포스팅은 「의료법」 제56조 및 관련 의료광고 규정을 준수하여 모락한의원에서 직접 작성하였습니다.",
+   "<출처 : Infrared Thermographic Imaging in Patients with Alopecia, 2006>"
+  ],
+  "notes": "한의원 대표원장의 자기 병원 홍보로 self_promo. 논문 인용·자체 진료 과정 서술 등 개별 작성 흔적이 있어 slop은 아니나(경계), 자체 한방치료 홍보 중심이라 검색자에게 유용한 정보로 보긴 어려움."
+ },
+ {
+  "id": "3-10_mynjel_224471505150",
+  "sponsored": true,
+  "sponsored_type": "campaign",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "헤어로의원 부산 부산광역시 부산진구 서면로 32 MMM메디컬센터 11층",
+   "후회 없는 부산탈모병원 선택을 위해서는"
+  ],
+  "notes": "일 2.9건 발행 블로그에 특정 의원 지도를 붙인 병원 바이럴 원고(같은 의원 글이 다수 블로그에 반복). 경험 없는 장문 일반론과 키워드 반복이라 slop."
+ },
+ {
+  "id": "3-11_resheathe509_224474813736",
+  "sponsored": true,
+  "sponsored_type": "self_promo",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "닥터포유의원 홍대점 박혜성원장입니다.",
+   "*이해를 돕기위한 AI생성 이미지 입니다.",
+   "핵심 정보 요약"
+  ],
+  "notes": "의원 원장 명의 자기 병원 홍보로 self_promo(양천구 키워드인데 홍대·합정 지점). AI 생성 이미지, 목차·핵심요약·Q&A 정형 구조의 SEO 원고라 slop."
+ },
+ {
+  "id": "3-12_shinee823_224474012374",
+  "sponsored": true,
+  "sponsored_type": "campaign",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "utm_source=naver_blog_부산탈모병원&utm_medium=post&utm_campaign=부산탈모병원",
+   "[8차 완판] 아보트정 - The Premium Solution",
+   "여기가 제가 산 곳이에요"
+  ],
+  "notes": "'부산탈모병원' 캠페인 추적 파라미터가 붙은 영양제 판매 링크로 campaign. 병원 후기로 위장해 성분 효능을 홍보하는 페르소나형 원고(일 3.6건 발행)라 slop."
+ }
+]

@@ -1,0 +1,54 @@
+[
+ {
+  "id": "0-03_ckwldud1_224469742919",
+  "keyword": "전기면도기 추천",
+  "reason": "same_author",
+  "seenIn": [
+   "corpus_fresh3",
+   "corpus_fresh5",
+   "corpus_val"
+  ]
+ },
+ {
+  "id": "0-06_dduksaboo_224456632034",
+  "keyword": "전기면도기 추천",
+  "reason": "same_author",
+  "seenIn": [
+   "corpus_hold1"
+  ]
+ },
+ {
+  "id": "0-08_09_catherine_224468009143",
+  "keyword": "전기면도기 추천",
+  "reason": "same_author",
+  "seenIn": [
+   "corpus_hold2"
+  ]
+ },
+ {
+  "id": "0-11_recon11p_224474452005",
+  "keyword": "전기면도기 추천",
+  "reason": "same_author",
+  "seenIn": [
+   "corpus_fresh10",
+   "corpus_fresh9"
+  ]
+ },
+ {
+  "id": "4-06_ddoni_mom_224434465623",
+  "keyword": "수면 영양제",
+  "reason": "same_author",
+  "seenIn": [
+   "corpus_fresh9",
+   "corpus_val"
+  ]
+ },
+ {
+  "id": "5-07_80milk_224460426037",
+  "keyword": "영어 유치원 비용",
+  "reason": "same_author",
+  "seenIn": [
+   "corpus_fresh9"
+  ]
+ }
+]

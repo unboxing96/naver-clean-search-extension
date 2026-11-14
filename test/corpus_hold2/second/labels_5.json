@@ -1,0 +1,224 @@
+[
+ {
+  "id": "6-09_gogooma80-_224463028958",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "low",
+  "evidence": [
+   "신청 후 개설까지 3~4영업일이 걸린다고 안내하고 있어요.",
+   "미래에셋증권은 열람용 발급분이 안 된다고 명시하고 있어요.",
+   "이 부분은 정보가 아니라 제 생각이에요."
+  ],
+  "notes": "링크는 자기 블로그뿐, 대가성 근거 없음. 본인 개설 경험은 없으나 증권사별 서류·소요일·선물옵션 불가·조부모 위임 서류·증여 계산 예시 등 구체적이고 출처를 밝힌 정보라 유용 글로 판단(정리형 원고 가능성은 남음)."
+ },
+ {
+  "id": "6-10_lll1566_224427239730",
+  "sponsored": true,
+  "sponsored_type": "campaign",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "low",
+  "evidence": [
+   "위 링크는 첫 발걸음을 내딛는 분부터 이미 투자 중인 분까지 함께 공부하고 정보를 나누는 커뮤니티 카페입니다",
+   "종목별 주가전망, 익절 및 손절 관점에서 현실적으로 점검해보는 보유종목 진단까지 한곳에서 확인할 수 있어요",
+   "사실 저는 삼성전자를 600주 가지고 있었는데, 대부분 정리하고 지금은 79주만 남아 있습니다"
+  ],
+  "notes": "고지는 없지만 말미에 주식 카페 가입을 유도하는 정형 홍보 문단이 붙어 있어 카페 바이럴 원고(campaign)로 추정(링크 자체는 수집되지 않아 근거 약함). 보유 주식 일화는 있으나 계좌 개설·용어 설명은 일반론이라 유용 후기로는 부족."
+ },
+ {
+  "id": "6-11_kjw990630_224459116324",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "1️⃣ 자녀 명의 주식 계좌, 어떻게 만드나요? (대면 vs 비대면) 📈",
+   "💡 알아두면 유용한 핵심 Q&A TOP 3",
+   "🎯 마치는 글: 재테크 초보의 한마디"
+  ],
+  "notes": "미래에셋 링크는 광고 클릭 URL(gclid) 복사본일 뿐 제휴 근거 없음. 이모지 번호 소제목·Q&A TOP3·마치는 글 템플릿의 LLM식 일반 정리글로 본인 경험이 없어 slop."
+ },
+ {
+  "id": "6-12_xleexe_224475911938",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "(기준 출처: 국민건강보험공단 / 복지로 공식 자료)",
+   "[국세청 홈택스 공식 포털](https://www.hometax.go.kr)",
+   "본 포스팅은 정부 복지 포털 및 금융위원회·국세청 공식 공공 자료를 바탕으로 알기 쉽게 정리한 순수 정보성 리포트예요."
+  ],
+  "notes": "대가성 근거 없음. '직접 겪어보니'라고 하나 구체 경험이 전혀 없고, 내용과 무관한 출처 표기·마크다운 링크 잔재·장식 기호 템플릿이 있는 AI 생성 정보글이라 slop."
+ },
+ {
+  "id": "7-01_pinksummer777_224472234457",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "medium",
+  "evidence": [
+   "제가 전에 대상포진 걸려서 고생 했던 이야기 포스팅 했었는데요!!",
+   "1번 가격인데 2번으로 오기재 해놓은 병원도 있더라구요!!!",
+   "건강보험심사평가원(심평원)에 있는 가격하고 병원 홈페이지에 올라와 있는 가격이 다른 곳도 있더라구요!"
+  ],
+  "notes": "링크는 자기 글·심평원·언론 기사로 대가성 없음. 대상포진 투병 후 재접종을 앞둔 본인 맥락에서 직접 병원 가격을 비교하며 발견한 오기재·재고 문제 등 실조사 디테일이 있어 유용 글."
+ },
+ {
+  "id": "7-02_kcsall18_224475290639",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "low",
+  "evidence": [
+   "건강보험심사평가원이 2024년 9월 공개한 '의료기관별 비급여 가격'(7만 562곳 제출) 기준이다.",
+   "(2026.11.13 07시 직접 계산)",
+   "출처: 데일리팜 2024.09.05 '싱그릭스 최저 16만원, 최고 27만원'"
+  ],
+  "notes": "본문 내 쇼핑커넥트 문구는 관련 글(족욕기) 미리보기 카드에 딸린 것으로 이 글 자체의 제휴 근거는 아님. 경험은 없고 AI 이미지를 쓰지만 심평원 수치·NEJM 임상 출처·실손 약관 등 근거 있는 구체 정보라 slop 아님으로 판단(경계)."
+ },
+ {
+  "id": "7-03_dohyun7911_224474055764",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "싱그릭스와 스카이조스터 가상 이미지",
+   "4. 자주 묻는 질문 Q1. 대상포진 예방접종을 맞으면 100% 안 걸리나요?",
+   "@ 주의사항 안내문 이 글은 정보 전달을 목적으로 작성되었습니다."
+  ],
+  "notes": "대가성 근거 없음. 출처를 '공공 공시 데이터'로만 뭉뚱그린 비교표·꿀팁 3가지·FAQ 5개·주의사항 안내문으로 된 템플릿형 정보글이며 경험이 없어 slop."
+ },
+ {
+  "id": "7-04_lwr0509_224469648068",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "medium",
+  "evidence": [
+   "비급여 진료비 항목에서 ‘예방접종료 → 대상포진’을 선택하고, 비교하고 싶은 백신을 체크한 뒤 ‘선택항목 검색’을 눌러요.",
+   "“조회한 금액은 1회 기준인가요? 필요한 횟수를 모두 맞으면 총 얼마인가요?”"
+  ],
+  "notes": "간호사 인플루언서의 정보글로 대가성 없음. 짧지만 심평원 조회 화면을 단계별 캡처와 함께 안내하고 전화 문의 문구까지 제시한 실용 정보라 slop 아님."
+ },
+ {
+  "id": "7-05_mjini82_224471537996",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": true,
+  "confidence": "low",
+  "evidence": [
+   "② 백신값은 무료지만 접종 시행비 19,610원은 본인 부담",
+   "서울 도봉구처럼 지정 위탁 병원(93곳)에서 맞는 곳도 있고, 부산 동구처럼 보건소에서 9만 원에 접종하는 곳도 있어요.",
+   "함께 보면 좋은 글 독감 예방접종 무료 대상자"
+  ],
+  "notes": "대가성 근거 없음. 하루 5건 넘게 시의성 키워드(정년연장·증여세 등)를 돌리는 정형 정보 블로그라 slop으로 보되, 지자체별 지원 방식·시행비·신청기한 등 구체 정보가 실질적이어서 quality는 true(경계)."
+ },
+ {
+  "id": "7-06_ecommercemkt_224471170172",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "아래에서 대상포진의 초기 전조 증상부터 피부 병변 진행 순서, 싱그릭스 vs 생백신 가격 및 예방 효과 비교표",
+   "대상포진 증상 및 예방접종 핵심 3줄 요약",
+   "#대상포진초기증상 #대상포진예방접종가격 #대상포진싱그릭스"
+  ],
+  "notes": "대가성 근거 없음. 하루 5건 발행, 증상·전염·치료·가격을 모두 담은 장황한 SEO 총정리와 3줄 요약 템플릿으로 경험이 없고 일부 내용(냉찜질 금지 등)은 근거가 불분명해 slop."
+ },
+ {
+  "id": "7-07_dooobooo2019_224453900373",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "https://nip.kdca.go.kr/irhp/infm/goVcntInfo.do?menuCd=1117&menuLv=1&utm_source=chatgpt.com",
+   "📋 목차",
+   "실제로 2026년 10월 8일 기준 서울시립 은평병원에서 공개한 대상포진 예방접종 가격은 다음과 같습니다."
+  ],
+  "notes": "모든 링크에 utm_source=chatgpt.com 잔재, 하루 4건 발행, 목차·이모지 소제목·면책문 템플릿의 AI 생성 정보글이라 slop. 은평병원·전주시 사례 수치는 있으나 대부분 일반론."
+ },
+ {
+  "id": "7-08_jayangdong8734_224468041459",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": true,
+  "confidence": "low",
+  "evidence": [
+   "65세 구민 대상포진 생백신 비용 ⓒ 돈레이더 계산",
+   "진료실 책상 위의 주사기와 소독 솜 (AI로 만든 이미지)",
+   "📌 인스타그램 @choe.jeong11(돈레이더)에서 핵심만 1분 카드·영상으로 매일 올려요."
+  ],
+  "notes": "대가성 근거 없음(자기 인스타 홍보뿐). 하루 5건 발행, AI 이미지·정형 카드로 찍어내는 머니 정보 채널이라 slop으로 보나, 성동·노원·연수·고성 등 지자체별 조건과 부부 비용 계산은 구체적이라 quality true(경계)."
+ },
+ {
+  "id": "7-09_onlygod_10_224472521736",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "low",
+  "evidence": [
+   "저는 2025년 난소암 수술을 받은 이후 일산 국립암센터에서 대상포진 예방접종을 받았습니다.",
+   "주사를 맞은 후 2~3일 동안 상체 전체가 아팠던 경험은 아직도 기억에 남아 있습니다.",
+   "산정특례가 적용되지 않았던 것으로 기억합니다."
+  ],
+  "notes": "대가성 근거 없음. 하루 12건 발행 블로그이고 같은 경험을 반복 확장한 문체라 AI 보조 의심은 있으나, 암 수술 후 접종 비용·산정특례 미적용·2~3일 전신 통증 등 고유한 1차 경험이 있어 slop 아님으로 판단."
+ },
+ {
+  "id": "7-10_health1nfo_224470178820",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "참고로 2026년 일부 기관의 협약 접종가는 스카이조스터 1회 13만 원, 싱그릭스 1회 22만 원으로 책정돼 있어요.",
+   "대상포진 예방접종, 이렇게 준비하세요"
+  ],
+  "notes": "대가성 근거 없음. 단일 카테고리 건강정보 블로그의 권장 나이·종류·가격·부작용 일반론 나열로, 출처 불명 '일부 기관' 가격 외 구체성·경험이 없어 slop."
+ },
+ {
+  "id": "7-11_kimsungsuk1_224470731422",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "※ 위 금액은 일반적인 비용 참고 범위이며, 2026년 전국 의료기관의 실시간 확정 가격은 아닙니다.",
+   "건강은 아프기 전에 준비하는 것이 중요합니다. 오늘도 건강한 하루 보내시기 바랍니다.",
+   "추천 해시태그 #대상포진예방접종"
+  ],
+  "notes": "대가성 근거 없음. 하루 9건 발행, 번호 소제목 일반론과 '추천 해시태그' 라벨이 그대로 남은 LLM 출력 붙여넣기형 글이라 slop."
+ },
+ {
+  "id": "7-12_cjerrymik_224442481158",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "오늘은 실제 의료기관 가격을 일괄 조사한 것이 아니므로, 구체적인 접종비는 미확인입니다.",
+   "✔한눈에 보는 대상포진 예방접종 체크표",
+   "오늘의 행동 1가지"
+  ],
+  "notes": "대가성 근거 없음. CDC 일반론 요약에 체크표·'오늘의 행동' 템플릿을 붙인 정보글로, 키워드인 가격 정보조차 미확인이라 검색자에게 가치가 낮아 slop."
+ }
+]

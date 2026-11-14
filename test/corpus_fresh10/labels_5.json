@@ -1,0 +1,226 @@
+[
+ {
+  "id": "6-09_choisokong_224468273322",
+  "sponsored": true,
+  "sponsored_type": "banner",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "https://www.reviewplace.co.kr/blog_traffic.php?key=MzE3ODE4fG5hdmVyXzkxMDMwOGEy",
+   "발리 아라비카는 쿠리라는 이름으로 커피 시장에 나와 높은 평가를 받아 일본 시장에 독점 수출했다가",
+   "코엑스 카페쇼 기간 : 2026.11.11~2026.11.14"
+  ],
+  "notes": "extImgs에 리뷰플레이스 체험단 트래픽 배너가 있어 banner. 추출 사진·컵노트 서술은 있으나 브랜드 소개·카페쇼 홍보 등 제공 문구 위주로 구체적 정보가 얕음."
+ },
+ {
+  "id": "6-10_moand_j_224462734772",
+  "sponsored": true,
+  "sponsored_type": "banner",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "https://www.stylec.co.kr/blogFooter/154803/5887067?398",
+   "55도커피 로스터스 스마트 스토어 ⬆️ 구매링크 ⬆️",
+   "입안에 퍼지는 고소함과 바디감이 좋았고 끝에는 살짝 향긋함이 느껴졌어요"
+  ],
+  "notes": "'사게 된'이라 썼지만 스타일씨 체험단 푸터 배너와 브랜드 인스타 링크로 banner. 자동 브루어 추출 사진은 있으나 패키지·로스팅 단계 등 제공 정보 위주로 맛 서술이 짧음."
+ },
+ {
+  "id": "6-11_whitenaruto_224471716442",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "medium",
+  "evidence": [
+   "가격 : 49,490원 (10g당 495원, 쿠폰 2,500원 적용)",
+   "원산지 : 베트남 / 제조사 : NESTLE VIET NAM TRI AN FACTORY",
+   "크기가 고르지 않고 깨진 원두도 조금 섞여 있지만"
+  ],
+  "notes": "링크 없고 내돈내산 명시. 표·이모지 정리 구조가 정형적이나 구매가·표시사항·원두 상태·아쉬운 점 등 직접 확인한 정보가 구체적이라 유용 후기."
+ },
+ {
+  "id": "6-12_hohyunfam_224420874607",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "오늘은 원두를 내돈내산으로 직접 먹어보고 정착한 ‘가성비 좋고 고소한 홈카페 원두 TOP 3’를 솔직하게 비교해 드릴게요!",
+   "① 쿠팡 곰* 고소한 블렌드 원두 (극강의 가성비)",
+   "원두가 냉장고 안의 잡냄새를 흡수하고, 꺼낼 때 온도 차로 습기가 생겨 맛이 변합니다."
+  ],
+  "notes": "링크·고지 없음. 내돈내산이라 하나 사진·구매 정보·개인 일화 없이 가격대·맛 특성·보관 팁을 일반론으로 나열한 TOP3 라운드업이라 slop."
+ },
+ {
+  "id": "7-01_nanana-73_224463933659",
+  "sponsored": false,
+  "sponsored_type": "none",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "흰머리와 새치머리 비교 구분 새치머리 흰머리 일반적인 의미",
+   "염색 전 패치 테스트 방법 5단계 ◈ 1단계. 염색 48시간 전 준비하기",
+   "려 우아채 한방크림염색 120g 2입+2입 아모레퍼시픽몰 헤어바디 네이버페이 22,300"
+  ],
+  "notes": "끝에 상품 카드·스마트스토어 링크 1개뿐 대가 근거는 없음. 본인 염색 경험 없이 비교표·단계별 체크리스트·결론으로 구성된 LLM식 일반 정보글이라 slop."
+ },
+ {
+  "id": "7-02_kes434_224475340517",
+  "sponsored": true,
+  "sponsored_type": "campaign",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "*두피자극 0.00 / 한국피부과학연구원 '비겐크림톤 7G'에 대한 인체적용시험 결과 / 두피자극테스트 / 2024.10.04~2024.10.23 / 개인차 있음",
+   "🛒 [동아제약 비겐크림톤 공식 구매처 바로가기]",
+   "✅쿠키송's 3초 요약표"
+  ],
+  "notes": "고지 문구는 없으나 광고 심의형 각주(*1~*7)·브랜드 스토리·공식 스토어 링크가 그대로 들어간 브랜드 원고로 campaign. 부모님 사용 언급은 형식적이고 요약표·추천 대상 템플릿 위주라 slop."
+ },
+ {
+  "id": "7-03_mykym79_224465020201",
+  "sponsored": true,
+  "sponsored_type": "banner",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "medium",
+  "evidence": [
+   "https://www.revu.net/campaign/img.php",
+   "오히려 은은하게 요구르트 같은 향기가 나서 신기했어요.",
+   "옷이나 바닥, 벽 등에 묻으면 지우기 어려울 수 있어요."
+  ],
+  "notes": "extImgs에 레뷰 캠페인 배너가 있어 banner. 제조사 특징 나열 비중이 크지만 남편 염색 전후, 냄새·제형·착색 여부, 주의점 등 실사용 디테일이 있어 slop 아님."
+ },
+ {
+  "id": "7-04_b3game_224472085554",
+  "sponsored": true,
+  "sponsored_type": "campaign",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "1글로벌누적판매3억개/ 일본호유사판매실적기준",
+   "4) 색상유지력99.7% / 한국피부과학연구원비겐크림톤7지에대한평가/ 염모력테스트2024.09.242024.10.23 / 개인차있음",
+   "남편 경우 머리카락이 짧기에 40g 제품으로 준비했어요."
+  ],
+  "notes": "고지는 없으나 브랜드 제공 각주·수치가 중복 삽입된 비겐크림톤 원고(같은 키워드 타 글과 동일 문구)로 campaign. 하루 약 5건 발행 블로그이고 결과 서술이 거의 없어 slop."
+ },
+ {
+  "id": "7-05_tjdbs0323_224462569531",
+  "sponsored": true,
+  "sponsored_type": "campaign",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "low",
+  "evidence": [
+   "[라본느x흑마녀님 pick 염색약] 키라테라 온컬러라인 다스블랙 온라인 판매🎨",
+   "내돈내산으로 작년 초부터 사용하기 시작해",
+   "산화제는 2% 사용, 염모제인 디블 1에 2% 산화제를 1.5 비율로 볼에 담아준다.."
+  ],
+  "notes": "내돈내산이라 밝혔지만 판매 링크가 블로거 이름을 건 브랜드 협업 상품('라본느x흑마녀님 pick')이라 상업적 이해관계가 있어 campaign으로 판단(근거 약함). 산화제 비율·방치 시간·전후 사진 등 장기 실사용 디테일은 구체적."
+ },
+ {
+  "id": "7-06_leebora0105_224473963783",
+  "sponsored": true,
+  "sponsored_type": "self_promo",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "안녕하세요~!! 라보라헤어 보라원장입니다~!",
+   "작업 완성도를 위해 탈색 작업은 하루 최대 2명으로 한정하여 진행하므로 사전에 네이버예약을 통해 일정을 미리 확인하시는 것이 필요해요.",
+   "7.FAQ: 자주 묻는 질문"
+  ],
+  "notes": "미용실 원장이 자기 매장 시술·예약·주차를 홍보하는 self_promo. 고객 사례 기반이지만 목차·Q&A형 FAQ·요약 bullet의 SEO/LLM식 구조라 slop으로 판단."
+ },
+ {
+  "id": "7-07_sssord12_224469062236",
+  "sponsored": true,
+  "sponsored_type": "campaign",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "* 한국피부과학연구원 / 비겐크림톤 7G 두피 자극 테스트 / 2024.10.04~2024.10.23 / 개인차 있음",
+   "https://naver.me/GDQAiX1u",
+   "염색약 특유의 냄새는 약간 있었지만 사용할 때는 크게 부담스럽지 않았고"
+  ],
+  "notes": "고지는 없으나 다른 비겐크림톤 원고와 같은 시험 각주가 있고 상품 카드로 마무리해 campaign. 남편 구레나룻 전후 사진·30분 방치·냄새 언급 등 실사용은 있으나 브랜드 정보 비중이 커 품질 후기로는 부족."
+ },
+ {
+  "id": "7-08_cdb0827_224466453902",
+  "sponsored": true,
+  "sponsored_type": "campaign",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "low",
+  "evidence": [
+   "한통 분량으로 약 8회 정도의 뿌리 부분적으로 새치염색을 할 수 있다고 하니",
+   "실제로 단백질 결합평가 분석 결과를 확인해보니 염색 후에도 모발케어까지 약 3배 높아진 단백질 결합력을확인 해볼 수 있었어요",
+   "저는 직접 해보니 염색 후 드라이기로 말리는 시간까지 총 40분으로 스피드하게 진행 할 수 있었어요"
+  ],
+  "notes": "링크·고지 없음. 다만 같은 키워드의 메르셀 서포터즈 원고들과 동일한 브랜드 소구점(8회분·200회 샴푸·단백질 3배)을 나열해 campaign 추정(근거 약함). 사용 흔적은 얕고 제품 카피 위주."
+ },
+ {
+  "id": "7-09_mhong0130_224471989929",
+  "sponsored": true,
+  "sponsored_type": "campaign",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "이번에 사용해 본 제품은 마르셀 비건 염모제예요.",
+   "· 반복되는 뿌리 새치 염색이 고민인 분 · 미용실 방문 없이 집에서 새치를 관리하고 싶은 분",
+   "미용실에 갈 시간을 따로 내기 어려울 때 집에서 간단하게 관리할 수 있다는 점이 가장 만족스러웠어요."
+  ],
+  "notes": "고지는 없으나 서포터즈 원고와 동일한 '이런 분께 추천' 항목·스토어 링크로 campaign. 결과·사용감 구체성 없이 '집에서 간편' 문장을 반복한 패딩 글이라 slop."
+ },
+ {
+  "id": "7-10_age-doesnt-matter_224469975282",
+  "sponsored": true,
+  "sponsored_type": "self_promo",
+  "slop": true,
+  "quality_review": false,
+  "confidence": "medium",
+  "evidence": [
+   "우나어 - 여성 라이프 매거진 여성을 위한 커뮤니티 - 소란 소란",
+   "소란소란 - 여성을 위한 커뮤니티 여성들이 이야기하는 곳 soransoran.com",
+   "자주 묻는 질문 Q. 그레이 블렌딩을 하면 새치 염색을 완전히 끊을 수 있나요?"
+  ],
+  "notes": "여성 커뮤니티 '소란소란' 운영 측이 자사 사이트 배너·링크를 반복 삽입한 홍보용 블로그로 self_promo. 해외 브랜드 자료를 요약한 Q&A·체크리스트형 일반 설명이고 실제 시술 경험이 없어 slop."
+ },
+ {
+  "id": "7-11_maximumcrewbaby_224466248271",
+  "sponsored": true,
+  "sponsored_type": "disclosure",
+  "slop": false,
+  "quality_review": false,
+  "confidence": "high",
+  "evidence": [
+   "[본 콘텐츠는 메르셀 서포터즈로 발탁되어 직접 사용해 본 후 작성한 후기입니다.]",
+   "먼저 용기를 충분히 흔들어 준 다음 중앙 버튼을 눌러주면 1제와 2제가 동시에 나옵니다.",
+   "약 30분 정도 기다려 주었습니다."
+  ],
+  "notes": "서포터즈 발탁 명시로 disclosure. 본인 새치 전후·원터치 용기 사용 과정은 있으나 제품 성분·특징 카피와 추천 대상 템플릿 비중이 커 품질 후기로는 부족."
+ },
+ {
+  "id": "7-12_mmingcwon_224464229737",
+  "sponsored": true,
+  "sponsored_type": "banner",
+  "slop": false,
+  "quality_review": true,
+  "confidence": "low",
+  "evidence": [
+   "https://www.revu.net/campaign/img.php",
+   "염색약이 꽤 많이 묻었는데도 헹구고 나니 피부에 착색된 자국이 남지 않더라고요!",
+   "골고루 발라준 뒤 약 15분 정도 기다렸다가 깨끗하게 헹궈줬어요."
+  ],
+  "notes": "레뷰 캠페인 배너로 banner. 본인 셀프 염색 전후, 착색 여부·향·소요 시간 등 직접 사용 서술이 있어 slop은 아니나 단점 없는 칭찬 위주라 유용성은 경계."
+ }
+]
