@@ -164,9 +164,11 @@ const click = (w, el) => el.dispatchEvent(new w.Event('click', { bubbles: true, 
   click(w, $(w, '.ncs-pill-btn'));
   await wait(20);
   t('보기: 숨김 카드가 흐리게 드러남', !hidden(w, 'c1') && $(w, '#c1').classList.contains('ncs-revealed'));
-  t('보기: 사유 막대 표시', ($(w, '#c1 > .ncs-note-hidden .ncs-note-label') || {}).textContent === '숨긴 글' &&
-    /^협찬·체험단/.test(($(w, '#c1 > .ncs-note-hidden .ncs-note-msg') || {}).textContent || ''));
-  t('보기: 근거는 보조 문구 + 툴팁', !!$(w, '#c1 > .ncs-note-hidden .ncs-note-detail') && /원고료/.test($(w, '#c1 > .ncs-note-hidden').title));
+  // v1.1: 사유 막대의 표지는 분류 이름(분류 색·아이콘), 근거는 쉬운 말 한 줄 + '자세히'
+  t('보기: 사유 막대 표시(분류 표지)', ($(w, '#c1 > .ncs-note-hidden .ncs-note-label') || {}).textContent === '협찬·체험단' &&
+    $(w, '#c1 > .ncs-note-hidden').classList.contains('ncs-k-sponsored'));
+  t('보기: 쉬운 말 근거 한 줄', /원고료.*문구가 있어요/.test(($(w, '#c1 > .ncs-note-hidden .ncs-note-reason') || {}).textContent || ''));
+  t('보기: 판정 근거는 자세히 목록 + 툴팁', !!$(w, '#c1 > .ncs-note-hidden .ncs-why .ncs-note-detail') && /원고료/.test($(w, '#c1 > .ncs-note-hidden').title));
   t('보기: 드러난 카드엔 호버 칩 대신 막대 버튼', /괜찮은 글이에요/.test(($(w, '#c1 .ncs-note-btn') || {}).textContent || ''));
   click(w, $(w, '#c1 .ncs-note-btn')); // 괜찮은 글이에요
   await wait(40);
@@ -285,14 +287,17 @@ const click = (w, el) => el.dispatchEvent(new w.Event('click', { bubbles: true, 
   t('전송 실패 후 재시도로 판정', hidden(w11, 'c1') && hidden(w11, 'c2'));
   w11.__ncs.destroy();
 
-  // ===== 8-6 제휴 링크: 품질 모드는 정보 배지(경고 아님), '항상'이면 숨김, 끄면 그대로 =====
+  // ===== 8-6 제휴 링크(v11 규칙): 제휴 링크만으로는 숨기지 않는다 — AI·저품질 숨김 점수(보통 85) 이상일 때만 숨김.
+  //      그 아래는 '제휴 링크' 정보 배지(경고 아님). '항상'이면 모두 숨김, 끄면 그대로 =====
   const AFF = {
     'affok/223000000005': V({ title: '제휴 후기', sp: { sponsored: true, kind: 'affiliate', matches: ['제휴 링크'], negation: false }, sl: { score: 10, signals: [] } }),
-    'afflow/223000000006': V({ title: '제휴 저품질', sp: { sponsored: true, kind: 'affiliate', matches: ['제휴 링크'], negation: false }, sl: { score: 60, signals: [{ id: 'farm_volume', pts: 30 }] } }),
+    'affmid/223000000006': V({ title: '제휴 중간', sp: { sponsored: true, kind: 'affiliate', matches: ['제휴 링크'], negation: false }, sl: { score: 60, signals: [{ id: 'farm_volume', pts: 30 }] } }),
+    'afflow/223000000007': V({ title: '제휴 저품질', sp: { sponsored: true, kind: 'affiliate', matches: ['제휴 링크'], negation: false }, sl: { score: 90, signals: [{ id: 'ai_style', pts: 40 }, { id: 'farm_volume', pts: 30 }] } }),
   };
   const AFF_PAGE = `<!doctype html><html><body><ul>
     <li id="a1"><a href="https://blog.naver.com/affok/223000000005">제휴 후기 제목</a></li>
-    <li id="a2"><a href="https://blog.naver.com/afflow/223000000006">제휴 저품질 제목</a></li>
+    <li id="a2"><a href="https://blog.naver.com/affmid/223000000006">제휴 중간 제목</a></li>
+    <li id="a3"><a href="https://blog.naver.com/afflow/223000000007">제휴 저품질 제목</a></li>
   </ul></body></html>`;
   const b15 = { local: {}, sync: { filterSponsored: false, filterSlop: false } }; // 제휴 링크만 켠 상태
   const w15 = await pageWith(AFF_PAGE, b15, judgeFrom(AFF));
@@ -301,15 +306,17 @@ const click = (w, el) => el.dispatchEvent(new w.Event('click', { bubbles: true, 
   t("품질 모드: 괜찮은 제휴 글은 '제휴 링크' 정보 배지", !hidden(w15, 'a1') && !!aff && aff.classList.contains('ncs-k-affiliate') &&
     aff.querySelector('.ncs-note-label').textContent === '제휴 링크');
   t('제휴 배지는 경고 아이콘이 아닌 링크 아이콘·근거 툴팁', !!aff.querySelector('.ncs-ico svg') && /제휴 링크/.test(aff.title));
-  t('품질 모드: 저품질 제휴 글은 숨김', hidden(w15, 'a2'));
-  t('페이지 통계에 제휴 링크 집계', w15.__ncs.tabStats().affiliate === 1);
+  const mid = $(w15, '#a2 > .ncs-note-badge');
+  t("v11: 60점 제휴 글은 숨기지 않고 '제휴 링크' 배지", !hidden(w15, 'a2') && !!mid && mid.querySelector('.ncs-note-label').textContent === '제휴 링크');
+  t('v11: 숨김 점수(85) 이상 제휴 글만 숨김', hidden(w15, 'a3'));
+  t('페이지 통계에 제휴 링크 집계(숨김 1·배지 2)', w15.__ncs.tabStats().affiliate === 1 && w15.__ncs.tabStats().badged === 2);
   t('요약 툴팁에 제휴 링크', /제휴 링크 1/.test($(w15, '.ncs-pill').title));
   w15.chrome.storage.sync.set({ affiliateMode: 'hide' });
   await wait(40);
-  t("'항상 숨김'이면 괜찮은 제휴 글도 숨김", hidden(w15, 'a1') && w15.__ncs.tabStats().affiliate === 2);
+  t("'항상 숨김'이면 괜찮은 제휴 글도 숨김", hidden(w15, 'a1') && hidden(w15, 'a2') && w15.__ncs.tabStats().affiliate === 3);
   w15.chrome.storage.sync.set({ filterAffiliate: false });
   await wait(40);
-  t('제휴 링크 끄면 모두 그대로', !hidden(w15, 'a1') && !hidden(w15, 'a2') && !$(w15, '#a1 > .ncs-note'));
+  t('제휴 링크 끄면 모두 그대로', !hidden(w15, 'a1') && !hidden(w15, 'a2') && !hidden(w15, 'a3') && !$(w15, '#a1 > .ncs-note'));
   await wait(1600);
   t('누적 통계 전송에 affiliate 포함', b15.msgs.some((m) => m.type === 'NCS_STATS_DELTA' && m.delta.affiliate >= 1));
   w15.__ncs.destroy();

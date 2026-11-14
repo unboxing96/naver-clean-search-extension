@@ -165,6 +165,50 @@ function bumpGlobal(delta) {
   return statsChain;
 }
 
+/** 페이지에서 온 '숨김/배지/광고' 집계를 같은 글 하루 1회로 줄인다.
+ *  예전에는 같은 검색을 다시 하거나 다른 탭에서 같은 글을 만나면 매번 다시 셌다(누적 수치 부풀림).
+ *  keys가 없는 옛 메시지는 delta를 그대로 더한다. 본 글 표(ncs:statsSeen)는 날짜가 바뀌면 비운다. */
+const STATS_SEEN_KEY = 'ncs:statsSeen';
+const STATS_SEEN_MAX = 5000;
+const dayOf = (t) => {
+  const d = new Date(t);
+  return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+};
+function bumpFromPage(delta, keys) {
+  if (!keys || typeof keys !== 'object') return bumpGlobal(delta);
+  statsChain = statsChain.then(async () => {
+    const today = dayOf(Date.now());
+    const got = await storageGet([STATS_SEEN_KEY, 'ncs:stats']);
+    let seen = got[STATS_SEEN_KEY];
+    if (!seen || seen.day !== today || !seen.k) seen = { day: today, k: {} };
+    const cur = got['ncs:stats'] || {};
+    let changed = false;
+    for (const kind of Object.keys(delta)) {
+      const list = Array.isArray(keys[kind]) ? keys[kind] : null;
+      if (!list) {
+        cur[kind] = (cur[kind] || 0) + (delta[kind] || 0);
+        changed = true;
+        continue;
+      }
+      // 숨김 사유(협찬·AI·차단…)가 달라도 같은 글은 숨김 1회 — 페이지 쪽 규칙과 같다
+      const group = kind === 'badged' || kind === 'ads' ? kind : 'hidden';
+      for (const key of list) {
+        const sk = group + ':' + String(key).slice(0, 120);
+        if (seen.k[sk]) continue;
+        seen.k[sk] = 1;
+        cur[kind] = (cur[kind] || 0) + 1;
+        changed = true;
+      }
+    }
+    const ks = Object.keys(seen.k);
+    if (ks.length > STATS_SEEN_MAX) for (const k of ks.slice(0, ks.length - STATS_SEEN_MAX)) delete seen.k[k];
+    const put = { [STATS_SEEN_KEY]: seen };
+    if (changed) put['ncs:stats'] = cur;
+    await storageSet(put);
+  });
+  return statsChain;
+}
+
 /* ------------------------------------------------------------ fetch */
 /** 테스트에서 ncs_test_hosts로 엔드포인트를 로컬 픽스처 서버로 바꿀 수 있다.
  *  압축 해제 설치(개발·테스트)에서만 적용 — 스토어 설치본은 항상 네이버 주소만 쓴다. */
@@ -440,17 +484,30 @@ if (chrome.runtime.onStartup) {
   });
 }
 
-function setToolbarBadge(tabId, enabled, s) {
+/** 툴바 배지 — 검색 화면 요약·팝업과 같은 숫자 규칙.
+ *  배지 숫자 = 이 탭에서 숨긴 블로그 글 수 N(협찬 + 제휴 + AI·저품질 + 내가 숨김; 광고·차단 블로그는 빼고),
+ *  마우스를 올리면 '글 N건 숨김 · 광고 M곳'. 광고만 숨긴 페이지는 회색 '0'. */
+const postsOf = (s) => (s.sponsored || 0) + (s.affiliate || 0) + (s.slop || 0) + (s.mine || 0);
+function summaryTextOf(s) {
+  const posts = postsOf(s);
+  const ads = s.ads || 0;
+  if (posts && ads) return `글 ${posts}건 숨김 · 광고 ${ads}곳`;
+  if (posts) return `글 ${posts}건 숨김`;
+  if (ads) return `광고 ${ads}곳 숨김`;
+  return '숨긴 글 없음';
+}
+function setToolbarBadge(tabId, enabled, s, consent) {
   if (tabId == null || !chrome.action) return;
-  if (enabled === false) {
+  if (enabled === false || consent === false) {
     chrome.action.setBadgeText({ tabId, text: '' });
+    if (chrome.action.setTitle) chrome.action.setTitle({ tabId, title: '클린 검색' });
     return;
   }
-  const filtered =
-    (s.ads || 0) + (s.sponsored || 0) + (s.affiliate || 0) + (s.slop || 0) + (s.mine || 0) + (s.blocked || 0);
-  chrome.action.setBadgeText({ tabId, text: filtered ? String(filtered) : '0' });
-  chrome.action.setBadgeBackgroundColor({ tabId, color: filtered > 0 ? '#2f6b4f' : '#9aa4af' });
+  const posts = postsOf(s);
+  chrome.action.setBadgeText({ tabId, text: String(posts) });
+  chrome.action.setBadgeBackgroundColor({ tabId, color: posts > 0 ? '#2f6b4f' : '#9aa4af' });
   if (chrome.action.setBadgeTextColor) chrome.action.setBadgeTextColor({ tabId, color: '#ffffff' });
+  if (chrome.action.setTitle) chrome.action.setTitle({ tabId, title: '클린 검색 — ' + summaryTextOf(s) });
 }
 
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
@@ -483,7 +540,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     const d = {};
     for (const k of ['ads', 'sponsored', 'affiliate', 'slop', 'badged', 'mine', 'blocked'])
       if (msg.delta && msg.delta[k] > 0) d[k] = msg.delta[k];
-    if (Object.keys(d).length) bumpGlobal(d);
+    if (Object.keys(d).length) bumpFromPage(d, msg.keys);
     sendResponse({ ok: true });
     return;
   }
@@ -501,7 +558,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
 
   if (msg.type === 'NCS_TAB_STATS') {
     // 툴바 아이콘 배지에 이 탭에서 숨긴 건수를 표시("동작 중" 신호)
-    setToolbarBadge(sender && sender.tab && sender.tab.id, msg.enabled, msg.stats || {});
+    setToolbarBadge(sender && sender.tab && sender.tab.id, msg.enabled, msg.stats || {}, msg.consent);
     sendResponse({ ok: true });
     return;
   }

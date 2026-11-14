@@ -3,6 +3,7 @@
  *
  * 사용: node tools/build.js            → dist/store/(압축 해제 상태) + dist/clean-search-<버전>.zip
  *       node tools/build.js --draft    → 문의 이메일 없이 시험 빌드(제출용 아님)
+ *       node tools/build.js --out <폴더> → dist/ 대신 그 폴더에 store/ + zip (검증용)
  *
  * 하는 일
  *  - 실행에 필요한 파일만 복사(test/·tools/·docs/·store/·.git 제외)
@@ -17,7 +18,8 @@ const path = require('path');
 const { execFileSync } = require('child_process');
 
 const ROOT = path.join(__dirname, '..');
-const DIST = path.join(ROOT, 'dist');
+const outIdx = process.argv.indexOf('--out');
+const DIST = outIdx !== -1 && process.argv[outIdx + 1] ? path.resolve(process.argv[outIdx + 1]) : path.join(ROOT, 'dist');
 const OUT = path.join(DIST, 'store');
 const draft = process.argv.includes('--draft');
 
@@ -35,6 +37,8 @@ const FILES = [
   'src/config.js',
   'src/content.css',
   'src/content.js',
+  'src/early.js',
+  'src/ui-tokens.css',
   'src/offscreen.html',
   'src/offscreen.js',
   'src/parse.js',
@@ -147,7 +151,7 @@ try {
   process.exit(1);
 }
 const kb = (fs.statSync(zipPath).size / 1024).toFixed(0);
-console.log(`완료: dist/${zipName} (${kb}KB, 파일 ${FILES.length}개)`);
+console.log(`완료: ${path.relative(ROOT, zipPath) || zipPath} (${kb}KB, 파일 ${FILES.length}개)`);
 console.log(`  이름: ${manifest.name}`);
 console.log(`  버전: ${manifest.version} · 권한: ${manifest.permissions.join(', ')}`);
 console.log(`  호스트: ${(manifest.host_permissions || []).join(', ')}`);

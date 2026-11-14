@@ -1,0 +1,76 @@
+/* 네이버 클린 검색 — 공용 디자인 토큰 (popup.html · options.html 이 불러오고, content.css 가 분류 색을 그대로 따른다)
+ *
+ * 규칙
+ *  - 분류마다 색 1개 + 아이콘 1개 + 짧은 이름 1개. 모든 화면에서 같게 쓴다.
+ *      광고      speaker  초록 회색   --ncs-cat-ad-*
+ *      협찬      gift     주황        --ncs-cat-sp-*
+ *      제휴      link     파랑 회색   --ncs-cat-af-*
+ *      AI·저품질 warning  보라        --ncs-cat-ai-*
+ *    -fg 는 글자·아이콘, -bg 는 칩·타일 바탕. 색만으로 뜻을 전하지 않는다(아이콘·이름을 항상 함께).
+ *  - 브랜드 초록(--ncs-accent)은 우리 컨트롤(스위치·주 버튼·선택 상태)에만 쓴다.
+ *    글자로 쓸 땐 --ncs-accent-text (밝은 바탕 4.5:1 이상).
+ *  - 글자색은 모두 WCAG AA(4.5:1) 이상. 측정값(라이트 / 다크):
+ *      ink on surface 15.8 / 14.0      sub on surface 5.85 / 7.35     sub on soft 5.41 / 6.52
+ *      accent-text on surface 6.00 / 7.55   accent-text on accent-soft 5.29 / 6.50
+ *      on-accent on accent 4.63 / 8.55
+ *      광고 fg/bg 6.41 / 8.49   협찬 5.97 / 7.78   제휴 6.72 / 7.71   AI·저품질 5.68 / 7.81
+ *      분류 fg on surface: 7.43 / 6.66 / 7.86 / 6.42 (라이트)
+ *    컨트롤 경계(3:1): control-off on surface 3.65 / 3.52, on soft 3.38 / 3.12
+ *  - 라이트/다크는 시스템 설정(prefers-color-scheme)을 따른다.
+ */
+:root {
+  --ncs-font: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", sans-serif;
+  --ncs-radius-sm: 6px;
+  --ncs-radius: 8px;
+
+  --ncs-surface: #ffffff;     /* 카드·팝업 바탕 */
+  --ncs-page: #f5f6f7;        /* 설정 페이지 바탕 */
+  --ncs-soft: #f5f6f7;        /* 옅은 칸(세그먼트·목록 배경) */
+  --ncs-line: #e4e7ea;        /* 구분선(장식) */
+  --ncs-ink: #1f2328;         /* 본문 */
+  --ncs-sub: #5c6670;         /* 보조 글자 */
+  --ncs-control-off: #7d8791; /* 꺼진 스위치 트랙·입력칸 테두리(3:1) */
+  --ncs-knob: #ffffff;
+
+  --ncs-accent: #00873c;      /* 우리 컨트롤 채움 */
+  --ncs-accent-hover: #007333;
+  --ncs-accent-text: #007333; /* 초록 글자 */
+  --ncs-accent-soft: #e6f4ec;
+  --ncs-on-accent: #ffffff;
+  --ncs-danger: #b3261e;
+  --ncs-focus: #00873c;
+  --ncs-shadow: 0 1px 2px rgba(16, 24, 32, .05), 0 1px 6px rgba(16, 24, 32, .04);
+
+  --ncs-cat-ad-fg: #3d5c4a;  --ncs-cat-ad-bg: #e9f0ec;   /* 네이버 광고 — 초록 회색 */
+  --ncs-cat-sp-fg: #94461c;  --ncs-cat-sp-bg: #fdf0e8;   /* 협찬·체험단 — 주황 */
+  --ncs-cat-af-fg: #3e5468;  --ncs-cat-af-bg: #e8eef4;   /* 제휴 링크 — 파랑 회색 */
+  --ncs-cat-ai-fg: #6b46c1;  --ncs-cat-ai-bg: #f3effd;   /* AI·저품질 — 보라 */
+  --ncs-cat-me-fg: #5c6670;  --ncs-cat-me-bg: #eef0f2;   /* 직접 숨김·차단(분류 아님, 중립) */
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ncs-surface: #1b1e22;
+    --ncs-page: #141619;
+    --ncs-soft: #24282d;
+    --ncs-line: #33383e;
+    --ncs-ink: #e8ebee;
+    --ncs-sub: #a4adb6;
+    --ncs-control-off: #6b747d;
+    --ncs-knob: #ffffff;
+
+    --ncs-accent: #4cc38a;
+    --ncs-accent-hover: #6fd3a2;
+    --ncs-accent-text: #4cc38a;
+    --ncs-accent-soft: #1a2e23;
+    --ncs-on-accent: #08130d;
+    --ncs-danger: #ef9a9a;
+    --ncs-focus: #4cc38a;
+    --ncs-shadow: none;
+
+    --ncs-cat-ad-fg: #a3cfb5;  --ncs-cat-ad-bg: #1f2b25;
+    --ncs-cat-sp-fg: #f2b48c;  --ncs-cat-sp-bg: #3a281e;
+    --ncs-cat-af-fg: #b4c6d8;  --ncs-cat-af-bg: #243039;
+    --ncs-cat-ai-fg: #c4b2f5;  --ncs-cat-ai-bg: #2a2340;
+    --ncs-cat-me-fg: #a4adb6;  --ncs-cat-me-bg: #2c3137;
+  }
+}

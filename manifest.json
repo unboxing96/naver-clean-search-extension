@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "클린 검색 - 네이버 블로그 광고·협찬·저품질 글 필터",
   "short_name": "클린 검색",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "네이버 검색 결과에서 광고, 협찬·체험단 글, AI로 찍어낸 저품질 블로그 글을 자동으로 숨깁니다. 판정은 모두 내 브라우저 안에서만 이뤄집니다.",
   "minimum_chrome_version": "116",
   "permissions": ["storage", "offscreen", "activeTab", "nativeMessaging"],
@@ -15,6 +15,11 @@
     "service_worker": "src/bg.js"
   },
   "content_scripts": [
+    {
+      "matches": ["https://search.naver.com/*", "https://m.search.naver.com/*"],
+      "js": ["src/early.js"],
+      "run_at": "document_start"
+    },
     {
       "matches": ["https://search.naver.com/*", "https://m.search.naver.com/*"],
       "js": ["src/config.js", "src/parse.js", "src/scoring.js", "src/content.js"],

@@ -41,7 +41,7 @@ const t = (name, cond) => {
   const hideBtn = chips.querySelector('.ncs-fb-hide');
   hideBtn.dispatchEvent(new w.Event('click', { bubbles: true, cancelable: true }));
   await new Promise((r) => setTimeout(r, 20));
-  t('숨기기 클릭 시 선택 상태(.ncs-on, aria-pressed)', hideBtn.classList.contains('ncs-on') && hideBtn.getAttribute('aria-pressed') === 'true');
+  t('숨기기 클릭 시 선택 상태(.ncs-on, aria-checked — 메뉴 항목)', hideBtn.classList.contains('ncs-on') && hideBtn.getAttribute('aria-checked') === 'true');
 
   // 다른 라벨로 변경
   const goodBtn = chips.querySelector('.ncs-fb-good');

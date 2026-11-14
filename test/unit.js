@@ -447,8 +447,42 @@ console.log('# v9 — 협찬 종류(제공 vs 제휴)·제품 동작');
     const d = NCS.decide(aff, { score: 20 }, th);
     assert(d.state === 'badged' && d.kind === 'affiliate', JSON.stringify(d));
   });
-  t('제휴 + 배지 점수 이상 → 숨김', () => {
-    assert(NCS.decide(aff, { score: 45 }, th).state === 'hidden');
+  t('v10: 제휴 + 배지 점수(45)만으로는 숨기지 않음 — 접기 점수 이상일 때만 숨김', () => {
+    assert(NCS.decide(aff, { score: 45 }, th).state === 'badged');
+    assert(NCS.decide(aff, { score: 69 }, th).state === 'badged');
+    assert(NCS.decide(aff, { score: 70 }, th).state === 'hidden');
+  });
+  t('v10: 기본 필터 강도 보통 = 85/45, 이전 기본(70/45) 저장값도 보통으로 이전', () => {
+    const D = NCS.DEFAULT_SETTINGS;
+    assert(NCS.thresholds(D).level === 'normal' && NCS.thresholds(D).collapse === 85);
+    const old = NCS.thresholds({ ...D, filterLevel: '', slopCollapseThreshold: 70, slopBadgeThreshold: 45 });
+    assert(old.level === 'normal' && old.collapse === 85, JSON.stringify(old));
+    const cust = NCS.thresholds({ ...D, filterLevel: '', slopCollapseThreshold: 65, slopBadgeThreshold: 40 });
+    assert(cust.level === 'custom' && cust.collapse === 65);
+    assert(NCS.thresholds({ ...D, filterLevel: 'strict' }).collapse === 70);
+  });
+  t('v10: 부정 "(협찬 아님)" → 약한 문구·제휴 승격 모두 취소', () => {
+    const r = NCS.detectSponsored({ text: '남편 동료분께 물려받음 (협찬 아님) ' + FILLER + ' 이 포스팅은 쇼핑커넥트 활동으로 수수료를 받습니다.' });
+    assert(r.sponsored && r.kind === 'affiliate', JSON.stringify(r));
+    assert(!NCS.detectSponsored({ text: '(협찬 아님) ' + FILLER }).sponsored);
+  });
+  t('근접 음성: 부정 없는 "협찬" 고지는 그대로', () => {
+    assert(NCS.detectSponsored({ text: '업체 협찬으로 작성 ' + FILLER }).sponsored);
+  });
+  t('v10: 협찬을 해 주는 쪽·문의 받는 문구("협찬해드리는", "협찬 문의 환영")는 고지 아님', () => {
+    assert(!NCS.detectSponsored({ text: FILLER + ' 다양한 여행 컨텐츠를 협찬해드리는 TD투어도 운영중입니다.' }).sponsored);
+    assert(!NCS.detectSponsored({ text: FILLER + ' 협찬 문의는 메일로 주세요.' }).sponsored);
+  });
+  t('근접 음성: 글 끝 "협찬받은 제품입니다"는 고지', () => {
+    assert(NCS.detectSponsored({ text: FILLER + ' 본 글은 협찬받은 제품입니다.' }).sponsored);
+  });
+  t('v10: 슬로건 자기소개는 인사말 뒤에서만, 평서문 "…만드는 디테일입니다"는 아님', () => {
+    assert(NCS.detectSponsored({ text: FILLER + ' 안녕하세요, 똑똑한 일상을 만드는 헤이홈입니다. ' + FILLER }).sponsored);
+    assert(!NCS.detectSponsored({ text: FILLER + ' 이런 게 실제로 옷을 자주 입게 만드는 디테일입니다. ' + FILLER }).sponsored);
+  });
+  t("v10: '상담받아 보세요'는 '저희' 화자일 때만", () => {
+    assert(NCS.detectSponsored({ text: FILLER + ' 저희 한의원에서 상담받아 보세요. ' + FILLER }).sponsored);
+    assert(!NCS.detectSponsored({ text: FILLER + ' 접종 전에는 꼭 병원에서 상담받아 보세요! ' + FILLER }).sponsored);
   });
   t("제휴 + affiliateMode 'hide' → 항상 숨김", () => {
     assert(NCS.decide(aff, { score: 0 }, { ...th, affiliateMode: 'hide' }).state === 'hidden');
@@ -467,6 +501,235 @@ console.log('# v9 — 협찬 종류(제공 vs 제휴)·제품 동작');
   t('목록형 제목 신호', () => {
     const r = NCS.scoreSlop({ text: FILLER, title: '2026 무선이어폰 BEST 4 추천' });
     assert(r.signals.some((s) => s.id === 'listicle_title'), JSON.stringify(r.signals));
+  });
+}
+
+console.log('\n# v10 협찬 근거 버그 수정·사전 확장 (양성 + 근접 음성)');
+{
+  const sp = (text, extra) => NCS.detectSponsored({ text: FILLER + text + FILLER, ...(extra || {}) });
+  const sp1 = (text, extra) => NCS.detectSponsored({ text, ...(extra || {}) });
+  const goo = ['https://maps.app.goo.gl/a', 'https://maps.app.goo.gl/b', 'https://maps.app.goo.gl/c'];
+  t('버그: 구글 지도 링크 3회 + 유도문 → 외부 판매 링크로 보지 않음', () => {
+    const r = sp(' 예약하러 가기 👇 ', { linkHrefs: goo });
+    assert(!r.sponsored, JSON.stringify(r.matches));
+  });
+  t('근접 음성: 같은 조건의 업체 자사몰 3회는 여전히 판매 링크', () => {
+    const r = sp(' 예약하러 가기 👇 ', { linkHrefs: ['https://shop.example.co.kr/a', 'https://shop.example.co.kr/b', 'https://shop.example.co.kr/c'] });
+    assert(r.sponsored && r.kind === 'affiliate', JSON.stringify(r));
+  });
+  t('구글 호스트 제외는 www.google.com·drive.google.com도', () => {
+    assert(NCS.COMMON_LINK_HOSTS_RE.test('www.google.com') && NCS.COMMON_LINK_HOSTS_RE.test('drive.google.com') && NCS.COMMON_LINK_HOSTS_RE.test('maps.app.goo.gl'));
+    assert(!NCS.COMMON_LINK_HOSTS_RE.test('googleshop.example.com'));
+  });
+  const coupang = { linkHrefs: ['https://link.coupang.com/a/abc'] };
+  t('버그: 제휴 링크 + 공지 위치 "체험단" → provided', () => {
+    const r = sp1('오늘은 체험단으로 다녀온 곳입니다. ' + FILLER, coupang);
+    assert(r.sponsored && r.kind === 'provided', JSON.stringify(r));
+  });
+  t('근접 음성: 제휴 링크 + 공지 위치 "수수료를 제공받"만 → affiliate 유지', () => {
+    const r = sp1(FILLER + ' 이 포스팅은 쿠팡 파트너스 활동으로 일정액의 수수료를 제공받습니다.', coupang);
+    assert(r.sponsored && r.kind === 'affiliate', JSON.stringify(r));
+  });
+  t('근접 음성: 제휴 링크 + "체험단" + 내돈내산 → affiliate 유지', () => {
+    const r = sp1('내돈내산 후기, 체험단 아님. ' + FILLER, coupang);
+    assert(r.sponsored && r.kind === 'affiliate', JSON.stringify(r));
+  });
+  t('괄호 고지 [제품제공] → provided', () => {
+    const r = sp(' [제품제공] 매일 밤 호텔로 퇴근하는 방법 ');
+    assert(r.sponsored && r.kind === 'provided', JSON.stringify(r));
+  });
+  t('근접 음성: [제품 소개] 괄호', () => {
+    assert(!sp(' [제품 소개] 매일 밤 호텔로 퇴근하는 방법 ').sponsored);
+  });
+  t("'로부터 … 지원받' → provided", () => {
+    const r = sp(' 이 글은 이상한영어로부터 체험 수업을 지원받아 직접 경험한 내용을 솔직하게 적었습니다. ');
+    assert(r.sponsored && r.kind === 'provided', JSON.stringify(r));
+  });
+  t("근접 음성: '로부터 추천받아'·'로부터 지원금을 받아'", () => {
+    assert(!sp(' 친구로부터 추천받아 가 본 곳이에요. ').sponsored);
+    assert(!sp(' 국가로부터 지원금을 받아 이사했어요. ').sponsored);
+  });
+  t('매장 직원 화자 "직영점 점장 ○○입니다" → provided', () => {
+    const r = sp(' 안녕하세요 이웃님들! 코웨이 직영점 점장 바니아빠입니다. ');
+    assert(r.sponsored && r.kind === 'provided', JSON.stringify(r));
+  });
+  t('근접 음성: "점장님이 친절했어요"', () => {
+    assert(!sp(' 점장님이 친절했어요. ').sponsored);
+  });
+  t('"제가 근무하는 매장" → provided', () => {
+    assert(sp(' 오늘은 제가 근무하는 매장에 오신 손님 이야기예요. ').sponsored);
+  });
+  t('근접 음성: "제가 근무하는 회사 근처"', () => {
+    assert(!sp(' 제가 근무하는 회사 근처라 자주 가요. ').sponsored);
+  });
+  t('상담 창구 유도 "상담 문의: 02-…" / "문의하러 가기" → provided', () => {
+    assert(sp(' 상담 문의: 02-6014-8972 주소: 서울 ').sponsored);
+    assert(sp(' ▼▼▼ 카톡으로 문의하러 가기 ▼▼▼ ').sponsored);
+  });
+  t('근접 음성: 맛집 정보 "예약 문의: 02-…", "문의해 봤어요"', () => {
+    assert(!sp(' 예약 문의: 02-123-4567 영업시간 11시 ').sponsored);
+    assert(!sp(' 전화로 문의해 봤어요. ').sponsored);
+  });
+  t('체험단 배너 이미지: 포포몬·모두의블로그 → provided', () => {
+    assert(sp('', { imgSrcs: ['https://popomon.com/bottomImgView/336694/193353'] }).kind === 'provided');
+    assert(sp('', { imgSrcs: ['https://www.modublog.co.kr/img/sponser_img.php?mb_mb=x&p_wr_wr=1'] }).kind === 'provided');
+  });
+  t('근접 음성: 포포몬 다른 이미지 경로', () => {
+    assert(!sp('', { imgSrcs: ['https://popomon.com/event/banner.png'] }).sponsored);
+  });
+  t('추적 파라미터: utm_medium=sponsored · utm_source=reviewnote · site_cd=숫자 → provided', () => {
+    for (const h of ['https://sleeper.co.kr/campaign/promotion.html?utm_source=naver&utm_medium=sponsored&utm_campaign=blog',
+      'https://tour.example.kr/p?utm_source=reviewnote&x=1', 'https://japan.onlytour.co.kr/B2B_web/index.asp?site_cd=1070'])
+      assert(sp('', { linkHrefs: [h] }).kind === 'provided', h);
+  });
+  t('근접 음성: utm_medium=social · utm_medium=sponsored_post가 아닌 값 · utm_source=naver · site_cd=main', () => {
+    for (const h of ['https://a.kr/?utm_medium=social', 'https://a.kr/?utm_medium=sponsorship', 'https://a.kr/?utm_source=naver', 'https://a.kr/?site_cd=main'])
+      assert(!sp('', { linkHrefs: [h] }).sponsored, h);
+  });
+  t('fresh8~11 편입분: 원장 자기소개·상담자 화자 → provided', () => {
+    assert(sp(' 안녕하세요, MY 방배센터 고원장입니다. ').kind === 'provided');
+    assert(sp(' 부산기초코딩학원에서 학부모 상담을 하다 보면 이야기가 모입니다. ').kind === 'provided');
+  });
+  t('근접 음성: "원장님이 친절", "상담을 받아 보니"', () => {
+    assert(!sp(' 원장님이 친절하게 설명해 주셨어요. ').sponsored);
+    assert(!sp(' 상담을 받아 보니 생각보다 저렴했어요. ').sponsored);
+  });
+  t('fresh8~11 편입분: 리뷰노트 새 이미지 호스트·스타일씨 푸터 배너·utm_medium=viral_monthly → provided', () => {
+    assert(sp('', { imgSrcs: ['https://image.reviewnote.kr/ft/Gqhou2cYQB.webp'] }).kind === 'provided');
+    assert(sp('', { imgSrcs: ['https://www.stylec.co.kr/blogFooter/159971/5910476?441'] }).kind === 'provided');
+    assert(sp('', { linkHrefs: ['http://a.co.kr/landing.asp?utm_source=naver&utm_medium=viral_monthly&x=1'] }).kind === 'provided');
+  });
+  t('hold1·2 공개 후: 맘엔토리 체험단 배너 → provided, 다른 경로는 아님', () => {
+    assert(sp('', { imgSrcs: ['https://review.mamentory.com/api/img?t=3625d6cbd59b'] }).kind === 'provided');
+    assert(!sp('', { imgSrcs: ['https://www.mamentory.com/shop/item.jpg'] }).sponsored);
+  });
+  t('근접 음성: 스타일씨 다른 경로·utm_medium=blog', () => {
+    assert(!sp('', { imgSrcs: ['https://www.stylec.co.kr/item/1.jpg'] }).sponsored);
+    assert(!sp('', { linkHrefs: ['https://nomad.kr/p?utm_source=naver&utm_medium=blog'] }).sponsored);
+  });
+  t('생성 프롬프트 잔재 [사진 N: …]·[주제 : …] → prompt_residue', () => {
+    for (const s of ['[사진 29, 30, 31: 밥과 장어를 섞어 한입]', '[주제 : 주택담보대출 금리 비교]'])
+      assert(NCS.scoreSlop({ text: FILLER + s }).signals.some((x) => x.id === 'prompt_residue'), s);
+  });
+  t('근접 음성: [사진 출처: 공식몰]·[주제별 정리]', () => {
+    for (const s of ['[사진 출처: 공식몰]', '[주제별 정리]'])
+      assert(!NCS.scoreSlop({ text: FILLER + s }).signals.some((x) => x.id === 'prompt_residue'), s);
+  });
+  t('⸻ + ** 동반 → gpt_separator +25', () => {
+    const a = NCS.scoreSlop({ text: FILLER + ' ⸻ **요약** ⸻ **정리** ' }).signals.find((x) => x.id === 'gpt_separator');
+    const b = NCS.scoreSlop({ text: FILLER + ' ⸻ 요약 ⸻ 정리 ' }).signals.find((x) => x.id === 'gpt_separator');
+    assert(a && a.pts === 43 && b && b.pts === 18, JSON.stringify([a, b]));
+  });
+}
+
+console.log('\n# v10 블로그 정체성');
+{
+  const page = (name, nick, intro) =>
+    `<html><head><meta property="og:title" content="제목"/><meta property="og:site_name" content="네이버 블로그 | ${name}"/>` +
+    `<meta property="naverblog:nickname" content="${nick}"/></head><body><script>var x = JSON.parse("{\\"introduction\\":\\"${intro}\\"}")</script>` +
+    `<div class="se-main-container"><p>${FILLER}</p></div></body></html>`;
+  t('extractPost가 블로그 이름·닉네임·소개글(유니코드 이스케이프 해제)을 뽑는다', () => {
+    const p = NCS.extractPost(page('노원 상계동 경희잘한다한의원', '경희잘한다한의원', '\\\\uD55C\\\\uC758\\\\uC6D0 02-123-4567'));
+    assert(p.blog.name === '노원 상계동 경희잘한다한의원' && p.blog.nick === '경희잘한다한의원', JSON.stringify(p.blog));
+    assert(p.blog.intro.includes('한의원') && p.blog.intro.includes('02-123-4567'), JSON.stringify(p.blog));
+  });
+  t('실제 코퍼스 HTML에서도 이름·닉네임 확보', () => {
+    const p = NCS.extractPost(corpusHtml('2-04_hongdahlia'));
+    assert(p.blog && (p.blog.name || p.blog.nick), JSON.stringify(p.blog));
+  });
+  const sp = (name, nick) => NCS.detectSponsored({ text: FILLER, blog: { name, nick, intro: '' } });
+  t('블로그 이름이 상호+업종(○○한의원·○○학원·○○렌탈·○○부동산) → provided', () => {
+    for (const [n, k] of [['노원 상계동 경희잘한다한의원', ''], ['브릭앤멘사영재학원', '고원장'], ['렌탈은 바니렌탈', ''], ['광교 해송부동산', ''], ['', '문현삼성공인중개사'], ['○○ 법률사무소', ''], ['', '광주 굿스마일치과']]) {
+      const r = sp(n, k);
+      assert(r.sponsored && r.kind === 'provided' && r.matches.some((m) => /업체 운영 블로그/.test(m)), n + k + JSON.stringify(r.matches));
+    }
+  });
+  t('근접 음성: 주제형 이름(띄어 쓴 업종 명사)·정보센터·업종이 단어 일부', () => {
+    for (const [n, k] of [['빌리지게이트의 부동산 및 주식 관련', '빌리지게이트'], ['AI 정보센터', ''], ['치과 치료 일기', '이빨요정'], ['학원 끝나고 먹는 간식', ''], ['병원놀이 하는 엄마', ''], ['렌탈하우스 리뷰', '']]) {
+      const r = sp(n, k);
+      assert(!r.sponsored, n + JSON.stringify(r.matches));
+    }
+  });
+  t('소개글 연락처는 판정·배지에 쓰지 않는다(V2 특징으로만)', () => {
+    const blog = { name: '낭만 있는 보험 갤러리', nick: '낭만저장소', intro: '보험설계사 010-1234-5678' };
+    assert(!NCS.detectSponsored({ text: FILLER, blog }).sponsored);
+    assert(NCS.blogIdentity(blog).phone === true && NCS.blogIdentity(blog).entity === null);
+    const j = NCS.judgePost({ text: FILLER, bodyText: FILLER, imageCount: 3, title: 't', imgSrcs: [], linkHrefs: [], blog }, null);
+    assert(NCS.decideVerdict(j, { collapse: 70, badge: 45 }).state === NCS.decide(j.sp, j.sl, { collapse: 70, badge: 45 }).state);
+    assert(NCS.v2Features({ text: FILLER, blog }, null, {}, { signals: [] }).blog_phone === 1);
+  });
+}
+
+console.log('\n# v10 페이지 단위 캠페인 신호');
+{
+  t('campaignTargets: 스마트스토어 main/스토어명 같은 상품 ID로 정규화, 지도·대형몰 제외, oy.run은 단축링크', () => {
+    const a = NCS.campaignTargets(['https://smartstore.naver.com/main/products/13742270386']);
+    const b = NCS.campaignTargets(['https://smartstore.naver.com/harubareun/products/13742270386?NaPm=x']);
+    assert(a.includes('nprod:13742270386') && b.includes('nprod:13742270386') && b.includes('nstore:smartstore.naver.com/harubareun'), JSON.stringify([a, b]));
+    assert(NCS.campaignTargets(['https://brandconnect.naver.com/affiliates/1?channelProductNo=5994612941']).includes('nprod:5994612941'));
+    assert(NCS.campaignTargets(['https://maps.app.goo.gl/x', 'https://www.agoda.com/h', 'https://blog.naver.com/a/1', 'https://cafe.naver.com/c/1']).length === 0);
+    assert(NCS.campaignTargets(['https://oy.run/abc']).includes('short:oy.run/abc'));
+    assert(NCS.campaignTargets(['https://www.bobtour.kr/shop_view?idx=79']).includes('host:bobtour.kr'));
+  });
+  const P = (key, blogId, ct) => ({ key, blogId, ct });
+  t('campaignMarks: 다른 블로거 2명이 같은 대상 → 둘 다 표시(others=1)', () => {
+    const m = NCS.campaignMarks([P('a', 'x', ['nprod:1']), P('b', 'y', ['nprod:1', 'host:z.kr']), P('c', 'z', ['host:q.kr'])]);
+    assert(m.a && m.b && !m.c && m.a.others === 1 && m.b.targets.join() === 'nprod:1', JSON.stringify(m));
+  });
+  t('근접 음성: 같은 블로거의 글 2개가 같은 대상 → 표시 안 함', () => {
+    const m = NCS.campaignMarks([P('a', 'x', ['nprod:1']), P('b', 'x', ['nprod:1'])]);
+    assert(!Object.keys(m).length, JSON.stringify(m));
+  });
+  const v = (sp, score) => ({ sp, sl: { score, signals: [] } });
+  const o = { collapse: 70, badge: 45 };
+  const mark = { targets: ['nprod:1'], others: 2 };
+  t('decideVerdict: 표시 글 + 캠페인 표시 → 배지(campaign), 숨김 글은 그대로 숨김', () => {
+    const a = NCS.decideVerdict(v({}, 10), o, mark);
+    assert(a.state === 'badged' && a.kind === 'campaign' && a.campaign === mark, JSON.stringify(a));
+    const b = NCS.decideVerdict(v({}, 90), o, mark);
+    assert(b.state === 'hidden' && b.kind === 'slop' && b.campaign === mark, JSON.stringify(b));
+    const c = NCS.decideVerdict(v({}, 50), o, mark);
+    assert(c.state === 'badged' && c.kind === 'slop', JSON.stringify(c));
+  });
+  t('decideVerdict: 캠페인 배지는 절대 숨기지 않음, campaignBadge:false면 무시', () => {
+    for (const s of [0, 30, 44]) assert(NCS.decideVerdict(v({}, s), o, mark).state !== 'hidden');
+    assert(NCS.decideVerdict(v({}, 10), { ...o, campaignBadge: false }, mark).state === 'shown');
+  });
+  t('decideVerdict: 표시 없음 → decide와 동일', () => {
+    for (const [sp, s] of [[{}, 10], [{}, 50], [{}, 80], [{ sponsored: true, kind: 'affiliate' }, 30], [{ sponsored: true, kind: 'provided' }, 0]])
+      assert(NCS.decideVerdict(v(sp, s), o).state === NCS.decide(sp, { score: s }, o).state);
+  });
+}
+
+console.log('\n# v10 학습형 점수기(V2, 도전자)');
+{
+  const M = NCS.V2_MODEL;
+  t('모델 블록 형식', () => {
+    assert(M && M.version && M.features.length === M.weights.length && M.mean.length === M.std.length && M.thresholds.hide > M.thresholds.badge - 1, 'model');
+    assert(!M.trainedOn.some((d) => require('./lib/corpora').SEALED.includes(d)), '봉인 홀드아웃으로 학습됨');
+  });
+  const post = NCS.extractPost(corpusHtml('2-04_hongdahlia'));
+  const j = NCS.judgePost(post, null);
+  t('judgePost가 v2 점수(0~100)·모델 버전·캠페인 대상을 담는다', () => {
+    assert(j.v2 && j.v2.score >= 0 && j.v2.score <= 100 && j.v2.mv === M.version, JSON.stringify(j.v2));
+    assert(Array.isArray(j.ct), 'ct');
+  });
+  t('기본 설정(judgeModel hand)에서는 v2 점수를 쓰지 않는다', () => {
+    assert(NCS.DEFAULT_SETTINGS.judgeModel === 'hand');
+    const d = NCS.decideVerdict(j, { collapse: 70, badge: 45 });
+    assert(d.scorer === 'hand' && d.score === j.sl.score, JSON.stringify(d));
+  });
+  t("judgeModel 'v2' → v2 점수·모델 임계값, 모델 버전이 다르면 손 점수로 폴백", () => {
+    const hi = { sp: {}, sl: { score: 0 }, v2: { score: M.thresholds.hide, mv: M.version } };
+    const d = NCS.decideVerdict(hi, { collapse: 70, badge: 45, judgeModel: 'v2' });
+    assert(d.scorer === 'v2' && d.state === 'hidden', JSON.stringify(d));
+    const old = { ...hi, v2: { score: 99, mv: 'v2-old' } };
+    assert(NCS.decideVerdict(old, { collapse: 70, badge: 45, judgeModel: 'v2' }).scorer === 'hand');
+  });
+  t('decide: affCut 지정 시 제휴 컷은 배지 임계값과 별개', () => {
+    const aff = { sponsored: true, kind: 'affiliate' };
+    assert(NCS.decide(aff, { score: 50 }, { collapse: 70, badge: 45, affCut: 60 }).state === 'badged');
+    assert(NCS.decide(aff, { score: 60 }, { collapse: 70, badge: 45, affCut: 60 }).state === 'hidden');
   });
 }
 

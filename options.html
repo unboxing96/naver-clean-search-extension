@@ -5,181 +5,176 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>클린 검색 — 설정</title>
+<link rel="stylesheet" href="src/ui-tokens.css">
 <style>
-  :root {
-    --ink: #1f2a37; --sub: #5f6b78; --faint: #8b95a1; --line: #e3e7ea; --bg: #f5f7f6; --card: #ffffff; --soft: #f3f5f6;
-    --accent: #2e6b4f; --accent-hover: #245740; --accent-soft: #e8f3ed; --danger: #b03a3a; --on-accent: #ffffff;
-    --k-ads: #2e6b4f; --k-ads-bg: #e8f3ed;
-    --k-spon: #a24f20; --k-spon-bg: #fdf0e8;
-    --k-aff: #45576b; --k-aff-bg: #eaeff4;
-    --k-slop: #8a5a00; --k-slop-bg: #fff2d6;
-    --knob-off: #c5cdd4;
-    --shadow: 0 1px 2px rgba(16, 24, 32, .04), 0 2px 8px rgba(16, 24, 32, .04);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --ink: #e8ecef; --sub: #a2acb7; --faint: #7f8a96; --line: #31373d; --bg: #14181b; --card: #1c2125; --soft: #23292e;
-      --accent: #5fb38a; --accent-hover: #74c39c; --accent-soft: #1d2e26; --danger: #ef9a9a; --on-accent: #0d1f17;
-      --k-ads: #7fcaa3; --k-ads-bg: #1d2e26;
-      --k-spon: #f2b48c; --k-spon-bg: #3a281e;
-      --k-aff: #b9c7d6; --k-aff-bg: #26303a;
-      --k-slop: #f2d18c; --k-slop-bg: #3a2f17;
-      --knob-off: #4a535c;
-      --shadow: none;
-    }
-  }
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
-  body { margin: 0; background: var(--bg); color: var(--ink);
-         font: 14px/1.6 Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-         letter-spacing: -0.01em; -webkit-font-smoothing: antialiased; word-break: keep-all; }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  html { background: var(--ncs-page); }
+  body { margin: 0; background: var(--ncs-page); color: var(--ncs-ink);
+         font: 13px/1.6 var(--ncs-font); letter-spacing: -0.01em; -webkit-font-smoothing: antialiased; word-break: keep-all; }
+  :focus-visible { outline: 2px solid var(--ncs-focus); outline-offset: 2px; border-radius: 4px; }
   button { font: inherit; color: inherit; cursor: pointer; }
+  a { color: var(--ncs-accent-text); }
   svg { display: block; }
-  .ico { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
-  main { max-width: 720px; margin: 0 auto; padding: 36px 20px 80px; }
+  .ico { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  main { max-width: 680px; margin: 0 auto; padding: 28px 16px 64px; }
 
   /* 머리 */
-  .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 6px; }
-  h1 { font-size: 22px; font-weight: 800; margin: 0; display: flex; align-items: center; gap: 10px; letter-spacing: -0.02em; }
-  h1 img { width: 32px; height: 32px; border-radius: 9px; }
-  p.lead { color: var(--sub); margin: 0 0 24px; font-size: 14px; }
-  .master { display: flex; align-items: center; gap: 10px; padding: 6px 8px 6px 14px; border-radius: 999px;
-            background: var(--card); border: 1px solid var(--line); cursor: pointer; font-weight: 700; font-size: 13px; }
-  .master .st { color: var(--accent); }
-  .master.is-off .st { color: var(--sub); }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 4px; }
+  h1 { font-size: 20px; font-weight: 800; margin: 0; display: flex; align-items: center; gap: 10px; letter-spacing: -0.02em; }
+  h1 img { width: 28px; height: 28px; border-radius: 7px; }
+  p.lead { color: var(--ncs-sub); margin: 0 0 20px; font-size: 13px; }
+  .master { display: flex; align-items: center; gap: 10px; padding: 5px 6px 5px 12px; border-radius: 999px;
+            background: var(--ncs-surface); border: 1px solid var(--ncs-line); cursor: pointer; font-weight: 700; font-size: 12.5px; }
+  .master .st { color: var(--ncs-accent-text); }
+  .master.is-off .st { color: var(--ncs-sub); }
 
-  /* 스위치 */
-  .switch { position: relative; width: 44px; height: 26px; flex: none; display: inline-block; }
+  /* 스위치 (input[type=checkbox][role=switch]) */
+  .switch { position: relative; width: 40px; height: 22px; flex: none; display: inline-block; }
   .switch input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; z-index: 1; }
-  .knob { position: absolute; inset: 0; background: var(--knob-off); border-radius: 26px; transition: background .15s; }
-  .knob::before { content: ""; position: absolute; width: 22px; height: 22px; left: 2px; top: 2px; background: #fff;
-                  border-radius: 50%; transition: transform .15s; box-shadow: 0 1px 3px rgba(0,0,0,.25); }
-  .switch input:checked + .knob { background: var(--accent); }
+  .knob { position: absolute; inset: 0; background: var(--ncs-control-off); border-radius: 22px; transition: background .15s; }
+  .knob::before { content: ""; position: absolute; width: 18px; height: 18px; left: 2px; top: 2px; background: var(--ncs-knob);
+                  border-radius: 50%; transition: transform .15s; box-shadow: 0 1px 2px rgba(0,0,0,.25); }
+  .switch input:checked + .knob { background: var(--ncs-accent); }
   .switch input:checked + .knob::before { transform: translateX(18px); }
-  .switch input:focus-visible + .knob { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .switch input:focus-visible + .knob { outline: 2px solid var(--ncs-focus); outline-offset: 2px; }
 
   /* 섹션·카드 */
-  .sec-title { font-size: 15px; font-weight: 800; margin: 32px 0 4px; }
-  .sec-lead { color: var(--sub); font-size: 13px; margin: 0 0 12px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; margin: 0 0 12px; box-shadow: var(--shadow); }
-  .card h2 { font-size: 15px; margin: 0 0 4px; font-weight: 800; }
-  .hint { color: var(--sub); font-size: 13px; margin: 4px 0 8px; }
+  .sec-title { font-size: 14px; font-weight: 800; margin: 28px 0 2px; }
+  .sec-lead { color: var(--ncs-sub); font-size: 12.5px; margin: 0 0 10px; }
+  .card { background: var(--ncs-surface); border: 1px solid var(--ncs-line); border-radius: var(--ncs-radius); padding: 16px 18px;
+          margin: 0 0 10px; box-shadow: var(--ncs-shadow); }
+  .card h2, .card h3 { font-size: 14px; margin: 0 0 2px; font-weight: 800; }
+  .hint { color: var(--ncs-sub); font-size: 12.5px; margin: 4px 0 8px; }
   .row { display: flex; align-items: center; gap: 12px; min-height: 44px; }
+  .row + .row { border-top: 1px solid var(--ncs-line); }
   .row .grow { flex: 1; min-width: 0; }
   .row .t { display: block; font-weight: 700; }
-  .row .d { display: block; color: var(--sub); font-size: 12.5px; line-height: 1.5; }
+  .row .d { display: block; color: var(--ncs-sub); font-size: 12px; line-height: 1.5; }
   label.row { cursor: pointer; }
 
   /* 버튼 */
-  .btn { display: inline-flex; align-items: center; gap: 6px; height: 36px; border: 1px solid var(--line); background: var(--card);
-         color: var(--ink); border-radius: 9px; padding: 0 14px; font-weight: 700; font-size: 13px; }
-  .btn:hover { border-color: var(--sub); }
-  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); height: 42px; padding: 0 20px; font-size: 14px; }
-  .btn.primary:hover { background: var(--accent-hover); }
-  .btn.danger { color: var(--danger); }
-  .btn.danger:hover { border-color: var(--danger); }
+  .btn { display: inline-flex; align-items: center; gap: 6px; height: 34px; border: 1px solid var(--ncs-control-off); background: var(--ncs-surface);
+         color: var(--ncs-ink); border-radius: var(--ncs-radius-sm); padding: 0 12px; font-weight: 700; font-size: 12.5px; }
+  .btn:hover { border-color: var(--ncs-ink); }
+  .btn.primary { background: var(--ncs-accent); border-color: var(--ncs-accent); color: var(--ncs-on-accent); height: 38px; padding: 0 18px; font-size: 13.5px; }
+  .btn.primary:hover { background: var(--ncs-accent-hover); border-color: var(--ncs-accent-hover); }
+  .btn.danger { color: var(--ncs-danger); }
+  .btn.danger:hover { border-color: var(--ncs-danger); }
   .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
 
-  /* 동의·환영 */
-  .consent { border: 2px solid var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); overflow-wrap: anywhere; }
-  .consent h2 { font-size: 17px; margin-bottom: 4px; }
-  .consent p { margin: 0; color: var(--sub); }
-  .consent ul { margin: 14px 0 4px; padding: 14px 16px 14px 34px; display: grid; gap: 8px; background: var(--soft); border-radius: 12px; font-size: 13.5px; }
-  .consent .actions { justify-content: space-between; margin-top: 16px; }
-  .consent .actions a { color: var(--sub); font-size: 13px; }
-  .welcome { border-color: var(--accent); background: linear-gradient(0deg, var(--card), var(--card)) padding-box; }
-  .welcome h2 { display: flex; align-items: center; gap: 8px; color: var(--accent); }
-  .steps { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; counter-reset: s; }
-  .steps li { display: grid; grid-template-columns: 24px 1fr; gap: 10px; align-items: start; font-size: 13.5px; }
-  .steps li::before { counter-increment: s; content: counter(s); width: 24px; height: 24px; border-radius: 50%; background: var(--accent-soft);
-                      color: var(--accent); font-weight: 800; font-size: 12px; display: grid; place-items: center; margin-top: 1px; }
-  .kbd { display: inline-block; padding: 0 6px; border-radius: 5px; border: 1px solid var(--line); background: var(--soft);
-         font-size: 12px; font-weight: 700; line-height: 20px; white-space: nowrap; }
+  /* 1. 동의·환영 */
+  .consent { border: 2px solid var(--ncs-accent); overflow-wrap: anywhere; }
+  .consent h2 { font-size: 16px; margin-bottom: 4px; }
+  .consent p { margin: 0; color: var(--ncs-sub); }
+  .consent ul { margin: 12px 0 4px; padding: 12px 14px 12px 30px; display: grid; gap: 8px; background: var(--ncs-soft);
+                border-radius: var(--ncs-radius); font-size: 13px; }
+  .consent .actions { justify-content: space-between; margin-top: 14px; }
+  .consent .actions a { color: var(--ncs-sub); font-size: 12.5px; }
+  .welcome { border-color: var(--ncs-accent); }
+  .welcome h2 { display: flex; align-items: center; gap: 8px; color: var(--ncs-accent-text); }
+  .steps { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; counter-reset: s; }
+  .steps li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; font-size: 13px; }
+  .steps li::before { counter-increment: s; content: counter(s); width: 22px; height: 22px; border-radius: 50%; background: var(--ncs-accent-soft);
+                      color: var(--ncs-accent-text); font-weight: 800; font-size: 11.5px; display: grid; place-items: center; margin-top: 1px; }
+  .kbd { display: inline-block; padding: 0 6px; border-radius: 5px; border: 1px solid var(--ncs-line); background: var(--ncs-soft);
+         font-size: 11.5px; font-weight: 700; line-height: 20px; white-space: nowrap; }
 
-  /* 통계 */
-  .stats-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-  .stats-head .big { font-size: 17px; font-weight: 700; }
-  .stats-head .big b { font-size: 24px; color: var(--accent); font-weight: 800; font-variant-numeric: tabular-nums; }
-  .kinds { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
-  .kind { background: var(--soft); border-radius: 12px; padding: 10px 12px; }
-  .kind b { display: block; font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; }
-  .kind span { font-size: 12px; color: var(--sub); }
-  .kind.ads b { color: var(--k-ads); } .kind.sponsored b { color: var(--k-spon); }
-  .kind.affiliate b { color: var(--k-aff); } .kind.slop b { color: var(--k-slop); }
-  .stats-foot { margin-top: 10px; color: var(--sub); font-size: 12.5px; }
-  @media (max-width: 560px) { .kinds { grid-template-columns: repeat(2, 1fr); } }
+  /* 분류 색(src/ui-tokens.css) */
+  .k-ad { --c-fg: var(--ncs-cat-ad-fg); --c-bg: var(--ncs-cat-ad-bg); }
+  .k-sp { --c-fg: var(--ncs-cat-sp-fg); --c-bg: var(--ncs-cat-sp-bg); }
+  .k-af { --c-fg: var(--ncs-cat-af-fg); --c-bg: var(--ncs-cat-af-bg); }
+  .k-ai { --c-fg: var(--ncs-cat-ai-fg); --c-bg: var(--ncs-cat-ai-bg); }
+  .k-me { --c-fg: var(--ncs-cat-me-fg); --c-bg: var(--ncs-cat-me-bg); }
 
-  /* 카테고리 카드 */
-  .cats { display: grid; gap: 12px; }
-  .cat { padding: 16px 18px; margin: 0; }
+  /* 2. 필터 — 분류 카드 */
+  .cats { display: grid; gap: 10px; }
+  .cat { padding: 14px 16px; margin: 0; }
   .cat-head { display: flex; align-items: center; gap: 12px; cursor: pointer; }
-  .cat-head .badge { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; flex: none; }
+  .cat-head .badge { width: 36px; height: 36px; border-radius: var(--ncs-radius); display: grid; place-items: center; flex: none;
+                     background: var(--c-bg); color: var(--c-fg); }
+  .cat-head .badge .ico { width: 18px; height: 18px; }
   .cat-head .grow { flex: 1; min-width: 0; }
-  .cat-head .t { display: block; font-size: 15.5px; font-weight: 800; }
-  .cat-head .d { display: block; color: var(--sub); font-size: 13px; line-height: 1.5; }
-  .b-ads { background: var(--k-ads-bg); color: var(--k-ads); }
-  .b-spon { background: var(--k-spon-bg); color: var(--k-spon); }
-  .b-aff { background: var(--k-aff-bg); color: var(--k-aff); }
-  .b-slop { background: var(--k-slop-bg); color: var(--k-slop); }
-  .ex { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0 52px; }
-  .ex span { font-size: 12px; color: var(--sub); background: var(--soft); border-radius: 6px; padding: 1px 8px; }
+  .cat-head .t { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 800; }
+  .cat-head .tag { font-size: 11px; font-weight: 700; padding: 0 6px; border-radius: 5px; line-height: 18px; background: var(--c-bg); color: var(--c-fg); }
+  .cat-head .d { display: block; color: var(--ncs-sub); font-size: 12.5px; line-height: 1.5; }
+  .ex { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0 48px; }
+  .ex span { font-size: 11.5px; color: var(--ncs-sub); background: var(--ncs-soft); border-radius: 5px; padding: 1px 8px; }
   .cat-opt { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap;
-             margin: 12px 0 0 52px; padding-top: 12px; border-top: 1px dashed var(--line); font-size: 13px; }
+             margin: 12px 0 0 48px; padding-top: 12px; border-top: 1px solid var(--ncs-line); font-size: 12.5px; }
   .cat-opt .lbl { font-weight: 700; }
-  .cat-opt .lbl small { display: block; font-weight: 400; color: var(--sub); font-size: 12px; }
-  .cat.off .ex, .cat.off .cat-opt, .cat.off .cat-head .grow, .cat.off .badge { opacity: .45; }
+  .cat-opt .lbl small { display: block; font-weight: 400; color: var(--ncs-sub); font-size: 12px; }
+  .cat.off .ex, .cat.off .cat-opt, .cat.off .cat-head .grow, .cat.off .badge { opacity: .5; }
   .cat.off .cat-opt { pointer-events: none; }
   @media (max-width: 560px) { .ex, .cat-opt { margin-left: 0; } }
 
   /* 세그먼트 */
-  .seg { display: inline-flex; padding: 3px; border-radius: 10px; background: var(--soft); gap: 2px; }
-  .seg button { border: 0; background: transparent; color: var(--sub); height: 32px; padding: 0 14px; border-radius: 8px;
-                font-size: 13px; font-weight: 600; white-space: nowrap; }
-  .seg button:hover { color: var(--ink); }
-  .seg button.on { background: var(--card); color: var(--ink); font-weight: 800; box-shadow: 0 1px 2px rgba(0,0,0,.12), 0 0 0 1px var(--line); }
+  .seg { display: inline-flex; padding: 2px; border-radius: var(--ncs-radius); background: var(--ncs-soft); gap: 2px; }
+  .seg button { border: 0; background: transparent; color: var(--ncs-sub); height: 30px; padding: 0 12px; border-radius: var(--ncs-radius-sm);
+                font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+  .seg button:hover { color: var(--ncs-ink); }
+  .seg button.on { background: var(--ncs-surface); color: var(--ncs-ink); font-weight: 800; box-shadow: 0 1px 2px rgba(0,0,0,.12), 0 0 0 1px var(--ncs-control-off); }
 
-  /* 필터 강도 */
-  .levels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+  /* 3. 강도 */
+  .levels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
   @media (max-width: 600px) { .levels { grid-template-columns: repeat(2, 1fr); } }
-  .lv { border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: transparent; text-align: left; position: relative; }
-  .lv:hover { border-color: var(--sub); }
-  .lv b { display: block; font-size: 14px; }
-  .lv span { display: block; color: var(--sub); font-size: 12px; line-height: 1.45; margin-top: 3px; }
-  .lv.on { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
-  .lv.on b { color: var(--accent); }
-  .custom { display: none; grid-template-columns: 1fr 96px; gap: 10px 12px; align-items: center; margin-top: 12px;
-            padding: 12px 14px; background: var(--soft); border-radius: 12px; font-size: 13px; }
+  .lv { border: 1px solid var(--ncs-line); border-radius: var(--ncs-radius); padding: 10px 12px; background: transparent; text-align: left; position: relative; }
+  .lv:hover { border-color: var(--ncs-control-off); }
+  .lv b { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+  .lv b::before { content: ""; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--ncs-control-off); flex: none; }
+  .lv span { display: block; color: var(--ncs-sub); font-size: 12px; line-height: 1.45; margin-top: 3px; }
+  .lv.on { border-color: var(--ncs-accent); background: var(--ncs-accent-soft); box-shadow: inset 0 0 0 1px var(--ncs-accent); }
+  .lv.on b { color: var(--ncs-accent-text); }
+  .lv.on b::before { border-color: var(--ncs-accent); background: radial-gradient(circle, var(--ncs-accent) 0 3px, transparent 3.5px); }
+  .lv.on span { color: var(--ncs-ink); }
+  .custom { display: none; grid-template-columns: 1fr 96px; gap: 10px 12px; align-items: center; margin-top: 10px;
+            padding: 12px 14px; background: var(--ncs-soft); border-radius: var(--ncs-radius); font-size: 12.5px; }
   .custom.show { display: grid; }
-  input[type="number"] { border: 1px solid var(--line); border-radius: 8px; height: 36px; padding: 0 10px; font: inherit; width: 100%;
-                         background: var(--card); color: var(--ink); }
-  textarea { width: 100%; min-height: 96px; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px;
-             font: 13px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; resize: vertical; background: var(--card); color: var(--ink); }
+  input[type="number"] { border: 1px solid var(--ncs-control-off); border-radius: var(--ncs-radius-sm); height: 34px; padding: 0 10px; font: inherit; width: 100%;
+                         background: var(--ncs-surface); color: var(--ncs-ink); }
+  textarea { width: 100%; min-height: 96px; border: 1px solid var(--ncs-control-off); border-radius: var(--ncs-radius); padding: 10px 12px;
+             font: 12.5px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; resize: vertical; background: var(--ncs-surface); color: var(--ncs-ink); }
   .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 10px; }
-  .grid2 .lbl { display: flex; justify-content: space-between; font-weight: 700; font-size: 13px; margin-bottom: 6px; }
-  .grid2 .lbl small { color: var(--sub); font-weight: 500; }
+  .grid2 .lbl { display: flex; justify-content: space-between; font-weight: 700; font-size: 12.5px; margin-bottom: 6px; }
+  .grid2 .lbl small { color: var(--ncs-sub); font-weight: 500; }
   @media (max-width: 560px) { .grid2 { grid-template-columns: 1fr; } }
 
   /* 접는 카드 */
   details.card { padding: 0; }
   details.card > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px;
-                           padding: 16px 20px; cursor: pointer; border-radius: 16px; }
+                           padding: 14px 18px; cursor: pointer; border-radius: var(--ncs-radius); }
   details.card > summary::-webkit-details-marker { display: none; }
-  details.card > summary .t { font-weight: 800; font-size: 15px; display: block; }
-  details.card > summary .d { color: var(--sub); font-size: 13px; display: block; }
-  details.card > summary .chev { color: var(--sub); transition: transform .15s; }
+  details.card > summary:hover { background: var(--ncs-soft); }
+  details.card > summary .t { font-weight: 800; font-size: 14px; display: block; }
+  details.card > summary .d { color: var(--ncs-sub); font-size: 12.5px; display: block; }
+  details.card > summary .chev { color: var(--ncs-sub); transition: transform .15s; }
   details.card[open] > summary .chev { transform: rotate(180deg); }
-  details.card > .body { padding: 0 20px 18px; }
+  details.card > .body { padding: 0 18px 16px; }
 
   .off-all .sec-body { opacity: .5; pointer-events: none; }
-  .dim .levels, .dim .custom { opacity: .45; pointer-events: none; }
+  .dim .levels, .dim .custom { opacity: .5; pointer-events: none; }
+  .dim-note { display: none; color: var(--ncs-sub); font-size: 12px; margin: 8px 0 0; }
+  .dim .dim-note { display: block; }
+
+  /* 8. 누적 통계 */
+  .stats-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .stats-head .big { font-size: 14px; font-weight: 700; }
+  .stats-head .big b { font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .kinds { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+  .kind { background: var(--c-bg); color: var(--c-fg); border-radius: var(--ncs-radius); padding: 8px 10px; display: flex; flex-direction: column; gap: 1px; }
+  .kind .row1 { display: flex; align-items: center; gap: 6px; }
+  .kind b { font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .kind span { font-size: 12px; font-weight: 700; }
+  .stats-foot { margin-top: 10px; color: var(--ncs-sub); font-size: 12px; }
+  @media (max-width: 560px) { .kinds { grid-template-columns: repeat(2, 1fr); } }
 
   #toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(16px); opacity: 0;
-           background: var(--ink); color: var(--bg); padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 600;
-           transition: opacity .2s, transform .2s; pointer-events: none; box-shadow: 0 6px 20px rgba(0,0,0,.2); }
+           background: var(--ncs-ink); color: var(--ncs-surface); padding: 9px 16px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+           transition: opacity .2s, transform .2s; pointer-events: none; box-shadow: 0 6px 20px rgba(0,0,0,.2); max-width: calc(100vw - 32px); }
   #toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
-  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; color: var(--sub); font-size: 12px; padding: 20px 4px 0; }
-  .foot a { color: var(--accent); text-decoration: none; font-weight: 700; }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; color: var(--ncs-sub); font-size: 12px; padding: 20px 2px 0; }
+  .foot a { color: var(--ncs-accent-text); text-decoration: none; font-weight: 700; }
+  .foot a:hover { text-decoration: underline; }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
@@ -188,67 +183,66 @@
   <symbol id="i-ad" viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
   <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></symbol>
   <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1 1"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1-1"/></symbol>
-  <symbol id="i-slop" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
   <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
 </svg>
 <main id="main">
   <div class="top">
-    <h1><img src="icons/icon128.png" alt="">클린 검색</h1>
+    <h1><img src="icons/icon128.png" alt="">클린 검색 설정</h1>
     <label class="master" id="masterWrap" for="enabled">
       <span class="st" id="masterState">사용 중</span>
-      <span class="switch"><input type="checkbox" id="enabled" aria-label="클린 검색 사용"><span class="knob"></span></span>
+      <span class="switch"><input type="checkbox" role="switch" id="enabled" aria-label="클린 검색 사용"><span class="knob"></span></span>
     </label>
   </div>
-  <p class="lead">네이버 검색 결과에서 광고·협찬·제휴 링크·AI·저품질 블로그 글을 걸러 줘요. 판정은 모두 이 브라우저 안에서 이뤄지고, 검색어나 기록을 외부로 보내지 않아요.</p>
+  <p class="lead">네이버 검색 결과에서 광고·협찬·제휴·AI·저품질 블로그 글을 숨겨요. 판정은 모두 이 브라우저 안에서 하고, 검색어나 기록을 외부로 보내지 않아요. 바꾼 설정은 바로 저장되고 열린 검색 화면에도 바로 반영돼요.</p>
 
-  <div class="card consent" id="consent" hidden>
-    <h2>시작하기 전에 확인해 주세요</h2>
+  <!-- 1. 동의 -->
+  <section class="card consent" id="consent" hidden aria-labelledby="consentTitle">
+    <h2 id="consentTitle">시작하기 전에 확인해 주세요</h2>
     <p>클린 검색은 검색 결과를 걸러내기 위해 아래 정보를 다뤄요. 동의하기 전에는 검색 화면을 읽거나 글을 받아 오지 않아요.</p>
     <ul id="consentItems"></ul>
     <div class="actions">
       <a href="privacy.html" target="_blank" rel="noopener">개인정보 처리방침 전문</a>
       <button class="btn primary" id="consentAgree" type="button">동의하고 시작</button>
     </div>
-  </div>
+  </section>
 
-  <div class="card welcome" id="welcome" hidden>
-    <h2><svg class="ico"><use href="#i-check"/></svg>준비됐어요! 이렇게 동작해요</h2>
+  <section class="card welcome" id="welcome" hidden aria-labelledby="welcomeTitle">
+    <h2 id="welcomeTitle"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>준비됐어요! 이렇게 동작해요</h2>
     <ol class="steps">
-      <li><span>네이버에서 평소처럼 검색하면 걸러낼 글을 <b>자동으로 숨겨요</b>. 숨길 정도는 아닌 글엔 <span class="kbd">AI·저품질 의심</span> <span class="kbd">제휴 링크</span> 같은 표시만 달아요.</span></li>
-      <li><span>검색 화면 <b>왼쪽 아래 ‘글 N건 숨김 · 보기’</b>를 누르면 숨긴 글이 이유와 함께 흐리게 다시 보여요.</span></li>
-      <li><span>결과 카드에 마우스를 올리면 <span class="kbd">숨기기</span> <span class="kbd">괜찮은 글</span> <span class="kbd">블로그 차단</span> 버튼이 나와요. 누르면 바로 반영돼요.</span></li>
-      <li><span>주소창 옆 퍼즐 아이콘에서 클린 검색을 <b>고정</b>하면 걸러낸 건수가 아이콘에 보여요.</span></li>
+      <li><span>네이버에서 평소처럼 검색하면 걸러낼 글을 <b>자동으로 숨겨요</b>. 숨길 정도는 아닌 글엔 <span class="kbd">AI·저품질 의심</span> <span class="kbd">제휴 링크</span> <span class="kbd">캠페인 의심</span> 같은 표시만 달아요.</span></li>
+      <li><span>읽고 있던 화면에서 숨긴 글은 한 줄로 접혀요. <span class="kbd">이유</span>로 왜 숨겼는지, <span class="kbd">펼치기</span>로 글을 다시 볼 수 있어요.</span></li>
+      <li><span>왼쪽 아래 <b>‘글 N건 숨김 · 광고 M곳’ 알림</b>에서 ‘보기’를 누르면 숨긴 글이 이유와 함께 흐리게 다시 보여요. 잠시 뒤엔 숫자만 남게 작아져요.</span></li>
+      <li><span>결과 카드 오른쪽 위 <span class="kbd">⋯</span> 메뉴에서 <span class="kbd">숨기기</span> <span class="kbd">괜찮은 글</span> <span class="kbd">블로그 차단</span>을 고르면 바로 반영돼요.</span></li>
+      <li><span>주소창 옆 퍼즐 아이콘에서 클린 검색을 <b>고정</b>하면 숨긴 글 수가 아이콘에 보여요.</span></li>
     </ol>
     <div class="actions"><button class="btn" id="welcomeClose" type="button">알겠어요</button></div>
-  </div>
-
-  <div class="card" id="statsCard">
-    <div id="stats">불러오는 중…</div>
-  </div>
+  </section>
 
   <div class="sec-body" id="settingsBody">
-  <h2 class="sec-title">무엇을 걸러낼까요</h2>
-  <p class="sec-lead">켜 둔 항목만 숨겨요. 바꾸면 열려 있는 검색 화면에도 바로 반영돼요.</p>
-  <div class="cats" id="filters-box">
-    <section class="card cat" id="cat-ads">
+  <!-- 2. 필터 -->
+  <h2 class="sec-title" id="filtersTitle">필터 — 무엇을 숨길까요</h2>
+  <p class="sec-lead">켜 둔 분류만 숨겨요.</p>
+  <div class="cats" id="filters-box" role="group" aria-labelledby="filtersTitle">
+    <section class="card cat k-ad" id="cat-ads" aria-label="네이버 광고">
       <label class="cat-head" for="hideAds">
-        <span class="badge b-ads"><svg class="ico"><use href="#i-ad"/></svg></span>
+        <span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-ad"/></svg></span>
         <span class="grow"><span class="t">네이버 광고</span><span class="d">검색 결과 사이의 광고 영역과 ‘광고’ 표시가 붙은 항목을 숨겨요.</span></span>
-        <span class="switch"><input type="checkbox" id="hideAds"><span class="knob"></span></span>
+        <span class="switch"><input type="checkbox" role="switch" id="hideAds"><span class="knob"></span></span>
       </label>
-      <div class="ex"><span>파워링크</span><span>파워콘텐츠</span><span>비즈사이트</span><span>브랜드 광고</span></div>
+      <div class="ex" aria-label="예시"><span>파워링크</span><span>파워콘텐츠</span><span>비즈사이트</span><span>브랜드 광고</span></div>
     </section>
 
-    <section class="card cat" id="cat-spon">
+    <section class="card cat k-sp" id="cat-spon" aria-label="협찬·체험단">
       <label class="cat-head" for="filterSponsored">
-        <span class="badge b-spon"><svg class="ico"><use href="#i-gift"/></svg></span>
+        <span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-gift"/></svg></span>
         <span class="grow"><span class="t">협찬·체험단</span><span class="d">제품·서비스·원고료 등 대가를 받고 쓴 글이에요.</span></span>
-        <span class="switch"><input type="checkbox" id="filterSponsored"><span class="knob"></span></span>
+        <span class="switch"><input type="checkbox" role="switch" id="filterSponsored"><span class="knob"></span></span>
       </label>
-      <div class="ex"><span>“소정의 원고료를 받아”</span><span>체험단 배너</span><span>“업체로부터 제공받아”</span><span>업체 셀프 홍보</span></div>
+      <div class="ex" aria-label="예시"><span>“소정의 원고료를 받아”</span><span>체험단 배너</span><span>“업체로부터 제공받아”</span><span>업체 셀프 홍보</span></div>
       <div class="cat-opt">
-        <span class="lbl" id="sponsoredActionLabel">찾으면<small>숨기지 않고 ‘협찬·체험단’ 표시만 달 수도 있어요</small></span>
+        <span class="lbl" id="sponsoredActionLabel">찾으면<small>숨기지 않고 ‘협찬’ 표시만 달 수도 있어요</small></span>
         <div class="seg" role="radiogroup" aria-labelledby="sponsoredActionLabel" id="sponsoredAction">
           <button type="button" role="radio" data-v="hide">숨기기</button>
           <button type="button" role="radio" data-v="badge">표시만</button>
@@ -256,59 +250,67 @@
       </div>
     </section>
 
-    <section class="card cat" id="cat-aff">
+    <section class="card cat k-af" id="cat-aff" aria-label="제휴 링크">
       <label class="cat-head" for="filterAffiliate">
-        <span class="badge b-aff"><svg class="ico"><use href="#i-link"/></svg></span>
+        <span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-link"/></svg></span>
         <span class="grow"><span class="t">제휴 링크</span><span class="d">판매 수수료를 받는 구매 링크를 단 글이에요. 제품을 받고 쓴 협찬과는 달라요.</span></span>
-        <span class="switch"><input type="checkbox" id="filterAffiliate"><span class="knob"></span></span>
+        <span class="switch"><input type="checkbox" role="switch" id="filterAffiliate"><span class="knob"></span></span>
       </label>
-      <div class="ex"><span>쿠팡 파트너스</span><span>쇼핑커넥트</span><span>“수수료를 제공받습니다”</span></div>
+      <div class="ex" aria-label="예시"><span>쿠팡 파트너스</span><span>쇼핑커넥트</span><span>“수수료를 제공받습니다”</span></div>
       <div class="cat-opt">
         <span class="lbl" id="affiliateModeLabel">숨기는 기준<small id="affiliateHint"></small></span>
         <div class="seg" role="radiogroup" aria-labelledby="affiliateModeLabel" id="affiliateMode">
-          <button type="button" role="radio" data-v="quality">저품질일 때만</button>
+          <button type="button" role="radio" data-v="quality">기준 이상일 때만</button>
           <button type="button" role="radio" data-v="hide">항상</button>
         </div>
       </div>
     </section>
 
-    <section class="card cat" id="cat-slop">
+    <section class="card cat k-ai" id="cat-slop" aria-label="AI·저품질">
       <label class="cat-head" for="filterSlop">
-        <span class="badge b-slop"><svg class="ico"><use href="#i-slop"/></svg></span>
-        <span class="grow"><span class="t">AI·저품질</span><span class="d">찍어낸 듯한 문체, 하루 수십 건씩 올리는 블로그, 경험 없이 정보만 나열한 글이에요. 애매하면 숨기지 않고 ‘AI·저품질 의심’ 표시만 달아요.</span></span>
-        <span class="switch"><input type="checkbox" id="filterSlop"><span class="knob"></span></span>
+        <span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-warn"/></svg></span>
+        <span class="grow"><span class="t">AI·저품질</span><span class="d">찍어낸 듯한 문체, 하루 수십 건씩 올리는 블로그, 경험 없이 정보만 나열한 글이에요. 애매하면 숨기지 않고 ‘AI·저품질’ 표시만 달아요.</span></span>
+        <span class="switch"><input type="checkbox" role="switch" id="filterSlop"><span class="knob"></span></span>
       </label>
-      <div class="ex"><span>상투적인 생성 문체</span><span>대량 발행 블로그</span><span>키워드 반복</span><span>경험 없는 정보 나열</span></div>
+      <div class="ex" aria-label="예시"><span>상투적인 생성 문체</span><span>대량 발행 블로그</span><span>키워드 반복</span><span>경험 없는 정보 나열</span></div>
     </section>
   </div>
 
-  <div class="card" id="level-box" style="margin-top:12px">
-    <h2>필터 강도</h2>
-    <p class="hint" style="margin:0">AI·저품질을 얼마나 엄격하게 볼지 정해요. 제휴 링크 ‘저품질일 때만’도 같은 기준을 써요.</p>
-    <div class="levels" id="levels" role="radiogroup" aria-label="필터 강도">
-      <button type="button" class="lv" role="radio" data-level="lenient"><b>약하게</b><span>확실한 글만 숨겨요</span></button>
-      <button type="button" class="lv" role="radio" data-level="normal"><b>보통 · 권장</b><span>정확도와 양의 균형</span></button>
-      <button type="button" class="lv" role="radio" data-level="strict"><b>강하게</b><span>더 많이 숨겨요. 가끔 괜찮은 글도</span></button>
+  <!-- 3. 강도 -->
+  <h2 class="sec-title" id="levelTitle">강도</h2>
+  <div class="card" id="level-box">
+    <p class="hint" style="margin:0">AI·저품질을 얼마나 엄격하게 볼지 정해요. 제휴 링크 ‘기준 이상일 때만’도 같은 숨김 기준을 써요.</p>
+    <div class="levels" id="levels" role="radiogroup" aria-labelledby="levelTitle">
+      <button type="button" class="lv" role="radio" data-level="lenient"><b>약하게</b><span>가장 확실한 글만 숨겨요. 좋은 글이 숨겨질 일이 가장 적어요</span></button>
+      <button type="button" class="lv" role="radio" data-level="normal"><b>보통 · 권장</b><span>확실한 글만 숨기고, 애매하면 표시만 달아요</span></button>
+      <button type="button" class="lv" role="radio" data-level="strict"><b>강하게</b><span>더 많이 숨겨요. 대신 좋은 글이 가끔 숨겨질 수 있어요</span></button>
       <button type="button" class="lv" role="radio" data-level="custom"><b>직접 설정</b><span>점수 기준을 정해요</span></button>
     </div>
     <div class="custom" id="customBox">
       <label for="slopCollapseThreshold">AI·저품질 점수가 이 값 이상이면 <b>숨김</b> (0–100)</label>
       <input type="number" id="slopCollapseThreshold" min="0" max="100">
-      <label for="slopBadgeThreshold">이 값 이상이면 <b>‘AI·저품질 의심’ 표시</b> (0–100)</label>
+      <label for="slopBadgeThreshold">이 값 이상이면 <b>‘AI·저품질’ 표시</b> (0–100)</label>
       <input type="number" id="slopBadgeThreshold" min="0" max="100">
     </div>
+    <p class="dim-note">AI·저품질과 제휴 링크 ‘기준 이상일 때만’이 모두 꺼져 있어 지금은 쓰이지 않아요.</p>
   </div>
 
+  <!-- 4. 검색 화면 -->
   <h2 class="sec-title">검색 화면</h2>
   <div class="card" id="behavior-box">
     <label class="row" for="showPageSummary">
-      <span class="grow"><span class="t">‘글 N건 숨김 · 보기’ 알림</span><span class="d">검색 화면 왼쪽 아래에 작게 떠요. 끄면 툴바 아이콘 팝업에서만 확인할 수 있어요.</span></span>
-      <span class="switch"><input type="checkbox" id="showPageSummary"><span class="knob"></span></span>
+      <span class="grow"><span class="t">‘글 N건 숨김 · 광고 M곳’ 알림</span><span class="d">검색 화면 왼쪽 아래에 작게 떠요. 끄면 툴바 아이콘 팝업에서만 확인할 수 있어요.</span></span>
+      <span class="switch"><input type="checkbox" role="switch" id="showPageSummary"><span class="knob"></span></span>
+    </label>
+    <label class="row" for="campaignBadge">
+      <span class="grow"><span class="t">같은 상품을 미는 글에 ‘캠페인 의심’ 표시</span><span class="d">같은 검색 결과에서 다른 블로거 2명 이상이 같은 상품·업체 링크를 올린 글에 표시만 달아요. 숨기지는 않아요.</span></span>
+      <span class="switch"><input type="checkbox" role="switch" id="campaignBadge"><span class="knob"></span></span>
     </label>
   </div>
 
+  <!-- 5. 블로그 관리 -->
   <details class="card" id="lists-box">
-    <summary><span><span class="t">블로그 관리</span><span class="d" id="listsSummary">항상 보이거나 항상 숨길 블로그</span></span><svg class="ico chev"><use href="#i-chev"/></svg></summary>
+    <summary><span><span class="t">블로그 관리</span><span class="d" id="listsSummary">항상 보이거나 항상 숨길 블로그</span></span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
     <div class="body">
       <p class="hint">한 줄에 블로그 하나. 주소를 통째로 붙여 넣어도 돼요 (예: blog.naver.com/<b>abcd123</b>). 검색 결과의 ‘블로그 차단’ 버튼으로도 추가돼요.</p>
       <div class="grid2">
@@ -319,11 +321,12 @@
   </details>
   </div>
 
+  <!-- 6. 내 표시 -->
   <details class="card" id="fb-box">
-    <summary><span><span class="t">내가 표시한 글</span><span class="d" id="fbinfo">불러오는 중…</span></span><svg class="ico chev"><use href="#i-chev"/></svg></summary>
+    <summary><span><span class="t">내가 표시한 글</span><span class="d" id="fbinfo">불러오는 중…</span></span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
     <div class="body">
       <p class="hint">검색 결과에서 누른 <b>숨기기</b>·<b>괜찮은 글</b> 기록이에요. 숨기기는 항상 숨기고, 괜찮은 글은 항상 보여 줘요.
-        이 브라우저에만 저장돼요. 잘못 걸러진 글을 알려 주실 때 파일로 내보내 첨부할 수 있어요.</p>
+        이 브라우저에만 저장돼요. 잘못 숨겨진 글을 알려 주실 때 파일로 내보내 첨부할 수 있어요.</p>
       <div class="actions">
         <button class="btn" id="fbExport" type="button">파일로 내보내기 (JSON)</button>
         <button class="btn danger" id="fbClear" type="button">모두 삭제</button>
@@ -337,16 +340,24 @@
     </div>
   </details>
 
-  <details class="card">
-    <summary><span><span class="t">고급</span><span class="d">정확도·저장 공간·문제 해결</span></span><svg class="ico chev"><use href="#i-chev"/></svg></summary>
+  <!-- 7. 고급 -->
+  <details class="card" id="adv-box">
+    <summary><span><span class="t">고급</span><span class="d">정확도·저장 공간·문제 해결</span></span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
     <div class="body">
-      <label class="row" for="useRss"><span class="grow"><span class="t">블로그 발행 기록(RSS) 확인</span><span class="d">대량 발행 블로그를 찾는 데 써요. 끄면 정확도가 낮아져요</span></span><span class="switch"><input type="checkbox" id="useRss"><span class="knob"></span></span></label>
+      <label class="row" for="useRss"><span class="grow"><span class="t">블로그 발행 기록(RSS) 확인</span><span class="d">대량 발행 블로그를 찾는 데 써요. 끄면 정확도가 낮아져요</span></span><span class="switch"><input type="checkbox" role="switch" id="useRss"><span class="knob"></span></span></label>
       <div class="row"><label class="grow" for="cacheTtlHours"><span class="t">판정 결과 보관 시간</span><span class="d">같은 글을 다시 받지 않도록 기억해요 (시간 단위)</span></label><input type="number" id="cacheTtlHours" min="1" style="width:96px"></div>
-      <label class="row" for="debug"><span class="grow"><span class="t">디버그 로그</span><span class="d">검색 페이지 콘솔에 판정 근거를 출력해요</span></span><span class="switch"><input type="checkbox" id="debug"><span class="knob"></span></span></label>
+      <label class="row" for="debug"><span class="grow"><span class="t">디버그 로그</span><span class="d">검색 페이지 콘솔에 판정 근거를 출력해요</span></span><span class="switch"><input type="checkbox" role="switch" id="debug"><span class="knob"></span></span></label>
       <div id="storage" class="hint"></div>
       <div class="actions"><button class="btn" id="clearCache" type="button">판정 캐시 비우기</button></div>
     </div>
   </details>
+
+  <!-- 8. 누적 통계 -->
+  <h2 class="sec-title" id="statsTitle">누적 통계</h2>
+  <section class="card" id="statsCard" aria-labelledby="statsTitle">
+    <div id="stats">불러오는 중…</div>
+    <p class="hint" style="margin:10px 0 0">설치한 뒤로 이 브라우저에서 숨기거나 표시한 수를 모두 더한 대략적인 값이에요. 이 페이지 숫자(팝업)와는 따로 세요.</p>
+  </section>
 
   <footer class="foot">
     <span>버전 <span id="ver"></span> · 네이버㈜와 관련 없는 개인 개발 도구예요</span>

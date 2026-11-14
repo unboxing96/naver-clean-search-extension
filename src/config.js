@@ -8,18 +8,18 @@
 
   // 판정 로직이 바뀌면 올린다 — 캐시 키에 포함되어 구판정 자동 무효화.
   // src/scoring.js·config.js·parse.js 변경 커밋은 .githooks/pre-commit이 증가를 강제한다.
-  NCS.VERSION = 9;
+  NCS.VERSION = 11;
 
   NCS.DEFAULT_SETTINGS = {
     enabled: true,
     hideAds: true,            // 파워링크 등 광고 영역/광고 칩 항목 숨김
     filterSponsored: true,    // 협찬·체험단 글 필터(제품·원고료 등 대가를 받은 글)
     filterAffiliate: true,    // 제휴 링크 글 필터(쿠팡 파트너스·쇼핑커넥트 등 판매 수수료 링크만 있는 글)
-    affiliateMode: 'quality', // quality: 저품질(배지 점수↑)일 때만 숨기고 나머지는 '제휴 링크' 표시 | hide: 항상 숨김
+    affiliateMode: 'quality', // quality: 제휴 링크만으로는 숨기지 않음 — AI·저품질 숨김 기준(접기 점수) 이상일 때만 숨기고 나머지는 '제휴 링크' 표시 | hide: 항상 숨김
     filterSlop: true,         // AI·저품질 글 필터
     sponsoredAction: 'hide',  // hide | badge. 구버전 'collapse'는 hide로 취급
     filterLevel: '',          // lenient | normal | strict | custom. 빈 값 = 숫자가 기본값이면 normal
-    slopCollapseThreshold: 70,   // (custom) 이 점수 이상이면 숨김
+    slopCollapseThreshold: 85,   // (custom) 이 점수 이상이면 숨김 (v10: 70→85, 정밀도 우선 — 아래 FILTER_LEVELS 주석)
     slopBadgeThreshold: 45,      // (custom) 이 점수 이상이면 경고 배지
     showPageSummary: true,    // 검색 페이지 구석에 "N건 숨김 · 보기" 표시
     useRss: true,             // 블로그 RSS로 글 공장(콘텐츠 팜) 신호 수집
@@ -28,18 +28,26 @@
     maxChecksPerPage: 150,    // 페이지당 새로 검사하는 글 상한(안전장치). 화면 근처 글만 검사한다
     allowBlogs: [],           // blogId 목록: 항상 표시
     blockBlogs: [],           // blogId 목록: 항상 숨김
+    campaignBadge: true,      // v10: 같은 결과 페이지에서 다른 블로거 2명+와 같은 상품·업체 링크를 공유하면 '캠페인 의심' 배지(숨기지 않음)
+    judgeModel: 'hand',       // v10: hand(손 가중치 점수) | v2(학습형 점수기 — 도전자, 기본 꺼짐)
     debug: false,
   };
 
-  // 필터 강도 프리셋(점수 임계값). 라벨 코퍼스 432건 기준(v8, test/e2e/product_eval.js):
-  //   약하게 80/55 — 좋은 글 숨김 1/111 · 문제글 숨김 76.9%
-  //   보통   70/45 — 좋은 글 숨김 1/111 · 문제글 숨김 85.4%
-  //   강하게 60/40 — 좋은 글 숨김 3/111 · 문제글 숨김 88.8%
+  // 필터 강도 프리셋(점수 임계값).
+  // v10: 봉인 홀드아웃(hold1·2, 미노출 장르)에서 점수 70 숨김이 클린 글 4/40(10%)를 숨겼다(공개 코퍼스는 2~4%).
+  //   점수(정황)만으로 숨기는 것은 새 장르에서 정밀도가 무너지므로 기본은 85(점수가 아주 높을 때만 숨김,
+  //   그 아래는 배지). 이전 기본(70)은 '강하게'로 남긴다. 16개 공개 코퍼스(1,385건, 전부 표본 내):
+  //   약하게 90/55 — 클린 숨김률 OLD8 0.0% · fresh6–11 3.0% · hold 0.0%
+  //   보통   85/45 — 클린 숨김률 1.4% · 3.0% · 2.5% (문제글 숨김 58%·58%·48%)
+  //   강하게 70/40 — 클린 숨김률 2.1% · 4.5% · 10.0% (v9 기본과 같은 숨김 기준)
+  //   제휴 링크 글도 같은 접기 점수로 숨긴다(decide — 제휴 링크 자체는 숨김 근거가 아님).
   NCS.FILTER_LEVELS = {
-    lenient: { collapse: 80, badge: 55 },
-    normal: { collapse: 70, badge: 45 },
-    strict: { collapse: 60, badge: 40 },
+    lenient: { collapse: 90, badge: 55 },
+    normal: { collapse: 85, badge: 45 },
+    strict: { collapse: 70, badge: 40 },
   };
+  // 이전 버전의 기본 숫자(저장값이 이것과 같고 filterLevel이 비어 있으면 'normal'로 본다 — 자동 이전)
+  NCS.LEGACY_DEFAULT_THRESHOLDS = [{ collapse: 70, badge: 45 }];
 
   // ---- 협찬/대가성 문구 사전 -------------------------------------------
   // 강한 문구: 본문 어디에 있든 발견 즉시 협찬 판정
@@ -84,6 +92,11 @@
     // v9: 브랜드 활동 기수("베베숲 크리에디터 11기", "서포터즈 3기") · 체험단 선정 — 브랜드 프로그램 참여 고지
     /(크리에디터|서포터즈|앰버서더|엠버서더|체험단)\s?\d{1,2}\s?기/,
     /체험단(에|으로|에서)?\s?(선정|당첨|참여)/,
+    // v10: 괄호 고지("[제품제공]", "[협찬]") — 제목·본문 머리에 다는 관용 고지(코퍼스 816건: 문제글 3, 좋은 글 0)
+    /\[\s?(제품\s?제공|제품\s?협찬|협찬|광고|체험단)\s?\]/,
+    // v10: 'A로부터 … 지원받/제공받'("이상한영어로부터 체험 수업을 지원받아") — 주체가 앞에 오는 수령 고지
+    //      (문제글 8, 좋은 글 0. 수수료 문구가 섞이면 isAffText로 affiliate 유지)
+    /로부터[^.!?\n]{0,20}(제공|지원|협찬)\s?받/,
   ];
   // 애드포스트 광고 클릭 부탁("광고 한 번 꾹 눌러주세요") — 블로그 수익 부탁이지 판매 유도가 아니므로
   // 구매 유도 문구 집계 전에 지운다(v9 신규 홀드아웃 오탐)
@@ -104,7 +117,12 @@
   // 강한 근거 중 '판매 수수료' 계열(제품을 받지 않은 제휴 글) — 이 문구로만 판정되면 kind=affiliate
   NCS.SPONSOR_AFFILIATE_TEXT_RE = [/수수료/, /파트너스/, /공정거래위원회|공정위/];
   // 부정 문구: 약한 문구 판정을 취소(강한 문구는 유지하되 근거에 표기)
-  NCS.SPONSOR_NEGATION = ['내돈내산', '내 돈 내 산', '직접 구매', '직접 결제', '자비로'];
+  // v10: '(협찬 아님)'·'광고 아닙니다' 같은 명시적 부정 추가(hold1/0-03 — 부정이 없어 '협찬'이 고지로 잡힘)
+  NCS.SPONSOR_NEGATION = ['내돈내산', '내 돈 내 산', '직접 구매', '직접 결제', '자비로',
+    '협찬 아님', '협찬 아니', '협찬이 아닌', '협찬받지 않', '광고 아님', '광고 아니', '체험단 아님', '체험단 아니'];
+  // v10: 블로거가 남에게 협찬·협업을 '제안/문의 받는' 문구("협찬해드리는 ○○투어", "협찬 문의 환영")는
+  //      이 글이 대가를 받았다는 고지가 아니므로 약한 문구 판정 전에 지운다(hold2/2-01)
+  NCS.SPONSOR_OFFER_RE = /(협찬|협업|체험단)\s?(을\s?|를\s?)?(해\s?드리|해\s?주|문의|제안|환영|요청|연락)/g;
 
   // 업체 셀프홍보 서술(고지 문구가 애초에 없는 광고성 글) — 진성 후기에는 나올 수 없는 화자 시점만 좁게
   NCS.SPONSOR_SELF_RE = [
@@ -116,15 +134,28 @@
     /[가-힣A-Za-z0-9]{2,}\s?(치과|의원|병원|한의원|약국)\s?입니다/,
     /(세무사|회계사|변호사|법무사|노무사|공인중개사)\s?[가-힣]{2,6}\s?입니다/,
     /(치과|의원|병원|한의원)에서\s?직접\s?작성/,
-    // 브랜드 슬로건 인사("똑똑한 일상을 만드는 헤이홈입니다") — 기업 공식 채널 화법
-    /(만드는|만들어가는|함께하는|생각하는|전달하는|알려드리는)\s?[가-힣A-Za-z]{2,12}\s?입니다/,
+    // 브랜드 슬로건 인사("안녕하세요, 똑똑한 일상을 만드는 헤이홈입니다") — 기업 공식 채널 화법.
+    // v10: 인사말 뒤에서만 — 평서문 "옷을 자주 입게 만드는 디테일입니다"가 걸렸다(hold1/2-04)
+    /안녕하세요[^.!?\n]{0,20}(만드는|만들어가는|함께하는|생각하는|전달하는|알려드리는)\s?[가-힣A-Za-z]{2,12}\s?입니다/,
     // 영업 문의 유도(부동산/업체 셀프 마케팅)
     /매물\s?접수|문의\s?환영/,
     // 의료·전문직 실명 자기소개("치과의사 석인영입니다", "대표원장 ○○○이었습니다")
     /(치과의사|한의사|약사)\s?[가-힣]{2,4}(입니다|이었습니다)/,
     /(대표\s?원장|원장)\s?[가-힣]{2,4}(입니다|이었)/,
     // 자기 시설 방문/상담 유도(약국·의원 공식 채널)
-    /상담\s?받아\s?보세요|(약국|의원|한의원)[^\n.!?]{0,15}(방문하셔서|내원)/,
+    // v10: '상담받아 보세요'는 '저희' 화자일 때만 — 일반 조언 "접종 전 꼭 병원에서 상담받아 보세요"가 걸렸다(hold2/7-01)
+    /저희[^\n.!?]{0,20}상담\s?받아\s?보세요|(약국|의원|한의원)[^\n.!?]{0,15}(방문하셔서|내원)/,
+    // v10: 매장·업체 직원 화자("코웨이 직영점 점장 ○○입니다", "제가 근무하는 매장") — 좁은 형태만.
+    //      '대표 ○○입니다'는 '대표 메뉴입니다'에 걸려 제외(좋은 글 오탐 확인)
+    /(점장|실장)\s?[가-힣]{1,6}\s?(입니다|인사드립니다)/,
+    /제가\s?(근무|운영)하는\s?(매장|가게|샵|학원|지점|센터)/,
+    // v10: 업체 상담 창구 유도("상담 문의: 02-…", "카톡으로 문의하러 가기") — 개인 후기에는 없는 영업 문구.
+    //      '예약 문의: 02-…'는 맛집 후기가 가게 정보를 옮겨 적을 때 흔해 제외
+    /상담\s?문의\s?[:：]?\s?0\d|문의하러\s?가기/,
+    // v10(fresh8~11 편입 후): 원장 자기소개("○○센터 고원장입니다") — 문제글 9, 좋은 글 0(1,193건)
+    /[가-힣]{1,3}\s?원장\s?입니다/,
+    // v10(fresh8~11 편입 후): 상담자 화자("학부모 상담을 하다 보면") — fresh6·fresh8 두 코퍼스, 좋은 글 0
+    /상담을\s?하다\s?보면/,
   ];
 
   // 체험단/리뷰 플랫폼 배너·추적 이미지(이미지 고지형 협찬). 코퍼스 검증: revu, seoulouba,
@@ -146,6 +177,14 @@
     /cloudreview\.co\.kr\/app\/popup\/blogWidget/i,
     // AWS Lambda 함수 URL을 이미지로 삽입 = 캠페인 추적 픽셀(실사진 호스트일 수 없음)
     /lambda-url\.[a-z0-9-]+\.on\.aws/i,
+    // v10: 포포몬 체험단 하단 배너, 모두의블로그 체험단 배너(코퍼스 각 1건, 좋은 글 0)
+    /popomon\.com\/bottomImgView/i,
+    /modublog\.co\.kr\/img\/sponser/i,
+    // v10(fresh8~11 편입 후): 리뷰노트 새 이미지 호스트(image.reviewnote.kr), 스타일씨 체험단 푸터 배너
+    /reviewnote\.kr\//i,
+    /stylec\.co\.kr\/blogFooter/i,
+    // v10(hold1·2 공개 후): 맘엔토리 체험단 리뷰 배너(review.mamentory.com/api/img)
+    /review\.mamentory\.com\/api\/img/i,
   ];
 
   // 확정 제휴 링크 도메인(본문 링크 href 대상) — 파트너 계정으로만 생성되는 도메인만.
@@ -171,7 +210,11 @@
   ];
   // 브랜드가 발급한 캠페인 추적 파라미터(nt_source=naver&nt_medium=blog 등) —
   // '내돈내산' 표방과 무관하게 판매 퍼널 링크라는 객관 증거
-  NCS.CAMPAIGN_PARAM_RE = /[?&]nt_(source|medium|keyword|detail)=/i;
+  // v10: utm_medium=sponsored(브랜드가 '유료'로 표시한 링크), 체험단 플랫폼 utm_source(reviewnote 등),
+  //      여행사 파트너 코드(site_cd=숫자) 추가 — 코퍼스 816건에서 좋은 글 0회
+  //      fresh8~11 편입 후 utm_medium=viral*(viral_monthly 등) 추가 — 1,193건 문제글 3, 좋은 글 0
+  NCS.CAMPAIGN_PARAM_RE =
+    /[?&]nt_(source|medium|keyword|detail)=|[?&]utm_medium=(sponsored|viral[a-z_]*)(&|$)|[?&]utm_source=(reviewnote|revu|seoulouba|dinnerqueen|mrblog|cloudreview)(&|$)|[?&]site_cd=\d+/i;
 
   // 네이버 자체 이미지 호스팅(직접 업로드·프록시 썸네일·스티커는 전부 여기로 재호스팅됨).
   // 본문 사진이 이 밖의 도메인이면 = 외부 사이트 사진을 핫링크로 퍼온 것.
@@ -207,7 +250,9 @@
 
   // '동일 외부 도메인 반복 + 구매 유도' 판정에서 제외할 도메인(플랫폼/SNS/포털 — 진성 글도 반복 링크함)
   NCS.COMMON_LINK_HOSTS_RE =
-    /(naver\.com|daum\.net|kakao\.com|google\.|youtube\.com|youtu\.be|instagram\.com|facebook\.com|coupang\.com|11st\.co\.kr|gmarket\.co\.kr|tistory\.com)$/i;
+    // v10 버그 수정: 'google\.'이 끝 앵커($)에 묶여 절대 매치되지 않아 구글 지도(maps.app.goo.gl)·드라이브 반복이
+    //      '외부 판매 링크'로 잡혔다 → google\.[a-z.]+ · goo\.gl로 교정
+    /(naver\.com|daum\.net|kakao\.com|google\.[a-z.]+|goo\.gl|youtube\.com|youtu\.be|instagram\.com|facebook\.com|coupang\.com|11st\.co\.kr|gmarket\.co\.kr|tistory\.com)$/i;
 
   // OTA(여행 예약 플랫폼) 도메인 — 링크 자체는 무해하나 유도 문구/반복과 결합하면 예약 퍼널 글
   NCS.OTA_LINK_RE =
@@ -247,6 +292,40 @@
   NCS.SLOP_PLACEHOLDER_RE = /(썸네일|대표)\s?이미지|인포그래픽|이미지\s?(자리|삽입)/;
   // 원고 지시문 잔재("(여기서부터 흰색으로)") — 배포 원고 복붙의 결정적 증거
   NCS.SLOP_MANUSCRIPT_RE = /(여기서부터|여기까지)[^\n.!?)]{0,10}(흰색|색상|폰트|글씨|글자)/;
+  // v10: 생성 프롬프트 잔재 — 사진 배치 지시("[사진 29, 30, 31: 밥과 장어를…]")·주제 지시("[주제 : …]")
+  //      (코퍼스 816건: 문제글 2, 좋은 글 0)
+  NCS.SLOP_PROMPT_RE = /\[(사진|이미지)\s?\d+(\s?,\s?\d+)*\s?[:：]|\[\s?주제\s?[:：]/;
+  NCS.SLOP_PROMPT_PTS = 25;
+
+  // ---- 블로그 정체성(v10) -------------------------------------------------
+  // 블로그 이름·닉네임이 업체 실체 접미사(○○한의원, △△학원, □□렌탈, ◇◇공인중개사…)를 쓰면 업체 운영 블로그
+  // → 셀프 홍보(provided). 특정 업체명이 아니라 업종 접미사만 쓴다. 공개 코퍼스 1,193건: 문제글 다수, 좋은 글 0.
+  //  - 업종 명사(한의원·치과·학원·렌탈·부동산…)는 상호처럼 앞말에 붙어 있을 때만('경희한의원', '바니렌탈').
+  //    띄어 쓴 '치과 치료 일기'·'부동산 정보' 같은 주제형 블로그 이름은 제외.
+  //  - 그 자체로 사업체 형태인 말(법률사무소·공인중개사·대리점·직영점·주식회사·㈜·상담센터)은 띄어 써도 인정.
+  //  - '센터'는 '정보센터'(콘텐츠 팜 이름)에 걸려 '상담센터'만.
+  NCS.BLOG_ENTITY_RE =
+    /(?<=[가-힣A-Za-z0-9)])(한의원|치과|의원|병원|클리닉|약국|어학원|학원|교습소|법무사|변호사|세무사|세무회계|회계사|노무사|렌탈|에스테틱|피부과|성형외과|안과|정형외과|아카데미|교육원|부동산)(?![가-힣])|(법률사무소|법무법인|공인중개사|중개사무소|대리점|직영점|주식회사|㈜|\(주\)|상담센터)(?![가-힣])/;
+  // 블로그 소개글의 연락처(전화번호). 유용한 개인 전문가 글(보험설계사 정보글)에도 있어 판정·배지에는 쓰지 않고
+  // V2 특징(blog_phone)으로만 쓴다(배지안은 미탐 −2 대 좋은 글 배지 +1로 기각).
+  NCS.BLOG_PHONE_RE = /0\d{1,2}[-. )]\d{3,4}[-. ]\d{4}|010[-. ]?\d{4}[-. ]?\d{4}/;
+
+  // ---- 페이지 단위 캠페인 신호(v10) ---------------------------------------
+  // 같은 검색 결과 페이지에서 서로 다른 블로거 2명+가 같은 상품 ID·같은 업체 사이트로 링크하면
+  // '캠페인 의심' 배지(숨기지 않음). 링크 대상 정규화 규칙:
+  //  - 네이버 쇼핑 상품 ID(smartstore/brand/brandconnect channelProductNo) → nprod:ID
+  //  - 스마트스토어·브랜드스토어 이름 → nstore:host/이름 ('main' 제외)
+  //  - 쿠팡 상품 ID → coupang:ID
+  //  - 단축·제휴 링크 → 경로까지 그대로(같은 단축링크를 나눠 쓴 경우만 일치)
+  //  - 그 밖의 외부 사이트 → 호스트(자사몰·업체 랜딩). 포털·SNS·지도·공공기관·대형몰·OTA는 제외
+  NCS.CAMPAIGN_MIN_BLOGGERS = 2;
+  NCS.CAMPAIGN_IGNORE_HOST_RE =
+    /(^|\.)(naver\.com|youtube\.com|youtu\.be|instagram\.com|facebook\.com|google\.[a-z.]+|goo\.gl|kakao\.com|daum\.net|tistory\.com|namu\.wiki|wikipedia\.org|go\.kr|or\.kr)$/i;
+  NCS.CAMPAIGN_SHORT_HOST_RE =
+    /^(naver\.me|m\.site\.naver\.com|link\.coupang\.com|coupa\.ng|bit\.ly|vo\.la|3ha\.in|han\.gl|url\.kr|onelink\.me|abr\.ge|myrealt\.rip|oy\.run|pxf\.io|[a-z0-9-]+\.pxf\.io)$/i;
+  // 대형몰·OTA·가격비교 — 정상 후기도 흔히 같은 곳에 링크하므로 호스트 단위 공유로 보지 않는다
+  NCS.CAMPAIGN_BIG_MALL_RE =
+    /(agoda|booking|trip\.com|hotels\.com|expedia|klook|kkday|11st|gmarket|auction|ssg|lotteon|musinsa|oliveyoung|29cm|ohou|yeogi|goodchoice|myrealtrip|interpark|yanolja|danawa|enuri)/i;
   // 유사 권위 섹션("전문가 시선", "약사 팁")·무출처 권위 인용("공신력 있는 자료에 따르면")
   NCS.SLOP_AUTHORITY_RE =
     /(전문가|약사|의사|원장)\s?(시선|팁|조언|의견|한마디)|(공신력\s?있는|업계)\s?자료(에|를)?\s?(따르면|의하면|해석)/;
@@ -385,6 +464,56 @@
     '이 정보는 검색 결과를 걸러내는 데만 쓰고, <b>개발자나 제3자에게 보내지 않습니다</b>. 광고·분석 도구도 없습니다.',
   ];
   NCS.hasConsent = (rec) => !!(rec && typeof rec === 'object' && rec.v >= NCS.CONSENT_VERSION);
+
+  // ---- 검색 화면에 보여 줄 판정 이유(쉬운 말) ------------------------------------
+  // 화면 문구 전용 — 판정(점수·가중치)과 무관하다. 신호 id는 scoring.js의 SIGNAL_LABELS와 같고,
+  // 여기에 없는 id는 SIGNAL_LABELS(분석용 문구)로 대신 보여 준다. 한 줄에 들어가게 짧게, 해요체로.
+  NCS.SIGNAL_PLAIN = {
+    ai_style: 'AI가 쓴 듯한 상투적인 문장이 많아요',
+    no_experience: '직접 겪은 경험 이야기가 없어요',
+    low_experience: '직접 겪은 경험 이야기가 거의 없어요',
+    persona_only: '‘제가’라는 말만 있고 실제로 해 본 이야기는 없어요',
+    farm_volume: '하루에 글을 아주 많이 올리는 블로그예요',
+    farm_topics: '주제가 뒤죽박죽인 블로그예요',
+    stuffing: '같은 검색어를 지나치게 반복해요',
+    boilerplate: '어디서나 보이는 상투 문구가 많아요',
+    few_photos: '긴 글인데 직접 찍은 사진이 거의 없어요',
+    uniform_register: '문체가 처음부터 끝까지 기계처럼 똑같아요',
+    formal_dominant: '딱딱한 ‘합니다’체가 대부분이에요',
+    md_residue: 'AI 답변을 붙여 넣은 흔적(마크다운 기호)이 있어요',
+    llm_structure: 'AI 답변처럼 짜인 틀(소제목·요약)이에요',
+    copied_media: '퍼온 사진·자료 출처 표기가 반복돼요',
+    hotlinked_photos: '사진 대부분을 다른 사이트에서 가져왔어요',
+    translated_mix: '여러 글을 짜깁기한 듯 문체가 뒤섞였어요',
+    photo_click: '사진을 누르면 다른 곳으로 보내는 글이에요',
+    ad_copy: '광고 문구 같은 권유 문장이 많아요',
+    placeholder_residue: 'AI가 남긴 이미지 자리표시 문구가 있어요',
+    manuscript_residue: '업체가 준 원고의 지시문이 남아 있어요',
+    gpt_separator: 'AI 답변에 쓰이는 구분선(⸻)이 남아 있어요',
+    hanja_residue: '기계로 만든 글의 흔적(한자 숫자 단위)이 있어요',
+    pseudo_authority: '전문가인 척하는 틀에 박힌 단락이 있어요',
+    search_cta: '“지금 바로 검색·구매하세요” 같은 유도 문구가 있어요',
+    engage_begging: '공감·댓글을 부탁하는 상용구가 있어요',
+    listicle_title: '‘BEST N·총정리’ 같은 검색용 제목이에요',
+    price_listing: '경험 없이 가격만 나열한 정보글이에요',
+    prompt_residue: 'AI에게 준 지시문(사진·주제 안내)이 그대로 남아 있어요',
+    too_short: '본문이 짧아요',
+  };
+  // 협찬·제휴 근거를 사람이 읽을 이유로(어느 근거가 어느 문구인지는 content.js sponsorReason이 고른다)
+  NCS.SPONSOR_PLAIN = {
+    affiliateLink: '쿠팡 파트너스 같은 판매 수수료 링크가 있어요',
+    commission: '판매 수수료를 받는다고 밝힌 글이에요',
+    buyLinks: '구매 링크가 여러 번 반복돼요',
+    travel: '숙소·여행 예약 수수료 링크가 있어요',
+    banner: '체험단 배너가 붙어 있어요',
+    campaign: '브랜드 캠페인 추적 링크가 있어요',
+    quote: '“{m}” 문구가 있어요',
+    negation: '(‘내돈내산’ 표기도 함께 있어요)',
+    affiliateOk: '내용은 괜찮아 보여 숨기지 않았어요',
+    businessBlog: '블로그 이름이 업체({x})예요',
+    // 페이지 단위 '캠페인 의심'(같은 결과 페이지의 다른 블로거와 같은 상품·업체 링크)
+    campaignShare: '다른 블로거 {n}명도 같은 상품·업체 링크를 올렸어요',
+  };
 
   // ---- 원격 엔드포인트 ---------------------------------------------------
   // 모바일 블로그가 마크업이 단순해 1순위. 실패 시 데스크톱 PostView 폴백.

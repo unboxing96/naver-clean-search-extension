@@ -106,13 +106,35 @@ const on = (w, sel) => {
   t('팝업: 기본값 반영(4개 분류 모두 켜짐)', ['hideAds', 'filterSponsored', 'filterAffiliate', 'filterSlop'].every((k) => $(k).checked));
   t("팝업: 제휴 링크 기준 기본 '저품질만'", on(p, '#affiliateMode [data-mode="quality"]') && !$('affiliateOpt').hidden);
   t("팝업: 필터 강도 기본 '보통'", on(p, '#level [data-level="normal"]'));
-  t('팝업: 이 페이지 합계(광고 포함 11건)', p.document.querySelector('#tab .num').textContent === '11');
-  const kinds = [...p.document.querySelectorAll('#tab .kind')].map((k) => k.textContent);
-  t('팝업: 분류별 건수(광고·협찬·제휴·AI·저품질)', kinds.join('|') === '2광고|1협찬|3제휴|4AI·저품질');
-  t('팝업: 직접 숨김·표시만 한 글', /직접 숨김 1/.test($('tab').textContent) && /표시만 한 글 2/.test($('tab').textContent));
-  t('팝업: 숨긴 글 목록 — 제휴 링크 칩', !$('itemsBox').hidden && p.document.querySelector('#items .chip.affiliate').textContent === '제휴 링크');
-  t("팝업: 내가 숨긴 글엔 '숨김 취소'", [...p.document.querySelectorAll('#items .mini')].some((x) => x.textContent === '숨김 취소'));
-  t('팝업: 누적 합계(광고·제휴 포함)', /20건/.test($('total').textContent));
+  // 숫자 규칙: 글 N건(협찬+제휴+AI·저품질+직접 숨김) · 광고 M곳 — 광고는 글 수에 넣지 않는다
+  t('팝업: 요약 한 줄 "이 페이지: 글 9건 숨김 · 광고 2곳"', $('summary').textContent === '이 페이지: 글 9건 숨김 · 광고 2곳');
+  const kinds = [...p.document.querySelectorAll('#tiles .tile')].map((k) => k.textContent);
+  t('팝업: 분류 타일 4개(광고·협찬·제휴·AI·저품질)', kinds.join('|') === '2광고|1협찬|3제휴|4AI·저품질');
+  t('팝업: 직접 숨김·표시만 단 글', /직접 숨김 1건/.test($('tab').textContent) && /표시만 단 글 2건/.test($('tab').textContent));
+  const tileN = (k) => Number(p.document.querySelector(`#tiles [data-k="${k}"] b`).textContent);
+  const mineN = Number((/직접 숨김 (\d+)건/.exec($('extras').textContent) || [])[1] || 0);
+  const sumN = Number(/글 (\d+)건/.exec($('summary').textContent)[1]);
+  t('팝업: 타일(협찬+제휴+AI) + 직접 숨김 = 요약의 글 수', tileN('sponsored') + tileN('affiliate') + tileN('slop') + mineN === sumN);
+  t('팝업: 숨긴 글 목록 — 제휴 칩(짧은 이름)', !$('itemsBox').hidden && p.document.querySelector('#items .chip.k-af').textContent === '제휴');
+  t("팝업: 내가 숨긴 글엔 '숨김 취소'", [...p.document.querySelectorAll('#items .act')].some((x) => x.textContent === '숨김 취소'));
+  t('팝업: 행마다 주 동작은 하나(⋯ 펼치기 전)', [...p.document.querySelectorAll('#items .item')].every((r) => r.querySelectorAll('.act:not(.more)').length === 1));
+  t('팝업: 누적 통계는 팝업에 없음(설정 화면 맨 아래)', !/지금까지/.test(p.document.body.textContent));
+  t('팝업: 타일은 aria-pressed 토글 버튼', [...p.document.querySelectorAll('#tiles .tile')].every((b) => b.tagName === 'BUTTON' && b.getAttribute('aria-pressed') === 'false'));
+  click(p, p.document.querySelector('#tiles [data-k="affiliate"]'));
+  await wait(10);
+  t('팝업: 제휴 타일 → 목록을 제휴만', p.document.querySelector('#tiles [data-k="affiliate"]').getAttribute('aria-pressed') === 'true' &&
+    [...p.document.querySelectorAll('#items .chip')].every((c) => c.textContent === '제휴'));
+  click(p, p.document.querySelector('#tiles [data-k="affiliate"]'));
+  await wait(10);
+  t('팝업: 다시 누르면 전체 목록', p.document.querySelectorAll('#items .item').length === 2);
+  click(p, p.document.querySelector('#items .act.more'));
+  await wait(10);
+  const locBtn = [...p.document.querySelectorAll('#items .acts2 .act')].find((x) => /위치 보기/.test(x.textContent));
+  t('팝업: ⋯ → 위치 보기·블로그 차단 펼침', !!locBtn && [...p.document.querySelectorAll('#items .acts2 .act')].some((x) => /블로그 차단/.test(x.textContent)) &&
+    p.document.querySelector('#items .act.more').getAttribute('aria-expanded') === 'true');
+  click(p, locBtn);
+  await wait(10);
+  t('팝업: 위치 보기 → 페이지에 요청', b1.sent.some((m) => m.type === 'NCS_LOCATE' && m.key === 'a/1'));
 
   toggle(p, 'filterAffiliate');
   await wait(20);
@@ -128,7 +150,7 @@ const on = (w, sel) => {
   toggle(p, 'filterSlop');
   await wait(20);
   t("팝업: AI·저품질 끄고 제휴 '항상'이면 강도 비활성", b1.sync.filterSlop === false && $('levelBox').classList.contains('dim'));
-  click(p, p.document.querySelector('#tab .btn'));
+  click(p, $('revealBtn'));
   await wait(20);
   t("팝업: '숨긴 글 보기' → 페이지에 요청", b1.sent.some((m) => m.type === 'NCS_REVEAL' && m.on === true));
   // 다른 곳(설정 화면)에서 바꾼 설정도 반영
@@ -141,6 +163,15 @@ const on = (w, sel) => {
   const p2 = await open('popup.html', b2);
   t('팝업: 검색 탭이 아니면 안내 + 네이버 검색 링크', /네이버 검색에서 동작해요/.test(p2.document.getElementById('tab').textContent) &&
     !!p2.document.querySelector('#tab a.btn[href^="https://search.naver.com"]'));
+  const b2b = { sync: {}, local: { ...consent }, tabUrl: 'https://search.naver.com/search.naver?query=x' };
+  const p2b = await open('popup.html', b2b);
+  t('팝업: 검색 탭인데 응답 없음 → 새로고침 안내', /새로고침이 필요해요/.test(p2b.document.getElementById('stateBox').textContent));
+  const b2c = { sync: { enabled: false }, local: { ...consent }, tabUrl: 'https://search.naver.com/search.naver?query=x',
+    tabResp: () => ({ ok: true, enabled: false, stats: {}, items: [] }) };
+  const p2c = await open('popup.html', b2c);
+  click(p2c, p2c.document.querySelector('#stateBox .btn.primary'));
+  await wait(20);
+  t('팝업: 꺼짐 안내의 켜기 → 저장', /꺼져 있어요/.test(p2c.document.getElementById('stateBox').textContent) && b2c.sync.enabled === true);
   const b3 = { sync: {}, local: {}, tabUrl: 'https://search.naver.com/search.naver?query=x' };
   const p3 = await open('popup.html', b3);
   t('팝업: 동의 전 — 고지만 보이고 필터 숨김', !p3.document.getElementById('consentBox').hidden && p3.document.getElementById('filterBox').hidden);
@@ -164,8 +195,11 @@ const on = (w, sel) => {
   const q = (id) => o.document.getElementById(id);
   t("설정: 저장된 제휴 '항상' 반영", on(o, '#affiliateMode [data-v="hide"]') && /모두 숨겨요/.test(q('affiliateHint').textContent));
   t('설정: 4개 분류 카드', ['cat-ads', 'cat-spon', 'cat-aff', 'cat-slop'].every((id) => !!q(id)));
-  t('설정: 누적 통계 합계·제휴 링크 칸', /12/.test(q('stats').querySelector('.big').textContent) &&
-    [...q('stats').querySelectorAll('.kind')].some((k) => k.textContent === '2제휴 링크'));
+  t('설정: 누적 통계 — 글 8건 · 광고 4곳, 제휴 칸', q('stats').querySelector('.big').textContent === '누적: 글 8건 숨김 · 광고 4곳' &&
+    [...q('stats').querySelectorAll('.kind')].some((k) => k.textContent === '2제휴'));
+  const order = ['consent', 'filters-box', 'level-box', 'behavior-box', 'lists-box', 'fb-box', 'adv-box', 'statsCard'].map((id) => q(id));
+  t('설정: 순서 동의→필터→강도→검색 화면→블로그→내 표시→고급→누적 통계',
+    order.every((n, i) => i === 0 || (order[i - 1].compareDocumentPosition(n) & o.Node.DOCUMENT_POSITION_FOLLOWING)));
   t("설정: 구버전 'ai'·'ad' 라벨은 숨기기로 집계", q('fbinfo').textContent === '숨기기 3건 · 괜찮은 글 1건');
   t('설정: 블로그 목록 요약', /차단 2개/.test(q('listsSummary').textContent));
   t('설정: 스토어 설치본은 개발용 동기화 숨김', q('devbox').hidden);
@@ -180,7 +214,8 @@ const on = (w, sel) => {
   t('설정: 제휴 링크 끄기 → 저장·카드 흐림', b4.sync.filterAffiliate === false && q('cat-aff').classList.contains('off'));
   click(o, o.document.querySelector('#levels [data-level="custom"]'));
   await wait(20);
-  t('설정: 직접 설정 → 현재 프리셋 값으로 시작', b4.sync.filterLevel === 'custom' && b4.sync.slopCollapseThreshold === 70 && q('customBox').classList.contains('show'));
+  // v11 기본(보통) 85/45에서 시작
+  t('설정: 직접 설정 → 현재 프리셋(보통 85/45) 값으로 시작', b4.sync.filterLevel === 'custom' && b4.sync.slopCollapseThreshold === 85 && b4.sync.slopBadgeThreshold === 45 && q('customBox').classList.contains('show'));
   q('blockBlogs').value = 'https://blog.naver.com/newspam/223000000001\nspam1';
   q('blockBlogs').dispatchEvent(new o.Event('change'));
   await wait(20);
@@ -188,6 +223,23 @@ const on = (w, sel) => {
   toggle(o, 'enabled');
   await wait(20);
   t('설정: 전체 끄기 → 저장·설정 흐림', b4.sync.enabled === false && q('main').classList.contains('off-all') && q('masterState').textContent === '꺼짐');
+
+  // ===== v11: 이전 버전 기본 숫자(70/45)를 저장한 사용자 → '보통'으로 보임(NCS.thresholds와 같은 규칙) =====
+  const bL = { sync: { slopCollapseThreshold: 70, slopBadgeThreshold: 45 }, local: { ...consent }, tabUrl: 'https://www.google.com/' };
+  const pL = await open('popup.html', bL);
+  t("팝업: 옛 기본값 70/45 → 강도 '보통'", on(pL, '#level [data-level="normal"]'));
+  const bO = { sync: { slopCollapseThreshold: 70, slopBadgeThreshold: 45 }, local: { ...consent } };
+  const oL = await open('options.html', bO);
+  t("설정: 옛 기본값 70/45 → 강도 '보통'(직접 설정 아님)", on(oL, '#levels [data-level="normal"]') && !oL.document.getElementById('customBox').classList.contains('show'));
+  t('설정: 강도 설명이 실제 동작과 맞음', /애매하면 표시만/.test(oL.document.querySelector('#levels [data-level="normal"]').textContent) &&
+    /좋은 글이 가끔 숨겨질 수/.test(oL.document.querySelector('#levels [data-level="strict"]').textContent));
+  const camp = oL.document.getElementById('campaignBadge');
+  t("설정: '캠페인 의심' 표시 토글(기본 켬)", !!camp && camp.checked === true && /같은 상품을 미는 글에 ‘캠페인 의심’ 표시/.test(camp.closest('label').textContent));
+  camp.checked = false;
+  camp.dispatchEvent(new oL.Event('change', { bubbles: true }));
+  await wait(20);
+  t("설정: '캠페인 의심' 끄기 → 저장", bO.sync.campaignBadge === false);
+  t('설정: 제휴 기준 문구', /AI·저품질 숨김 기준 이상일 때만 숨김/.test(oL.document.getElementById('affiliateHint').textContent));
 
   const b5 = { sync: {}, local: {} };
   const o2 = await open('options.html', b5);

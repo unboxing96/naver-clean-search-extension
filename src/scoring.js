@@ -68,6 +68,13 @@
         provided = true;
       }
     }
+    // v10: 블로그 정체성 — 블로그 이름·닉네임이 업체 실체(○○한의원·△△학원·□□렌탈…)면 셀프 홍보
+    const bi = NCS.blogIdentity(post.blog, cfg);
+    if (bi.entity) {
+      matches.push(`업체 운영 블로그(${bi.entity})`);
+      strength = 2;
+      provided = true;
+    }
     // 체험단 플랫폼 배너/추적 이미지 — 고지가 이미지로만 있는 협찬
     if (imgSrcs.some((src) => (cfg.SPONSOR_IMG_RE || []).some((re) => re.test(src)))) {
       matches.push('체험단 플랫폼 배너 이미지');
@@ -155,9 +162,11 @@
         }
       }
     }
+    // v10: 협찬·협업을 '제안/문의 받는' 문구("협찬해드리는", "협찬 문의 환영")는 약한 문구 판정에서 지운다
+    const tw = cfg.SPONSOR_OFFER_RE ? t.replace(cfg.SPONSOR_OFFER_RE, ' ') : t;
     const weakMatches = [];
     for (const kw of cfg.SPONSOR_WEAK) {
-      if (t.includes(kw)) {
+      if (tw.includes(kw)) {
         weakMatches.push(kw);
         if (strength < 1) strength = 1;
       }
@@ -168,15 +177,23 @@
     // 약한 문구는 공지 위치(앞/뒤 20%)에 있어야 인정
     let positional = false;
     if (weakMatches.length) {
-      const margin = Math.max(80, Math.ceil(t.length * 0.2));
-      const head = t.slice(0, margin);
-      const tail = t.slice(-margin);
+      const margin = Math.max(80, Math.ceil(tw.length * 0.2));
+      const head = tw.slice(0, margin);
+      const tail = tw.slice(-margin);
       positional = weakMatches.some((kw) => head.includes(kw) || tail.includes(kw));
     }
 
     let sponsored = false;
     if (strength === 2) {
       sponsored = true; // 강한 문구는 부정 문구가 있어도 유지(근거에 negation 표기)
+      // v10 버그 수정: 강한 근거가 제휴(수수료 링크)뿐이어도 공지 위치에 대가 제공 문구(협찬·체험단…)가
+      // 있으면 제공형. '제공받'은 수수료 고지("수수료를 제공받")와 겹치므로 이 승격에서 뺀다.
+      if (!provided && affiliate && !negation) {
+        const margin = Math.max(80, Math.ceil(tw.length * 0.2));
+        const head = tw.slice(0, margin);
+        const tail = tw.slice(-margin);
+        if (weakMatches.some((kw) => kw !== '제공받' && (head.includes(kw) || tail.includes(kw)))) provided = true;
+      }
     } else if (strength === 1) {
       sponsored = positional && !negation;
       if (sponsored) provided = true; // 약한 문구(협찬·체험단 등)는 전부 대가 제공 고지
@@ -435,12 +452,19 @@
 
     // 8-4-2) GPT 구분선(⸻) 잔재 — 스마트에디터에서 사람이 입력할 일 없는 문자
     const sepCnt = (text.match(/⸻/g) || []).length;
-    if (sepCnt >= 4) {
-      score += 30;
-      signals.push({ id: 'gpt_separator', pts: 30, detail: `⸻ ${sepCnt}회` });
-    } else if (sepCnt >= 2) {
-      score += 18;
-      signals.push({ id: 'gpt_separator', pts: 18, detail: `⸻ ${sepCnt}회` });
+    if (sepCnt >= 2) {
+      // v10: ⸻와 마크다운 볼드(**)가 함께 남아 있으면 GPT 답변 통째 붙여넣기 — +25 추가(fresh2/0-12)
+      const combo = mdCount >= 2 ? 25 : 0;
+      const pts = (sepCnt >= 4 ? 30 : 18) + combo;
+      score += pts;
+      signals.push({ id: 'gpt_separator', pts, detail: `⸻ ${sepCnt}회${combo ? ' + ** 동반' : ''}` });
+    }
+
+    // 8-4-2-1) v10: 생성 프롬프트 잔재("[사진 29, 30: …]", "[주제 : …]")
+    if (cfg.SLOP_PROMPT_RE && cfg.SLOP_PROMPT_RE.test(text)) {
+      const pts = cfg.SLOP_PROMPT_PTS || 25;
+      score += pts;
+      signals.push({ id: 'prompt_residue', pts });
     }
 
     // 8-4-3) 한자 숫자 단위 잔재("400万") — 기계 생성/번역 흔적
@@ -523,9 +547,10 @@
   NCS.judgePost = function judgePost(post, rss, cfg) {
     cfg = cfg || NCS;
     const sp = NCS.detectSponsored(
-      { text: post.spText || post.text, imgSrcs: post.imgSrcs, linkHrefs: post.linkHrefs },
+      { text: post.spText || post.text, imgSrcs: post.imgSrcs, linkHrefs: post.linkHrefs, blog: post.blog },
       cfg
     );
+    const bi = NCS.blogIdentity(post.blog, cfg);
     const sl = NCS.scoreSlop(
       {
         text: post.text,
@@ -537,6 +562,7 @@
       },
       cfg
     );
+    const m = NCS.V2_MODEL;
     return {
       t: Date.now(),
       v: cfg.VERSION,
@@ -546,8 +572,206 @@
       sp: { sponsored: sp.sponsored, kind: sp.kind, matches: sp.matches.slice(0, 3), negation: sp.negation },
       sl: { score: sl.score, signals: sl.signals },
       rss: rss ? { ppd: rss.postsPerDay, cats: rss.categoryCount } : null,
+      // v10: 페이지 단위 캠페인 신호용 정규화 링크 대상(작은 문자열 배열)
+      ct: NCS.campaignTargets(post.linkHrefs, cfg),
+      // v10: 블로그 정체성(업체 이름 표지·소개글 연락처) — 업체 이름은 sp에 이미 반영, phone은 V2 특징으로만
+      bi: bi.entity || bi.phone ? bi : null,
+      // v10: 학습형 점수(도전자). 모델이 없으면 null — 판정에는 decideVerdict가 설정에 따라 고른다
+      v2: m ? { score: NCS.scoreV2(NCS.v2Features(post, rss, sp, sl, cfg), m), mv: m.version } : null,
     };
   };
+
+  /**
+   * v10: 블로그 정체성. blog = extractPost(...).blog = {name, nick, intro}
+   * @returns {{entity: string|null, phone: boolean}}
+   *   entity: 블로그 이름·닉네임의 업체 실체 접미사(셀프 홍보 근거), phone: 소개글에 연락처(배지 수준)
+   */
+  NCS.blogIdentity = function blogIdentity(blog, cfg) {
+    cfg = cfg || NCS;
+    if (!blog) return { entity: null, phone: false };
+    const nn = `${blog.name || ''} ${blog.nick || ''}`;
+    const m = cfg.BLOG_ENTITY_RE ? nn.match(cfg.BLOG_ENTITY_RE) : null;
+    return {
+      entity: m ? m[1] || m[2] || m[0] : null,
+      phone: !!(cfg.BLOG_PHONE_RE && cfg.BLOG_PHONE_RE.test(blog.intro || '')),
+    };
+  };
+
+  /* ---------------- v10: 페이지 단위 캠페인 신호 ----------------
+   * 같은 검색 결과 페이지에서 서로 다른 블로거 2명+가 같은 상품 ID·같은 업체 사이트로 링크한 글에
+   * '캠페인 의심' 표시(배지 수준 — 절대 숨기지 않는다).
+   */
+  /** 본문 링크 → 정규화한 링크 대상 목록(중복 없음, 최대 20개) */
+  NCS.campaignTargets = function campaignTargets(hrefs, cfg) {
+    cfg = cfg || NCS;
+    const out = new Set();
+    for (const h of hrefs || []) {
+      let u;
+      try {
+        u = new URL(h, 'https://blog.naver.com');
+      } catch (e) {
+        continue;
+      }
+      const host = u.hostname.replace(/^www\.|^m\./, '').toLowerCase();
+      const pm = u.pathname.match(/\/products\/(\d{6,})/);
+      if (/naver\.com$/.test(host) && pm) {
+        out.add('nprod:' + pm[1]);
+        const s = u.pathname.split('/')[1];
+        if (s && s !== 'main') out.add('nstore:' + host + '/' + s);
+        continue;
+      }
+      const cp = u.searchParams.get('channelProductNo');
+      if (cp) {
+        out.add('nprod:' + cp);
+        continue;
+      }
+      if (/^(smartstore|brand)\.naver\.com$/.test(host)) {
+        const s = u.pathname.split('/')[1];
+        if (s && s !== 'main') out.add('nstore:' + host + '/' + s);
+        continue;
+      }
+      if (cfg.CAMPAIGN_IGNORE_HOST_RE && cfg.CAMPAIGN_IGNORE_HOST_RE.test(host)) continue;
+      if (cfg.CAMPAIGN_SHORT_HOST_RE && cfg.CAMPAIGN_SHORT_HOST_RE.test(host)) {
+        out.add('short:' + host + u.pathname);
+        continue;
+      }
+      if (/coupang\.com$/.test(host)) {
+        const cm = u.pathname.match(/products\/(\d+)/);
+        if (cm) out.add('coupang:' + cm[1]);
+        continue;
+      }
+      if (cfg.CAMPAIGN_BIG_MALL_RE && cfg.CAMPAIGN_BIG_MALL_RE.test(host)) continue;
+      out.add('host:' + host);
+    }
+    return [...out].slice(0, 20);
+  };
+
+  /**
+   * 한 검색 결과 페이지의 글들 → 캠페인 의심 표시.
+   * @param {Array<{key:string, blogId:string, ct:string[]}>} entries  ct = judgePost(...).ct
+   * @returns {Object<string, {targets:string[], others:number}>}  표시할 글의 key만 담는다.
+   *   targets: 다른 블로거와 공유한 링크 대상, others: 같은 대상을 공유한 다른 블로거 수(최댓값)
+   */
+  NCS.campaignMarks = function campaignMarks(entries, cfg) {
+    cfg = cfg || NCS;
+    const min = cfg.CAMPAIGN_MIN_BLOGGERS || 2;
+    const owners = new Map();
+    for (const e of entries || []) {
+      if (!e || !e.blogId) continue;
+      for (const t of e.ct || []) {
+        if (!owners.has(t)) owners.set(t, new Set());
+        owners.get(t).add(e.blogId);
+      }
+    }
+    const out = {};
+    for (const e of entries || []) {
+      if (!e || !e.blogId) continue;
+      const hit = (e.ct || []).filter((t) => owners.get(t).size >= min);
+      if (!hit.length) continue;
+      out[e.key] = { targets: hit, others: Math.max(...hit.map((t) => owners.get(t).size - 1)) };
+    }
+    return out;
+  };
+
+  /* ---------------- v10: 학습형 점수기(V2, 도전자) ----------------
+   * 손 가중치 신호 점수 + 값싼 텍스트 통계를 로지스틱 회귀로 합친다. 가중치는 test/e2e/train_v2.js가
+   * 공개 라벨 코퍼스로 학습해 아래 <v2-model> 블록에 써 넣는다(서버·네트워크 없음, 판정은 전부 브라우저 안).
+   */
+  const cnt = (s, re) => (s.match(re) || []).length;
+  NCS.v2Features = function v2Features(post, rss, sp, sl, cfg) {
+    cfg = cfg || NCS;
+    const t = post.text || '';
+    const b = post.bodyText || t;
+    const title = post.title || '';
+    const k = Math.max(t.length, 200) / 1000;
+    const f = {};
+    const sig = {};
+    for (const s of (sl && sl.signals) || []) sig[s.id] = (sig[s.id] || 0) + s.pts;
+    for (const id of Object.keys(NCS.SIGNAL_LABELS)) f['sig_' + id] = (sig[id] || 0) / 30;
+    f.damp = sig.experience_damp !== undefined || ((sl && sl.signals) || []).some((s) => s.id === 'experience_damp') ? 1 : 0;
+    f.too_short = t.length < 200 ? 1 : 0;
+    f.loglen = Math.log(Math.max(t.length, 50));
+    f.img_per_k = Math.log1p((post.imageCount || 0) / k);
+    f.has_rss = rss ? 1 : 0;
+    f.ppd = rss ? Math.log1p(rss.postsPerDay || 0) : 0;
+    f.exp_strong = (cfg.EXPERIENCE_STRONG || []).filter((m) => t.includes(m)).length;
+    f.exp_weak = (cfg.EXPERIENCE_WEAK || []).filter((m) => t.includes(m)).length;
+    const formal = cnt(t, /니다(?=[\s.,!?)])/g);
+    const casual = cnt(t, /[요죠](?=[\s.,!?~)])/g);
+    f.formal_k = Math.log1p(formal / k);
+    f.casual_k = Math.log1p(casual / k);
+    f.formal_ratio = formal / (formal + casual + 1);
+    f.plain_k = Math.log1p(Math.max(0, cnt(t, /[가-힣]다(?=[\s.,!?)])/g) - formal) / k);
+    f.emoji_k = Math.log1p(cnt(t, /\p{Extended_Pictographic}/gu) / k);
+    f.hashtag = Math.log1p(cnt(t, /#[^\s#]+/g));
+    f.numbered = Math.log1p(cnt(t, /\d{1,2}\.\s?[가-힣]/g));
+    f.price = Math.log1p(cnt(t, /\d{1,3}(,\d{3})+원|\d+(만|천)\s?원/g));
+    f.question_k = Math.log1p(cnt(t, /\?/g) / k);
+    f.title_len = Math.log1p(title.length);
+    f.title_listicle = cfg.SLOP_LISTICLE_TITLE_RE && cfg.SLOP_LISTICLE_TITLE_RE.test(title) ? 1 : 0;
+    f.title_kw_seps = Math.log1p(cnt(title, /[|,/]/g));
+    const bk = Math.max(b.length, 1) / 1000 + 0.5;
+    (cfg.STYLE_AI || []).forEach((s, i) => (f['ai' + i] = Math.log1p(cnt(b, s.re) / bk)));
+    (cfg.STYLE_HUMAN || []).forEach((s, i) => (f['hu' + i] = cnt(b, s.re) >= (s.min || 1) ? 1 : 0));
+    const links = post.linkHrefs || [];
+    f.links = Math.log1p(links.length);
+    f.ext_links = Math.log1p(links.filter((h) => !/naver\.com/.test(h)).length);
+    f.short_links = Math.log1p(links.filter((h) => (cfg.SHORTLINK_RE || []).some((re) => re.test(h))).length);
+    f.sp_aff = sp && sp.kind === 'affiliate' ? 1 : 0;
+    f.sp_weak = sp && !sp.sponsored && sp.strength === 1 ? 1 : 0;
+    const bi = NCS.blogIdentity(post.blog, cfg);
+    f.blog_entity = bi.entity ? 1 : 0;
+    f.blog_phone = bi.phone ? 1 : 0;
+    const sents = cnt(t, /[.!?](\s|$)/g);
+    f.sentences_k = Math.log1p(sents / k);
+    f.avg_sent = Math.log1p(t.length / (sents + 1));
+    return f;
+  };
+  /** 특징 → 0~100 점수(문제글일 확률×100). 모델에 없는 특징은 무시, 모델에 있는데 없는 특징은 평균값 취급 */
+  NCS.scoreV2 = function scoreV2(f, model) {
+    model = model || NCS.V2_MODEL;
+    if (!model) return null;
+    let z = model.bias;
+    for (let i = 0; i < model.features.length; i++) {
+      const v = f[model.features[i]];
+      if (v === undefined || !isFinite(v)) continue;
+      z += model.weights[i] * ((v - model.mean[i]) / model.std[i]);
+    }
+    return Math.round(100 / (1 + Math.exp(-z)));
+  };
+
+  /**
+   * v10: 판정 객체(judgePost 결과) + 설정 → 카드 상태. 콘텐츠 스크립트용 진입점.
+   *  - o.judgeModel === 'v2'이고 판정에 같은 버전의 v2 점수가 있으면 학습형 점수·모델 임계값을 쓴다
+   *    (필터 강도 프리셋은 손 점수 전용 — v2는 모델에 고정된 보수적 임계값만 쓴다)
+   *  - mark(campaignMarks 결과의 해당 글 항목)가 있으면 '표시'를 '배지(campaign)'로만 올린다. 숨김은 절대 안 함.
+   * @returns decide 결과 + {scorer, score, collapse, campaign?}
+   */
+  NCS.decideVerdict = function decideVerdict(v, o, mark) {
+    v = v || {};
+    const m = NCS.V2_MODEL;
+    let d;
+    if (o.judgeModel === 'v2' && m && v.v2 && v.v2.mv === m.version && typeof v.v2.score === 'number') {
+      d = NCS.decide(v.sp, { score: v.v2.score }, { ...o, collapse: m.thresholds.hide, badge: m.thresholds.badge, affCut: m.thresholds.aff });
+      d = { ...d, scorer: 'v2', score: v.v2.score, collapse: m.thresholds.hide };
+    } else {
+      const sl = v.sl || { score: 0 };
+      d = NCS.decide(v.sp, sl, o);
+      d = { ...d, scorer: 'hand', score: sl.score || 0, collapse: o.collapse };
+    }
+    const D = NCS.DEFAULT_SETTINGS || {};
+    const campaignOn = (o.campaignBadge === undefined ? D.campaignBadge : o.campaignBadge) !== false;
+    if (mark && campaignOn) {
+      if (d.state === 'shown') return { ...d, state: 'badged', kind: 'campaign', campaign: mark };
+      d = { ...d, campaign: mark };
+    }
+    // (소개글 연락처 → '업체 운영 블로그' 배지는 측정 후 기각: 미탐 −2에 유용한 전문가 글 1건 배지. V2 특징으로만 쓴다)
+    return d;
+  };
+
+  // <v2-model> test/e2e/train_v2.js가 생성 — 손으로 고치지 말 것
+  NCS.V2_MODEL = {"version":"v2-5e0d2b71","trainedOn":["corpus","corpus_val","corpus_final","corpus_fresh","corpus_fresh2","corpus_fresh3","corpus_fresh4","corpus_fresh5","corpus_fresh6","corpus_fresh7","corpus_fresh8","corpus_fresh9","corpus_fresh10","corpus_fresh11"],"n":1193,"lambda":3,"features":["sig_boilerplate","sig_stuffing","sig_no_experience","sig_persona_only","sig_low_experience","sig_few_photos","sig_uniform_register","sig_formal_dominant","sig_md_residue","sig_llm_structure","sig_copied_media","sig_hotlinked_photos","sig_translated_mix","sig_photo_click","sig_ad_copy","sig_placeholder_residue","sig_manuscript_residue","sig_gpt_separator","sig_prompt_residue","sig_hanja_residue","sig_pseudo_authority","sig_search_cta","sig_engage_begging","sig_price_listing","sig_farm_volume","sig_ai_style","sig_human_voice","damp","loglen","img_per_k","has_rss","ppd","exp_strong","exp_weak","formal_k","casual_k","formal_ratio","plain_k","emoji_k","hashtag","numbered","price","question_k","title_len","title_listicle","title_kw_seps","ai0","ai1","ai2","ai3","ai4","ai5","hu0","hu1","hu2","hu3","hu4","hu5","hu6","links","ext_links","short_links","sp_aff","sp_weak","blog_entity","blog_phone","sentences_k","avg_sent"],"mean":[0.0581,0.18,0.237,0.0925,0.0415,0.0142,0.0341,0.0293,0.0145,0.1724,0.0063,0.0014,0.0624,0.0007,0.0101,0.0017,0.0006,0.0024,0.0014,0.0003,0.0007,0.0037,0.0034,0.0469,0.3231,0.5949,-0.1559,0.3697,7.9036,1.7899,0.9966,1.0231,1.5298,0.8944,1.5136,1.8526,0.3968,0.968,0.7476,1.1564,0.7701,0.7918,0.5587,3.6453,0.1727,0.3006,0.434,0.1138,0.2494,0.1385,0.1262,0.0555,0.223,0.1475,0.1324,0.1668,0.2724,0.114,0.0377,0.8952,0.4784,0.2225,0.1542,0.0042,0.0402,0.0285,2.5949,4.3912],"std":[0.138,0.1545,0.4063,0.202,0.0617,0.0832,0.101,0.0834,0.0969,0.3182,0.0557,0.0341,0.1831,0.0164,0.0702,0.0258,0.0193,0.0604,0.0341,0.0096,0.0134,0.0382,0.0333,0.1215,0.4222,0.3919,0.262,0.4827,0.4005,0.6837,0.0578,0.798,2.0674,0.942,0.9598,0.9344,0.3329,0.6531,0.8797,1.3085,0.9288,1.0315,0.4954,0.2674,0.378,0.4235,0.4331,0.1972,0.2823,0.2563,0.2536,0.1376,0.4162,0.3546,0.339,0.3728,0.4452,0.3178,0.1905,0.9127,0.8001,0.6137,0.3612,0.0646,0.1965,0.1664,0.5851,0.6683],"weights":[-0.017,0.0087,0.1907,-0.0003,0.0407,-0.1192,0.0171,0.0324,-0.0017,0.1482,0.0818,0.0644,0.0691,-0.1192,0.026,0.0636,0.0697,0.1099,0.1742,0.0319,0.0907,-0.035,-0.0245,0.1044,0.4239,0.1415,0.0486,-0.2297,-0.1624,-0.5306,-0.163,0.5381,-0.2309,-0.3436,-0.1212,0.0311,0.0482,-0.1081,-0.1176,0.1733,-0.0729,-0.0926,0.1178,-0.0152,0.311,0.004,0.2339,0.0484,-0.0127,0.3394,0.1702,-0.0251,-0.2014,-0.0752,-0.024,-0.0842,-0.044,-0.0248,-0.0465,-0.0194,0.0317,-0.0076,0.2559,0.0127,-0.0286,-0.0507,0.0196,-0.0256],"bias":0.3359,"thresholds":{"hide":82,"aff":39,"badge":49}};
+  // </v2-model>
 
   /**
    * 자동 판정 → 카드 상태(사용자 표시·블로그 목록은 호출부에서 먼저 처리).
@@ -573,7 +797,10 @@
     if (kind === 'affiliate' && opt('filterAffiliate') !== false) {
       // 품질 모드: 제휴 링크가 있어도 내용이 좋은 후기는 살리고(‘제휴 링크’ 표시),
       // 저품질 의심(배지 점수 이상)일 때만 숨긴다
-      if (opt('affiliateMode') === 'hide' || score >= o.badge) return { state: 'hidden', kind: 'affiliate' };
+      // v10: 제휴 링크 자체는 숨김 근거가 아니다 — 다른 글과 같은 접기 점수(collapse)에서만 숨긴다
+      // (v9는 배지 점수 45에서 숨겨 hold1/2의 괜찮은 제휴 후기 6/17을 숨겼다). 학습형 점수기는 affCut을 따로 둔다.
+      const affCut = o.affCut !== undefined ? o.affCut : o.collapse;
+      if (opt('affiliateMode') === 'hide' || score >= affCut) return { state: 'hidden', kind: 'affiliate' };
       return { state: 'badged', kind: 'affiliate' };
     }
     if (slopHide) return { state: 'hidden', kind: 'slop' };
@@ -585,11 +812,12 @@
   NCS.thresholds = function thresholds(S) {
     const D = NCS.DEFAULT_SETTINGS;
     let level = S.filterLevel;
-    if (!level)
-      level =
-        S.slopCollapseThreshold === D.slopCollapseThreshold && S.slopBadgeThreshold === D.slopBadgeThreshold
-          ? 'normal'
-          : 'custom';
+    // v10: 이전 버전 기본 숫자(70/45)를 그대로 저장한 사용자도 'normal'(새 기본)로 본다
+    const isDefault = (c, b) =>
+      [{ collapse: D.slopCollapseThreshold, badge: D.slopBadgeThreshold }, ...(NCS.LEGACY_DEFAULT_THRESHOLDS || [])].some(
+        (x) => Number(c) === x.collapse && Number(b) === x.badge
+      );
+    if (!level) level = isDefault(S.slopCollapseThreshold, S.slopBadgeThreshold) ? 'normal' : 'custom';
     if (level === 'custom')
       return { level, collapse: Number(S.slopCollapseThreshold), badge: Number(S.slopBadgeThreshold) };
     const p = NCS.FILTER_LEVELS[level] || NCS.FILTER_LEVELS.normal;
@@ -618,6 +846,8 @@
     placeholder_residue: '이미지 자리표시 캡션 잔재(생성문)',
     manuscript_residue: '원고 지시문 잔재(배포 원고)',
     gpt_separator: 'GPT 구분선(⸻) 잔재',
+    prompt_residue: '생성 프롬프트 잔재([사진 N: …]·[주제 : …])',
+    campaign_suspect: '같은 상품·업체 링크를 다른 블로거도 공유(캠페인 의심)',
     hanja_residue: '한자 숫자 단위 잔재(기계 생성)',
     pseudo_authority: '유사 권위 섹션(정보 슬롭 템플릿)',
     search_cta: '즉시 검색/구매 유도 문구',

@@ -92,8 +92,33 @@
     const og = doc.querySelector('meta[property="og:title"]');
     const title = (og && og.getAttribute('content')) || doc.title || '';
 
-    return { text, bodyText, spText, imageCount, title: title.trim(), imgSrcs, linkHrefs };
+    return { text, bodyText, spText, imageCount, title: title.trim(), imgSrcs, linkHrefs, blog: blogMeta(doc, html) };
   };
+
+  /**
+   * v10: 블로그 정체성(본문 밖) — 블로그 이름·닉네임·소개글. 같은 글 HTML에 이미 들어 있다
+   * (og:site_name "네이버 블로그 | 이름", naverblog:nickname, 페이지 JSON의 introduction).
+   * 업체가 운영하는 블로그는 여기서 스스로 밝히는 경우가 많다(판정은 scoring.js NCS.blogIdentity).
+   */
+  function blogMeta(doc, html) {
+    const meta = (p) => {
+      const m = doc.querySelector(`meta[property="${p}"]`);
+      return ((m && m.getAttribute('content')) || '').replace(/\s+/g, ' ').trim();
+    };
+    const name = meta('og:site_name').replace(/^네이버\s?블로그\s*\|\s*/, '').slice(0, 80);
+    const nick = meta('naverblog:nickname').slice(0, 40);
+    let intro = '';
+    const m = /\\?"introduction\\?"\s*:\s*\\?"((?:[^"\\]|\\.){0,600}?)\\?"/.exec(html || '');
+    if (m)
+      intro = m[1]
+        .replace(/\\+u([0-9a-fA-F]{4})/g, (x, c) => String.fromCharCode(parseInt(c, 16)))
+        .replace(/\\+[nrt]/g, ' ')
+        .replace(/\\+(.)/g, '$1')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .slice(0, 300);
+    return { name, nick, intro };
+  }
 
   /**
    * RSS XML → [{ title, category, pubDate: Date }]

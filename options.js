@@ -3,7 +3,7 @@
   'use strict';
   const D = NCS.DEFAULT_SETTINGS;
   const $ = (id) => document.getElementById(id);
-  const bools = ['enabled', 'hideAds', 'filterSponsored', 'filterAffiliate', 'filterSlop', 'showPageSummary', 'useRss', 'debug'];
+  const bools = ['enabled', 'hideAds', 'filterSponsored', 'filterAffiliate', 'filterSlop', 'showPageSummary', 'campaignBadge', 'useRss', 'debug'];
   const lists = ['allowBlogs', 'blockBlogs'];
   const isDev = !('update_url' in chrome.runtime.getManifest()); // 스토어 설치본에는 update_url이 있다
   let S = { ...D };
@@ -23,14 +23,18 @@
       toast(msg || '저장했어요 — 열린 검색 화면에도 바로 반영돼요');
     });
   }
+  // 강도: filterLevel이 비어 있으면 저장된 숫자가 기본값(또는 이전 버전 기본값 70/45 — 자동 이전)일 때 '보통'.
+  // scoring.js NCS.thresholds와 같은 규칙(이 화면은 config.js만 불러온다)
   const levelOf = (s) =>
     s.filterLevel ||
-    (s.slopCollapseThreshold === D.slopCollapseThreshold && s.slopBadgeThreshold === D.slopBadgeThreshold
+    ([{ collapse: D.slopCollapseThreshold, badge: D.slopBadgeThreshold }, ...(NCS.LEGACY_DEFAULT_THRESHOLDS || [])].some(
+      (x) => Number(s.slopCollapseThreshold) === x.collapse && Number(s.slopBadgeThreshold) === x.badge
+    )
       ? 'normal'
       : 'custom');
 
   const AFF_HINT = {
-    quality: '내용이 괜찮으면 ‘제휴 링크’ 표시만 달고 보여 줘요 (권장)',
+    quality: 'AI·저품질 숨김 기준 이상일 때만 숨김 — 그 아래는 ‘제휴’ 표시만 달아요 (권장)',
     hide: '제휴 링크 글은 내용과 상관없이 모두 숨겨요',
   };
   function setRadio(groupId, value) {
@@ -170,25 +174,27 @@
       void chrome.runtime.lastError;
       const st = (o && o['ncs:stats']) || {};
       const n = (x) => (x || 0).toLocaleString('ko-KR');
-      const total =
-        (st.ads || 0) + (st.sponsored || 0) + (st.affiliate || 0) + (st.slop || 0) + (st.mine || 0) + (st.blocked || 0);
-      const cell = (cls, v, label) => `<div class="kind ${cls}"><b>${n(v)}</b><span>${label}</span></div>`;
-      const foot = [`직접 숨김 ${n((st.mine || 0) + (st.blocked || 0))}`, `표시만 한 글 ${n(st.badged)}`];
-      if (st.checked) foot.push(`살펴본 글 ${n(st.checked)}`);
+      // 숫자 규칙은 팝업과 같다: 글 N건 숨김(협찬+제휴+AI·저품질+직접 숨김) · 광고 M곳
+      const posts = (st.sponsored || 0) + (st.affiliate || 0) + (st.slop || 0) + (st.mine || 0) + (st.blocked || 0);
+      const ico = (id) => `<svg class="ico" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+      const cell = (cls, icon, v, label) =>
+        `<div class="kind ${cls}"><span class="row1">${ico(icon)}<b>${n(v)}</b></span><span>${label}</span></div>`;
+      const foot = [`직접 숨김 ${n((st.mine || 0) + (st.blocked || 0))}건`, `표시만 단 글 ${n(st.badged)}건`];
+      if (st.checked) foot.push(`살펴본 글 ${n(st.checked)}건`);
       $('stats').innerHTML =
-        `<div class="stats-head"><div class="big">지금까지 <b>${n(total)}</b>건 걸러냈어요</div></div>` +
+        `<div class="stats-head"><div class="big">누적: 글 <b>${n(posts)}</b>건 숨김 · 광고 <b>${n(st.ads)}</b>곳</div></div>` +
         '<div class="kinds">' +
-        cell('ads', st.ads, '네이버 광고') +
-        cell('sponsored', st.sponsored, '협찬·체험단') +
-        cell('affiliate', st.affiliate, '제휴 링크') +
-        cell('slop', st.slop, 'AI·저품질') +
+        cell('k-ad', 'ad', st.ads, '광고') +
+        cell('k-sp', 'gift', st.sponsored, '협찬') +
+        cell('k-af', 'link', st.affiliate, '제휴') +
+        cell('k-ai', 'warn', st.slop, 'AI·저품질') +
         '</div>' +
         `<div class="stats-foot">${foot.join(' · ')}</div>`;
     });
     if (chrome.storage.local.getBytesInUse) {
       chrome.storage.local.getBytesInUse(null, (b) => {
         void chrome.runtime.lastError;
-        $('storage').textContent = `저장 공간 ${(b / 1048576).toFixed(1)}MB / 10MB — 오래된 판정은 자동으로 정리됩니다`;
+        $('storage').textContent = `저장 공간 ${(b / 1048576).toFixed(1)}MB / 10MB — 오래된 판정은 자동으로 정리돼요`;
       });
     }
   }
@@ -227,14 +233,14 @@
       const n = Object.keys(m).length;
       $('fbinfo').textContent = n
         ? `숨기기 ${c.hide}건 · 괜찮은 글 ${c.good}건`
-        : '아직 없어요 — 검색 결과 카드에 마우스를 올리면 버튼이 나타나요';
+        : '아직 없어요 — 검색 결과 카드 오른쪽 위 ⋯ 메뉴에서 표시할 수 있어요';
     });
     if (!isDev) return;
     chrome.storage.local.get('ncs:lastFlush', (o) => {
       void chrome.runtime.lastError;
       const f = o && o['ncs:lastFlush'];
       if (!f) {
-        $('fbsync').textContent = '자동 동기화 기록 없음 — 호스트 등록 전이거나 표시한 글이 아직 없습니다';
+        $('fbsync').textContent = '자동 동기화 기록 없음 — 호스트 등록 전이거나 표시한 글이 아직 없어요';
         return;
       }
       const when = new Date(f.t).toLocaleString('ko-KR');
