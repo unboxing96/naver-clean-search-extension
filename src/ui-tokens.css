@@ -5,9 +5,10 @@
  *      광고      speaker  초록 회색   --ncs-cat-ad-*
  *      협찬      gift     주황        --ncs-cat-sp-*
  *      제휴      link     파랑 회색   --ncs-cat-af-*
- *      AI·저품질 warning  보라        --ncs-cat-ai-*
+ *      AI·저품질 warning  회보라      --ncs-cat-ai-*
  *    -fg 는 글자·아이콘, -bg 는 칩·타일 바탕. 색만으로 뜻을 전하지 않는다(아이콘·이름을 항상 함께).
- *  - 브랜드 초록(--ncs-accent)은 우리 컨트롤(스위치·주 버튼·선택 상태)에만 쓴다.
+ *  - 분류 색은 작은 칩·아이콘 배지에만 쓴다. 건수 타일·통계처럼 큰 면은 중립(--ncs-soft)으로 둔다.
+ *  - 브랜드 초록(--ncs-accent)은 우리 컨트롤(스위치·주 버튼·선택 상태)에만 쓴다. 검색 화면(content.css)의 --ncs-brand 와 같은 값.
  *    글자로 쓸 땐 --ncs-accent-text (밝은 바탕 4.5:1 이상).
  *  - 글자색은 모두 WCAG AA(4.5:1) 이상. 측정값(라이트 / 다크):
  *      ink on surface 15.8 / 14.0      sub on surface 5.85 / 7.35     sub on soft 5.41 / 6.52
@@ -32,19 +33,19 @@
   --ncs-control-off: #7d8791; /* 꺼진 스위치 트랙·입력칸 테두리(3:1) */
   --ncs-knob: #ffffff;
 
-  --ncs-accent: #00873c;      /* 우리 컨트롤 채움 */
-  --ncs-accent-hover: #007333;
-  --ncs-accent-text: #007333; /* 초록 글자 */
-  --ncs-accent-soft: #e6f4ec;
+  --ncs-accent: #2e6b4f;      /* 우리 컨트롤 채움 */
+  --ncs-accent-hover: #245740;
+  --ncs-accent-text: #2e6b4f; /* 초록 글자 */
+  --ncs-accent-soft: #e8f3ed;
   --ncs-on-accent: #ffffff;
   --ncs-danger: #b3261e;
-  --ncs-focus: #00873c;
+  --ncs-focus: #2e6b4f;
   --ncs-shadow: 0 1px 2px rgba(16, 24, 32, .05), 0 1px 6px rgba(16, 24, 32, .04);
 
   --ncs-cat-ad-fg: #3d5c4a;  --ncs-cat-ad-bg: #e9f0ec;   /* 네이버 광고 — 초록 회색 */
   --ncs-cat-sp-fg: #94461c;  --ncs-cat-sp-bg: #fdf0e8;   /* 협찬·체험단 — 주황 */
   --ncs-cat-af-fg: #3e5468;  --ncs-cat-af-bg: #e8eef4;   /* 제휴 링크 — 파랑 회색 */
-  --ncs-cat-ai-fg: #6b46c1;  --ncs-cat-ai-bg: #f3effd;   /* AI·저품질 — 보라 */
+  --ncs-cat-ai-fg: #5b4a8a;  --ncs-cat-ai-bg: #efedf6;   /* AI·저품질 — 회보라(튀지 않게 채도를 낮춤) */
   --ncs-cat-me-fg: #5c6670;  --ncs-cat-me-bg: #eef0f2;   /* 직접 숨김·차단(분류 아님, 중립) */
 }
 @media (prefers-color-scheme: dark) {
@@ -70,7 +71,7 @@
     --ncs-cat-ad-fg: #a3cfb5;  --ncs-cat-ad-bg: #1f2b25;
     --ncs-cat-sp-fg: #f2b48c;  --ncs-cat-sp-bg: #3a281e;
     --ncs-cat-af-fg: #b4c6d8;  --ncs-cat-af-bg: #243039;
-    --ncs-cat-ai-fg: #c4b2f5;  --ncs-cat-ai-bg: #2a2340;
+    --ncs-cat-ai-fg: #beb4dc;  --ncs-cat-ai-bg: #29263a;
     --ncs-cat-me-fg: #a4adb6;  --ncs-cat-me-bg: #2c3137;
   }
 }
