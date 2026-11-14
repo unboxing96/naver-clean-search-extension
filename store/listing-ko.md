@@ -1,4 +1,4 @@
-# 크롬 웹스토어 등록 자료 — 클린 검색 v1.0.0
+# 크롬 웹스토어 등록 자료 — 클린 검색 v1.1.0
 
 개발자 대시보드(https://chrome.google.com/webstore/devconsole) 각 탭에 그대로 붙여 넣는 원문.
 심사자에게 보이는 칸(단일 목적·권한 사유·테스트 안내)은 영어로 쓰고 한국어 번역을 함께 둔다.
@@ -29,7 +29,7 @@
 ■ 이렇게 써요
 1. 설치하면 열리는 화면에서 ‘동의하고 시작’을 한 번 누르고, 평소처럼 네이버에서 검색하면 됩니다. 따로 설정할 것은 없습니다.
 2. 검색 화면 왼쪽 아래 '글 N건 숨김 · 보기'를 누르면 숨긴 글이 이유와 함께 흐리게 다시 보입니다.
-3. 잘못 숨긴 글은 '괜찮은 글이에요'로 풀고, 거슬리는 글은 카드 위 '숨기기', 블로그째 싫다면 '블로그 차단'으로 바로 숨깁니다.
+3. 잘못 숨긴 글은 '괜찮은 글이에요'로 풀고, 거슬리는 글은 카드 오른쪽 위 '⋯' 메뉴의 '숨기기', 블로그째 싫다면 '블로그 차단'으로 바로 숨깁니다.
 4. 필터 강도는 약하게·보통·강하게 중에서 고를 수 있고, 바꾸면 새로고침 없이 바로 적용됩니다.
 
 ■ 개인정보
@@ -39,7 +39,7 @@
 • 네트워크 요청은 판정할 블로그 글을 네이버 블로그에서 받아 오는 것뿐입니다(로그인 정보는 보내지 않음).
 
 ■ 정확도
-판정 규칙을 만들 때 쓰지 않은 새 주제(캠핑 의자·세탁기·도쿄 여행 등 16개)의 블로그 글 192건으로 따로 검증했을 때, 협찬·AI·저품질 글 10건 중 약 7건을 숨겼고, 괜찮은 글 34건 중 32건은 그대로 보였습니다.
+판정 규칙을 만들 때 쓰지 않은 새 주제(제습기·교토 여행·전기면도기·제주 카페 등 16개)에서, 규칙을 만들 때 한 번도 보지 않은 블로거의 글 174건으로 따로 검증했습니다. 협찬·AI·저품질 글 103건 중 44건을 숨기고 39건에는 의심 표시를 붙였으며, 괜찮은 글 71건은 한 건도 숨기지 않았습니다. 좋은 글을 잘못 숨기지 않는 쪽을 우선해, 확실할 때만 숨기고 애매하면 표시만 답니다.
 자동 판정이라 틀릴 수 있습니다. 숨긴 글은 언제든 다시 볼 수 있고, '괜찮은 글이에요'를 누르면 다시 숨기지 않습니다.
 
 ■ 알아두세요
@@ -137,7 +137,7 @@ No account or login is needed.
 2. Wait 1-2 seconds. Ad sections (파워링크) disappear, and blog results judged as sponsored, low-quality affiliate-link posts, or AI-generated/low-quality are hidden; acceptable affiliate-link reviews stay visible with a "제휴 링크" (affiliate link) badge. A small pill at the bottom-left shows "글 N건 숨김 · 보기" (N posts hidden · show).
 3. Click "보기" (show): hidden posts reappear dimmed with the reason (e.g. "협찬·체험단 글" = sponsored, "제휴 링크 글" = affiliate links, "AI·저품질 의심" = suspected AI/low-quality). "괜찮은 글이에요" (this post is fine) restores a post.
 4. Click the toolbar icon: the popup shows how many items were hidden on this page by category (광고 ads / 협찬 sponsored / 제휴 affiliate / AI·저품질 low-quality), the four category toggles, and filter strength (약하게/보통/강하게 = lenient/normal/strict); changes apply immediately. "숨긴 글 목록" lists hidden posts with reasons.
-5. Hover a result card to see 숨기기(hide) / 괜찮은 글(this is fine) / 블로그 차단(block blog) buttons.
+5. Each result card has a small "⋯" button at the top right; it opens a menu with 숨기기(hide) / 괜찮은 글(this is fine) / 블로그 차단(block blog).
 All processing happens locally; the only network requests are to Naver blog pages and RSS feeds.
 ```
 

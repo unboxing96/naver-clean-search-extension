@@ -35,7 +35,7 @@ const ICON_PATHS = Function('return ' + CONTENT_JS.match(/const ICON_PATHS = (\{
 const KIND_ICON = Function('return ' + CONTENT_JS.match(/const KIND_ICON = (\{[^}]*\});/)[1])();
 // content.js icon(name)과 같은 마크업
 const ico = (name, extra = '') =>
-  `<span class="ncs-ico${extra}" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${ICON_PATHS[name]}</svg></span>`;
+  `<span class="ncs-ico${extra}" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON_PATHS[name]}</svg></span>`;
 
 const BASE_CSS = `
 @font-face { font-family: 'Pretendard'; src: url('${FONT}') format('woff2'); font-weight: 45 920; }
@@ -48,7 +48,7 @@ ${CONTENT_CSS}
 .ncs-pill { position: absolute; left: 16px; bottom: 16px; animation: none; }
 .ncs-fb.is-shown { opacity: 1; transform: none; pointer-events: auto; }
 .ncs-fb-btn.is-hover { background: var(--ncs-surface-2); color: var(--ncs-ink); }
-.is-hovered > .ncs-note-badge { padding-right: 290px; }
+.is-hovered > .ncs-note-badge { padding-right: 0; }
 .is-hovered > :not(.ncs-note):not(.ncs-fb) { opacity: 1; }
 `;
 
@@ -120,13 +120,17 @@ const V = {
 };
 
 // content.js makeFbChips()와 같은 마크업(호버된 정지 화면)
+// content.js makeFbChips() — 카드 오른쪽 위 '⋯' 버튼과 열린 메뉴(실제로는 화면 고정 좌표, 여기서는 버튼 아래에 붙여 그림)
 const fbChips = (hover) =>
-  `<span class="ncs-fb is-shown" data-ncs-ui="1" role="toolbar" aria-label="클린 검색 — 이 글 표시">` +
-  `<button type="button" class="ncs-fb-btn ncs-fb-hide${hover === 'hide' ? ' is-hover' : ''}" aria-pressed="false">${ico('eyeOff')}숨기기</button>` +
-  `<button type="button" class="ncs-fb-btn ncs-fb-good${hover === 'good' ? ' is-hover' : ''}" aria-pressed="false">${ico('check')}괜찮은 글</button>` +
-  `<button type="button" class="ncs-fb-btn ncs-fb-block${hover === 'block' ? ' is-hover' : ''}">${ico('ban')}블로그 차단</button>` +
+  `<span class="ncs-fb ncs-open" data-ncs-ui="1">` +
+  `<button type="button" class="ncs-more" aria-haspopup="menu" aria-expanded="true">${ico('dots')}</button>` +
+  `<div class="ncs-menu" role="menu" style="position:absolute;top:28px;right:0">` +
+  `<button type="button" class="ncs-fb-btn ncs-fb-hide${hover === 'hide' ? ' is-hover' : ''}" role="menuitemcheckbox">${ico('eyeOff')}숨기기</button>` +
+  `<button type="button" class="ncs-fb-btn ncs-fb-good${hover === 'good' ? ' is-hover' : ''}" role="menuitemcheckbox">${ico('check')}괜찮은 글</button>` +
+  `<div class="ncs-menu-sep" role="separator"></div>` +
+  `<button type="button" class="ncs-fb-btn ncs-fb-block${hover === 'block' ? ' is-hover' : ''}" role="menuitem">${ico('ban')}블로그 차단</button>` +
   (hover ? `<svg class="cursor" width="22" height="26" viewBox="0 0 26 30"><path d="M3 2 L3 24 L9 18 L13 27 L17 25 L13 16 L21 16 Z" fill="#1f2a37" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>` : '') +
-  `</span>`;
+  `</div></span>`;
 
 function card(p, opts = {}) {
   if (p.ad) {
@@ -144,15 +148,17 @@ function card(p, opts = {}) {
       <div class="th" style="background:linear-gradient(135deg,${p.tone[0]},${p.tone[1]})"></div></div>${opts.hover ? fbChips(opts.hover) : ''}</div>`;
 }
 // content.js syncNote() — 숨김 사유 막대('숨긴 글 보기' 중)
+const KIND_LABEL = { sponsored: '협찬·체험단', affiliate: '제휴 링크', slop: 'AI·저품질', mine: '내가 숨김', blocked: '차단한 블로그' };
 const noteHidden = ({ kind, msg, detail }) =>
-  `<div class="ncs-note ncs-note-hidden ncs-k-${kind}" data-ncs-ui="1"><span class="ncs-note-label">${ico('eyeOff')}숨긴 글</span>` +
-  `<span class="ncs-note-msg">${msg}</span><span class="ncs-note-detail">${detail}</span>` +
-  `<button type="button" class="ncs-note-btn">${ico('check')}괜찮은 글이에요</button></div>`;
+  `<div class="ncs-note ncs-note-hidden ncs-k-${kind}" data-ncs-ui="1"><div class="ncs-note-row"><span class="ncs-note-label">${ico(KIND_ICON[kind] || 'eyeOff')}${KIND_LABEL[kind] || '숨긴 글'}</span>` +
+  `<span class="ncs-note-msg">${msg}</span><span class="ncs-note-reason">${detail}</span>` +
+  `<button type="button" class="ncs-why-btn" aria-expanded="false">자세히</button>` +
+  `<span class="ncs-note-acts"><button type="button" class="ncs-note-btn">${ico('check')}괜찮은 글이에요</button></span></div></div>`;
 // content.js syncNote() — 배지(표시만)
 const noteBadge = ({ kind, text, detail }) =>
-  `<div class="ncs-note ncs-note-badge ncs-k-${kind}" data-ncs-ui="1"><span class="ncs-note-label">${ico(KIND_ICON[kind] || 'alert')}${text}</span>` +
-  (detail ? `<span class="ncs-note-detail">${detail}</span>` : '') +
-  `</div>`;
+  `<div class="ncs-note ncs-note-badge ncs-k-${kind}" data-ncs-ui="1"><div class="ncs-note-row"><span class="ncs-note-label">${ico(KIND_ICON[kind] || 'alert')}${text}</span>` +
+  (detail ? `<span class="ncs-note-reason">${detail}</span>` : '') +
+  `<button type="button" class="ncs-why-btn" aria-expanded="false">자세히</button></div></div>`;
 // content.js ensurePill()/updatePill()
 const pill = (n, reveal) =>
   `<div class="ncs-pill" data-ncs-ui="1" role="status">${ico('shield', ' ncs-pill-logo')}<span class="ncs-pill-text">글 ${n}건 숨김</span>` +
@@ -319,7 +325,7 @@ async function renderHtml(browser, html, width, height, file) {
 }
 
 (async () => {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(process.env.NCS_CHROME ? { executablePath: process.env.NCS_CHROME } : {});
 
   // 팝업·설정 실제 화면 캡처용 데이터(지어낸 글)
   const tabItems = [
@@ -443,7 +449,7 @@ async function renderHtml(browser, html, width, height, file) {
     browser,
     scene({
       step: '내 마음대로',
-      title: '거슬리는 글은<br><em>버튼 한 번</em>으로',
+      title: '거슬리는 글은<br><em>⋯ 메뉴</em>에서 바로',
       sub: '괜찮은 제휴 후기엔 <span class="nw">‘제휴 링크’</span>, 애매한 글엔 <span class="nw">‘AI·저품질 의심’</span> 표시만 달아요.',
       bullets: ['숨기기: 이 글 바로 숨기기', '괜찮은 글: 앞으로 계속 보이기', '블로그 차단: 이 블로그 글 모두 숨기기'],
       visualW: 700,
