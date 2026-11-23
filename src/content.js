@@ -1727,6 +1727,14 @@
   // 모듈 전체가 '블로그 글'로 판정·숨김되던 문제(2026-10 실제 DOM 확인)
   const NON_RESULT_MODULES = '[class*="weather"]';
 
+  const WIDE_CARD_POSTS = 5;
+  /** 화면 구조가 바뀌어 글을 못 잡고 있는지 — 블로그 글 링크는 여럿인데 카드가 하나도 없을 때.
+   *  이때는 아무것도 숨기지 않고(잡힌 카드가 없으므로) 팝업이 안내만 한다. */
+  function layoutBroken() {
+    if (!S.enabled || entries.size || Date.now() - startedAt < 2500) return false;
+    return countDistinctPosts(doc.body) >= 3;
+  }
+
   function findBlogItems(scope) {
     const found = [];
     qsa(scope, 'a[href*="blog.naver.com"]').forEach((a) => {
@@ -1737,6 +1745,9 @@
       const container = findContainer(a);
       if (!container || entries.has(container)) return;
       if (container === doc.body || container === doc.documentElement) return;
+      // 안전장치: 글 여러 개를 한꺼번에 담은 큰 틀은 카드로 잡지 않는다 — 네이버가 화면 구조를 바꿔
+      // 목록 전체가 한 요소로 잡히면 글 하나의 판정으로 목록이 통째로 숨겨질 수 있다
+      if (countDistinctPosts(container) > WIDE_CARD_POSTS) return;
       const key = parsed.blogId + '/' + parsed.logNo;
       // 같은 글의 다른 앵커가 이미 잡은 카드와 겹치면(안쪽·바깥쪽) 중복 등록하지 않는다.
       // 새 요소가 바깥쪽이고 이 글 하나만 담고 있으면 카드 전체를 덮도록 그쪽으로 옮긴다.
@@ -2079,6 +2090,7 @@
           stats,
           summary: summaryOf(stats),
           pending: pendingCount(),
+          broken: layoutBroken(),
           items: hiddenItems().slice(0, 80),
         });
         return;

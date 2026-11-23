@@ -222,6 +222,68 @@ async function getHosts() {
   return hostsCache;
 }
 
+/* ------------------------------------------------------------ 요청 쉬기(차단 대응)
+ * 네이버가 요청을 제한(429)하거나 연달아 거부(403)하면 일정 시간 새 요청을 보내지 않는다.
+ * 쉬는 동안에는 캐시에 있는 판정만 쓰고 나머지 글은 그대로 보여 준다(숨기지 않음).
+ * 받아 오지 못한 글은 잠시 기억해, 같은 글을 검색할 때마다 다시 요청하지 않는다. */
+const PAUSE_KEY = 'ncs:pause';
+const FAILS_KEY = 'ncs:fails';
+const PAUSE_BASE_MS = 10 * 60e3; // 첫 쉬기 10분, 반복되면 2배씩
+const PAUSE_MAX_MS = 6 * 3600e3;
+const PAUSE_RESET_MS = 24 * 3600e3; // 마지막 쉬기가 끝나고 하루가 지나면 단계 초기화
+const BLOCK_STREAK = 3; // 403은 비공개 글 하나일 수도 있어, 연달아 이만큼일 때만 차단으로 본다
+const FAIL_TTL_MS = 10 * 60e3;
+const RSS_FAIL_TTL_MS = 3600e3;
+const FAILS_MAX = 300;
+let pauseState = null; // { until, n }
+let blockStreak = 0;
+let fails = {}; // key → 다시 시도해도 되는 시각
+const guardReady = Promise.all([storageGetOne(PAUSE_KEY), storageGetOne(FAILS_KEY)]).then(([p, f]) => {
+  if (p && p.until) pauseState = p;
+  if (f && typeof f === 'object') fails = Object.assign(f, fails);
+});
+function isPaused() {
+  return !!(pauseState && pauseState.until > Date.now());
+}
+function tripPause(status) {
+  if (isPaused()) return;
+  const now = Date.now();
+  const n = pauseState && now - pauseState.until < PAUSE_RESET_MS ? (pauseState.n || 1) + 1 : 1;
+  pauseState = { until: now + Math.min(PAUSE_BASE_MS * 2 ** (n - 1), PAUSE_MAX_MS), n, status };
+  blockStreak = 0;
+  storageSet({ [PAUSE_KEY]: pauseState });
+}
+function noteHttp(status) {
+  if (status === 429) return tripPause(429);
+  if (status === 403) {
+    blockStreak += 1;
+    if (blockStreak >= BLOCK_STREAK) tripPause(403);
+    return;
+  }
+  if (status >= 200 && status < 300) blockStreak = 0;
+}
+function recentlyFailed(key) {
+  const until = fails[key];
+  if (!until) return false;
+  if (until > Date.now()) return true;
+  delete fails[key];
+  return false;
+}
+let failsTimer = null;
+function noteFailure(key, ttl) {
+  fails[key] = Date.now() + (ttl || FAIL_TTL_MS);
+  if (failsTimer) return;
+  failsTimer = setTimeout(() => {
+    failsTimer = null;
+    const now = Date.now();
+    let live = Object.entries(fails).filter(([, until]) => until > now);
+    if (live.length > FAILS_MAX) live = live.sort((a, b) => b[1] - a[1]).slice(0, FAILS_MAX);
+    fails = Object.fromEntries(live);
+    storageSet({ [FAILS_KEY]: fails });
+  }, 500);
+}
+const PAUSED_RESP = () => ({ ok: false, paused: true, error: 'paused', until: pauseState && pauseState.until });
+
 async function fetchText(url) {
   const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
   const timer = ctrl ? setTimeout(() => ctrl.abort(), FETCH_TIMEOUT_MS) : null;
@@ -231,7 +293,13 @@ async function fetchText(url) {
       redirect: 'follow',
       signal: ctrl ? ctrl.signal : undefined,
     });
-    if (!res.ok) throw new Error('HTTP ' + res.status + ' ' + url);
+    if (!res.ok) {
+      const err = new Error('HTTP ' + res.status + ' ' + url);
+      err.status = res.status;
+      noteHttp(res.status);
+      throw err;
+    }
+    noteHttp(200);
     return await res.text();
   } finally {
     if (timer) clearTimeout(timer);
@@ -243,6 +311,9 @@ async function fetchPostHtml(hosts, blogId, logNo) {
   try {
     return await fetchText(`${hosts.blog}/${id}/${logNo}`);
   } catch (e) {
+    // 요청 제한(429)·거부(403)에는 주소를 바꿔 다시 두드리지 않는다
+    if (e && (e.status === 429 || e.status === 403)) throw e;
+    if (isPaused()) throw e;
     return await fetchText(
       `${hosts.blogDesktop}/PostView.naver?blogId=${id}&logNo=${encodeURIComponent(logNo)}`
     );
@@ -258,9 +329,12 @@ function getRss(hosts, blogId) {
     const hit = await storageGetOne('ncsrss:' + blogId);
     const ttl = (settings.rssTtlHours || 24) * 3600e3;
     if (hit && hit.stats && Date.now() - hit.t < ttl) return { stats: hit.stats };
+    await guardReady;
+    if (isPaused() || recentlyFailed('rss:' + blogId)) return null;
     try {
       return { xml: await fetchText(`${hosts.rss}/${encodeURIComponent(blogId)}.xml`) };
     } catch (e) {
+      noteFailure('rss:' + blogId, RSS_FAIL_TTL_MS);
       return null;
     }
   })().finally(() => rssInflight.delete(blogId));
@@ -343,6 +417,7 @@ function enqueue(fn) {
 }
 
 async function fetchAndJudge(blogId, logNo, key, titleHint) {
+  if (isPaused()) return PAUSED_RESP(); // 줄 서 있는 동안 쉬기가 시작된 경우
   const hosts = await getHosts();
   const wantRss = !!(settings.useRss && settings.filterSlop);
   // 오프스크린 문서 준비를 fetch와 동시에 시작(첫 판정 지연 단축)
@@ -354,6 +429,8 @@ async function fetchAndJudge(blogId, logNo, key, titleHint) {
   ]);
   if (htmlRes.status !== 'fulfilled') {
     const r = htmlRes.reason;
+    if (isPaused()) return PAUSED_RESP();
+    noteFailure(key);
     return { ok: false, error: String((r && r.message) || r) };
   }
   const html = htmlRes.value;
@@ -396,6 +473,9 @@ function judge(blogId, logNo, titleHint) {
     const hit = await storageGetOne(key);
     if (hit && hit.t && Date.now() - hit.t < (settings.cacheTtlHours || 168) * 3600e3)
       return { ok: true, verdict: hit, fresh: false };
+    await guardReady;
+    if (isPaused()) return PAUSED_RESP();
+    if (recentlyFailed(key)) return { ok: false, error: 'recent-failure' };
     return enqueue(() => fetchAndJudge(blogId, logNo, key, titleHint));
   })().finally(() => judgeInflight.delete(key));
   judgeInflight.set(key, p);
@@ -568,6 +648,12 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     if (chrome.runtime.openOptionsPage) chrome.runtime.openOptionsPage(() => void chrome.runtime.lastError);
     sendResponse({ ok: true });
     return;
+  }
+
+  if (msg.type === 'NCS_STATUS') {
+    // 팝업: 요청을 쉬는 중인지
+    guardReady.then(() => sendResponse({ ok: true, pausedUntil: isPaused() ? pauseState.until : 0 }));
+    return true;
   }
 
   if (msg.type === 'NCS_PING') {

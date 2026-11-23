@@ -239,12 +239,33 @@
     renderPage(r);
   }
 
+  let pausedUntil = 0;
+  try {
+    chrome.runtime.sendMessage({ type: 'NCS_STATUS' }, (st) => {
+      void chrome.runtime.lastError;
+      pausedUntil = (st && st.pausedUntil) || 0;
+      if (pausedUntil) soon(0);
+    });
+  } catch (e) {
+    /* 배경 스크립트가 아직 없으면 안내 없이 진행 */
+  }
   function renderPage(r) {
     const focusId = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.fid : null;
     const s = r.stats || {};
     const posts = postsOf(s);
     const ads = s.ads || 0;
     const items = r.items || [];
+
+    // 상태 안내: 화면 구조가 바뀌어 글을 못 잡는 경우 / 네이버가 요청을 제한해 쉬는 경우
+    const health = $('healthNote');
+    if (r.broken) {
+      health.textContent = '네이버 화면 구성이 바뀌어 지금은 글을 걸러내지 못하고 있어요. 숨기는 글 없이 그대로 보여 드리고, 업데이트로 고칠게요.';
+      health.hidden = false;
+    } else if (pausedUntil > Date.now()) {
+      const min = Math.max(1, Math.ceil((pausedUntil - Date.now()) / 60000));
+      health.textContent = `네이버가 요청을 제한해 새 글 확인을 잠시 쉬고 있어요(약 ${min}분). 그동안 확인하지 못한 글은 숨기지 않고 그대로 보여 드려요.`;
+      health.hidden = false;
+    } else health.hidden = true;
 
     // 요약 한 줄
     const sum = $('summary');
